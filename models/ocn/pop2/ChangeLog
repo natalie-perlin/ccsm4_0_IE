@@ -1,0 +1,439 @@
+===============================================================================
+ SVN $Id$
+ SVN $URL$
+===============================================================================
+This file describes and provides a rationale for each tag
+===============================================================================
+
+Originator: njn01
+Date: November 24, 2009
+Model: pop2
+Tag: pop2/branch_tags/a38hr_tags/a38hr18_hrpop43
+Testing: Compare pop2_in with BLR bluefire case
+Summary of Changes: BUGFIX for gx1v5 BLR settings "out-of-the-box"
+                    NOTE: These two files were inadvertently omitted from
+                    the a38hr17_hrpop43 tag. They are both essential for
+                    the correct setup of the BLR compsets.
+
+M           19599   input_templates/pop2_in_build.csh
+M           19598   drivers/ccsm_cpl7/ocn_comp_mct.F90
+
+===============================================================================
+Originator: njn01
+Date: November 24, 2009
+Model: pop2
+Tag: pop2/branch_tags/a38hr_tags/a38hr17_hrpop43
+Testing: BLR bluefire tests and one-year integration
+Summary of Changes: Add support for gx1v5 BLR settings "out-of-the-box"
+                    NOTE: All gx1v5 cases set up with this tag will contain the
+                    BLR gx1v5 pop2_in namelist settings.
+
+
+M           19598   bld/pop2.cpl7.template
+M           19598   input_templates/gx1v5_inputdata
+M           19598   input_templates/pop2_in_build.csh
+
+===============================================================================
+Originator: dennis
+Date: July 02, 2009
+Model: pop2
+Tag: pop2/branch_tags/a38hr_tags
+Testing:
+Summary of Changes: Memory usage print
+
+a38hr09_hrpop43
+
+===============================================================================
+Originator: dennis
+Date: May 19, 2009
+Model: pop2
+Tag: pop2/branch_tags/a38hr_tags
+Testing:
+Summary of Changes: added support for little-endian binary with PGI compiler
+
+a38hr08_hrpop43
+
+  -- Added support for little-endian binary with PGI compiler. The folowing 
+	file types are now supported 
+	    binb	- big-endian
+	    binl	- little-endian
+	    bin		- defaults to big-endian for backwards compatability
+	    nc		- netcdf 
+===============================================================================
+
+
+===============================================================================
+Originator: tcraig
+Date: Oct 30, 2008
+Model: pop2
+Tag: pop2/branch_tags/a38hr_tags
+Testing:
+Summary of Changes: a38hr branch change notes
+
+a38hr00_hrpop43 == hrpop43_ccsm_pop_2_1_20080125
+
+ - merge hrpop43 -> newbldhrpop4302_hrpop43_ccsm_pop_2_1_20080125
+ - merge hrpop43 -> hrperf02_hrpop43
+ - update step_mod.F90 from njn, exact restart fix (halo QICE,AQICE)
+ - update vmix_kpp.F90 from njn, partial bottom cell bug (HMXL calc)
+ - add in POP_DECOMPTYPE control of distribution_type namelist in pop2_in_build.csh
+ - update forcing.F90 from art, error check (SHF_QSW < ceps)
+ - update barotropic.F90 from art, tripole zipper bug
+ - update POP_CommMod.F90 from art, remove barrier in POP_CommAbortMessageEnvironment	
+ - add new tx0.1 decomps to pop_decomp.xml
+ - update diffusivity coeffs from art in pop2_in_build.csh (bckgrnd_vdc1/vdc2/vdc_dpth, ah_del4)
+ - update tx0.1 tavg_contents 
+	
+===============================================================================
+Originator: njn01
+Date: Fri Aug 15 18:00 MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop43_ccsm_pop_2_1_20080125
+Testing: startup and branch runs with ccsm4_0_alpha34_pre
+Summary of Changes: correct errors in pop2.cpl7.template and pop2_in_tester.csh
+
+M           10757   bld/pop2.cpl7.template
+M           10757   ChangeLog
+M           10757   input_templates/pop2_in_tester.csh
+Status against revision:  11172
+
+===============================================================================
+
+Originator: njn01
+Date:Tue Jul 22  MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop42_ccsm_pop_2_1_20080125
+Testing: none
+Summary of Changes: 
+     * remove unnecessary 3D global work array from subroutine init_gm in hmix_gm.F90
+
+M           10501   source/hmix_gm.F90
+Status against revision:  10579
+
+
+===============================================================================
+
+Originator: njn01
+Date:Fri Jul 18  MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop41_ccsm_pop_2_1_20080125
+Summary of Changes: 
+     * minor reworking of pop2.cpl7.template and ocn.*.setup.csh scripts following walkthrough with KL
+     * add new script, regen_list.csh, which regenerates pop2.input_file_list  when env_run is changed
+CCSM testing: regenerate existing cases and compare build scripts, pop2_in, and
+   pop2.input_data_list scripts/files
+
+M           10504   bld/pop2.cpl7.template
+A               0   bld/regen_list.csh
+M           10501   input_templates/ocn.cfc.setup.csh
+M           10504   input_templates/ocn.ecosys.setup.csh
+M           10504   input_templates/ocn.cfc11.setup.csh
+M           10504   input_templates/ocn.iage.setup.csh
+M           10504   ChangeLog
+Status against revision:  10556
+
+===============================================================================
+
+Originator: njn01
+Date:Wed Jul 16  MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop40_ccsm_pop_2_1_20080125
+Summary of Changes:
+    * rework pop2.cpl7.template (pop2.buildnml_prestage.csh) to support
+      optional data prestaging and creation of pop2.input_data_list.
+    * rm obsolete resolution files (gx1v3 and gx1v4)
+    * add files to input_templates to support the optional prestaging
+    * set ldiag_velocity & ldiag_system_call default values .false. in diagnostics.F90
+CCSM testing:
+    tag       resolution     compset   machine   prestage
+  =========================================================
+    alpha31   1.9x2.5_gx1v5   B       bluevista   TRUE
+    alpha31   T62_gx1v5       C       bluevista   TRUE
+  -------------------------------------------------------
+    alpha33   T62_gx3v5       C       bluefire    TRUE
+    alpha33   T62_gx3v5       C       bluefire    FALSE
+  -------------------------------------------------------
+    alpha33   1.9x2.5_gx1v5   B       jaguar      TRUE
+    alpha33   1.9x2.5_gx1v5   B       jaguar      FALSE
+    alpha33   T62_gx3v5       C       jaguar      TRUE
+  -------------------------------------------------------
+     Binary pop restart files for all old/new comparisons are
+     b4b at the end of two months
+
+M           10501   source/diagnostics.F90                   (change defaults -- Phil's request)
+M           10501   bld/pop2.cpl7.template                   (rework pop2.buildnml_prestage.csh)
+M           10501   ChangeLog
+M           10501   input_templates/ocn.iage.setup.csh       (support pop2.cpl7.template changes) 
+D           10501   input_templates/gx1v4_history_contents   (obsolete)
+D           10501   input_templates/gx1v4_region_ids         (obsolete)
+D           10501   input_templates/gx1v3_vert_grid          (obsolete)
+D           10501   input_templates/gx1v3_depth_accel        (obsolete)
+A               0   input_templates/gx1v5_inputdata          (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v4_depth_accel        (obsolete)
+A               0   input_templates/gx3v5_inputdata          (support pop2.cpl7.template changes)
+M           10501   input_templates/ocn.ecosys.setup.csh     (support pop2.cpl7.template changes)
+M           10501   input_templates/pop2_in_build.csh        (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v4_transport_contents (obsolete)
+D           10501   input_templates/gx1v4_tavg_contents      (obsolete)
+D           10501   input_templates/gx1v3_region_ids         (obsolete)
+A               0   input_templates/input_templates.files    (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v4_movie_contents     (obsolete)
+A               0   input_templates/tx0.1v2_inputdata        (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v3_transport_contents (obsolete)
+D           10501   input_templates/gx1v4_vert_grid          (obsolete)
+D           10501   input_templates/gx1v3_movie_contents     (obsolete)
+A               0   input_templates/gx3v6_inputdata          (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v3_domain_size.F90    (obsolete)
+M           10501   input_templates/ocn.cfc11.setup.csh      (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v4_domain_size.F90    (obsolete)
+A               0   input_templates/inputdata.files          (support pop2.cpl7.template changes)
+A               0   input_templates/tx1v1_inputdata          (support pop2.cpl7.template changes)
+D           10501   input_templates/gx1v3_tavg_contents      (obsolete)
+D           10501   input_templates/gx1v3_history_contents   (obsolete)
+
+
+
+===============================================================================
+
+Originator: mvertens
+Date: Thu Jul 10 15:12:56 MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop39_ccsm_pop_2_1_20080125
+One-line Summary: Removed sourcing of env_conf, etc. from pop2.cpl7.template
+CCSM testing: SMS.f19_g15.B was bfb with this change
+
+M     bld/pop2.cpl7.template
+
+===============================================================================
+	
+Originator: mvertens
+Date: Fri Jun 27 15:00:04 MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop38_ccsm_pop_2_1_20080125
+One-line Summary: Fix in ocn_comp_mct.F90 to set mask based on KMT rather than REGION_MASK
+CCSM testing: SMS.f19_g15.B was bfb with this change
+
+M     drivers/ccsm_cpl7/ocn_comp_mct.F90
+
+===============================================================================
+
+	
+Originator: njn01
+Date: Mon Jun 2 16:40 MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop37_ccsm_pop_2_1_20080125
+One-line Summary: Clean-up tag: add controls for velocity diagnostics; restore commented-out
+                  diagnostics.F90 code; change coupled to CCSMCOUPLED in forcing_coupled.F90;
+                  add CCSM-friendly POP_IOUnitsFlush calls to initial.F90 (temporary);
+                  eliminate the need for _HIRES (use logical controls instead); uncomment 
+                  call diag_velocity in step_mod.F90; modify pop2_in_build.csh to support
+                  tx1, add error checking, support no-system-call environment, remove gx1v3 and
+                  gx1v4 references, and support coupled_frequency in a consistent manner;
+                  add pop2_in_tester.csh, a first-pass attempt at a pop2_in_build unit tester;
+                  add tx1v1_ files to input_template. 
+CCSM testing: gx1v5, gx3v5 2-month exact-restart tests b4b with ccsm4_0_alpha30.
+              pop2_in unit testing on gx1v5, gx3v5, tx1v1, tx0.1v2 B and C compsets
+
+M            9981   source/initial.F90
+M            9981   source/time_management.F90
+M            9981   source/diagnostics.F90
+M            9981   source/step_mod.F90
+M            9981   source/io_types.F90
+M            9981   source/io_netcdf.F90
+M            9981   source/forcing_coupled.F90
+M            9981   ChangeLog
+A               0   input_templates/tx1v1_movie_contents
+A               0   input_templates/pop2_in_tester.csh
+A               0   input_templates/tx1v1_depth_accel
+M            9981   input_templates/pop2_in_build.csh
+A               0   input_templates/tx1v1_POP_DomainSizeMod.F90
+A               0   input_templates/tx1v1_tavg_contents
+A               0   input_templates/tx1v1_history_contents
+A               0   input_templates/tx1v1_region_ids
+A               0   input_templates/tx1v1_vert_grid
+A               0   input_templates/tx1v1_domain_size.F90
+A               0   input_templates/tx1v1_transport_contents
+
+===============================================================================
+
+Originator: pwjones, njn01
+Date: Thu May 29 16:15 MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop36_ccsm_pop_2_1_20080125
+One-line Summary: Fixed additional tripole bugs and removed all old halo code
+CCSM testing: gx1v5, gx3v5 2-month exact-restart tests b4b with ccsm4_0_alpha30.
+
+D      serial/boundary.F90
+M      serial/POP_HaloMod.F90
+M      test/unit/halo/haloTestSerial
+M      test/unit/halo/POP.F90Tripole
+M      source/time_management.F90
+M      source/forcing_ws.F90
+M      source/forcing_pt_interior.F90
+M      source/step_mod.F90
+M      source/hmix_del2.F90
+M      source/forcing_s_interior.F90
+M      source/forcing_shf.F90
+M      source/forcing_ap.F90
+M      source/advection.F90
+M      source/forcing_sfwf.F90
+M      source/io_netcdf.F90
+M      source/diag_bsf.F90
+M      source/forcing_coupled.F90
+M      source/io_binary.F90
+M      source/tavg.F90
+M      source/barotropic.F90
+M      source/baroclinic.F90
+M      source/domain.F90
+D      mpi/boundary.F90
+M      mpi/POP_HaloMod.F90
+M      drivers/nocoupler/POP_CouplingMod.F90
+M      drivers/ccsm_cpl7/ocn_comp_mct.F90
+
+M      source/time_management.F90  (njn01 -- added CCSMCOUPLED option for shr_sys_flush)
+
+===============================================================================
+Originator: dennis
+Date: Wed May 21 16:10 MDT 2008 
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop35_ccsm_pop_2_1_20080125
+One-line Summary: Reduced size of messages sent in boundary exchanges. 
+
+M       source/advection.F90
+M       source/forcing_coupled.F90
+M       source/barotropic.F90
+M       source/baroclinic.F90
+
+        *  Replaced calls to update_ghost_cells with new versions POP_HaloUpdate
+
+M       drivers/ccsm_cpl7/ocn_comp_mct.F90
+
+        *  Replaced calls to update_ghost_cells with new versions POP_HaloUpdate.
+           Note that only a subset of the calls were changed due to a remaining bug
+           in the new POP infrastructure.
+
+        *  replaced #ifdef coupled with #ifdef CCSMCOUPLED 
+
+M       mpi/POP_HaloMod.F90
+
+        * modified code such that length of the message is only what is required
+          and not the maximum system wide message size.
+
+        * Added subroutine POP_HaloPrintStats.  This subroutine prints out the message
+          passing statistics.
+
+===============================================================================
+Originator: dennis
+Date: Wed May 14 10:48 MDT 2008 
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop34_ccsm_pop_2_1_20080125
+One-line Summary: Minor fixes for space-filling curve support. 
+
+M      source/POP_DistributionMod.F90
+
+	* Fixed initialization of distribution data structure for space-filling curve partitioning
+
+M      source/domain.F90
+
+        * improved print statements 
+	* fixed bug in space-filling curve logic
+
+M	bld/pop_decomp.xml
+
+	* Added a space-filling curve partitioning decomposition for 1224 and 1664 processors 
+
+M	bld/pop2.cpl7.template
+
+	* Updated the POP initial conditions for tx0.1v2 grid
+
+===============================================================================
+Originator: dennis
+Date: Wed May  7 08:10 MDT 2008 
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop33_ccsm_pop_2_1_20080125
+One-line Summary: Minor fixes for HIRES res work. 
+
+M      drivers/ccsm_cpl7/ocn_comp_mct.F90
+	
+	* we now support a prognostic river runoff model
+
+M	input_templates/pop2_in_build.csh
+
+	* changed default DT_COUNT for tx0.1v2 grid to 300 	
+
+===============================================================================
+
+Note: This is a joint tag, mainly developed by Phil Jones, then slightly
+      modified by njn01.
+
+Originator: pwjones (plus minor change by njn01)
+Date: Fri May  2 15:45 MDT 2008 (njn01) Wed May 1 20:25 MDT 2008 (pwjones)
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop31_ccsm_pop_2_1_20080125
+One-line Summary: Fixed tripole halo bugs and propagated new Halo throughout
+                  Also changed POP_KindsMod.F90 :  POP_CharLength = 256 to be 
+                  consistent with kinds_mod.F90.
+
+M      serial/POP_HaloMod.F90
+M      test/unit/halo/POP.F90Dipole
+M      test/unit/halo/haloTestMPI
+M      test/unit/halo/POP.F90Tripole
+M      source/initial.F90
+M      source/surface_hgt.F90
+M      source/forcing_ws.F90
+M      source/step_mod.F90
+M      source/hmix_del2.F90
+M      source/hmix_del4.F90
+M      source/topostress.F90
+M      source/grid.F90
+M      source/iage_mod.F90
+M      source/cfc_mod.F90
+M      source/cfc11_mod.F90
+M      source/passive_tracers.F90
+M      source/ecosys_mod.F90
+M      source/horizontal_mix.F90
+M      source/restart.F90
+M      source/hmix_gm.F90
+M      mpi/POP_HaloMod.F90
+M      drivers/nocoupler/POP_InitMod.F90
+M      drivers/ccsm_cpl7/ocn_comp_mct.F90
+
+njn01 changes:
+
+M            9646   source/POP_KindsMod.F90
+M            9646   ChangeLog
+
+===============================================================================
+Originator: njn01
+Date: Wed Apr 16 17:25 MDT 2008
+Model: pop2
+Tag: pop2/branch_tags/hrpop_tags/hrpop29_ccsm_pop_2_1_20080125
+One-line Summary: Add option to create double-precision tavg files
+
+
+M            9540   source/sw_absorption.F90
+M            9540   source/surface_hgt.F90
+M            9540   source/diags_on_lat_aux_grid.F90
+M            9540   source/kinds_mod.F90
+M            9540   source/diagnostics.F90
+M            9540   source/forcing.F90
+M            9540   source/vmix_kpp.F90
+M            9540   source/qflux_mod.F90
+M            9540   source/advection.F90
+M            9540   source/vertical_mix.F90
+M            9540   source/io_netcdf.F90
+M            9540   source/forcing_coupled.F90
+M            9540   source/horizontal_mix.F90
+M            9540   source/hmix_gm.F90
+M            9540   source/tavg.F90
+M            9540   source/barotropic.F90
+M            9540   source/baroclinic.F90
+M            9540   source/io_ccsm.F90
+M            9540   source/constants.F90
+A               0   ChangeLog
+Status against revision:   9541
+
+
+
+===============================================================================
+

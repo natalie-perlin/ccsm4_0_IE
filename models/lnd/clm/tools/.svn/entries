@@ -1,0 +1,55 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/clm2/branches/hrie/a38hr07_hr14_newmerge/tools
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2008-09-21T16:06:17.135653Z
+11818
+erik
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+mksurfdata
+dir
+
+ncl_scripts
+dir
+
+interpinic
+dir
+
+mkgriddata
+dir
+
+mkdatadomain
+dir
+
+README
+file
+
+
+
+
+2011-11-03T17:48:39.000000Z
+183ef6c6d613881f817e8517e82441b6
+2008-03-17T16:49:49.134357Z
+9237
+erik
+

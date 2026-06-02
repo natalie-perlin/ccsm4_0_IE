@@ -1,0 +1,2564 @@
+s?xml version="1.0"?>
+
+<config_definition>
+
+<!-- -------------------------------------------------------------------------->
+<!-- env_case.xml                                                            -->
+<!-- -------------------------------------------------------------------------->
+
+<entry id="CASE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_def"
+ sdesc="case name"
+ ldesc="case name"
+></entry>
+
+<entry id="CASEROOT" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="case_def"
+ sdesc="full path of case"
+ ldesc="full path of case" 
+></entry> 
+
+<entry id="CCSMROOT" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="case_def"
+ sdesc="ccsm source/scripts root directory"
+ ldesc="ccsm source/scripts root directory"
+></entry> 
+
+<entry id="GRID" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_def"
+ sdesc="CCSM grid"
+ ldesc="CCSM grid"
+></entry>
+
+<entry id="CCSM_COMPSET" 
+ type="char"
+ valid_values="" 
+ value="UNSET"  
+ group="case_def"
+ sdesc="CCSM component set"
+ ldesc="CCSM component set"
+></entry>
+
+<entry id="MACH" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_def"
+ sdesc="current machine name"
+ ldesc="current machine name"
+></entry>
+
+<entry id="PTS_MODE" 
+ type="logical"
+ valid_values="TRUE,FALSE" 
+ value="FALSE" 
+ group="case_def"
+ sdesc="Operate on only a single point of the global grid"
+ ldesc="Points mode"
+></entry>
+
+<entry id="CCSMUSER" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="case_desc"
+ sdesc="user name"
+ ldesc="user name"
+></entry> 
+
+<entry id="CASETOOLS" 
+ type="char"
+ valid_values="" 
+ value="$CASEROOT/Tools" 
+ group="case_desc"
+ sdesc="dir of tools in case"
+ ldesc="dir of tools in case"
+></entry>
+
+<entry id="CASEBUILD" 
+ type="char"
+ valid_values="" 
+ value="$CASEROOT/Buildconf" 
+ group="case_desc"
+ sdesc="dir of build scripts in case"
+ ldesc="dir of build scripts in case"
+></entry>
+
+<entry id="SCRIPTSROOT" 
+ type="char"
+ valid_values="" 
+ value="$CCSMROOT/scripts" 
+ group="case_desc"
+ sdesc="dir of source code scripts"
+ ldesc="dir of source code scripts"
+></entry>
+
+<entry id="UTILROOT" 
+ type="char"
+ valid_values="" 
+ value="$CCSMROOT/scripts/ccsm_utils" 
+ group="case_desc"
+ sdesc="dir of source code scripts utils"
+ ldesc="dir of source code scripts utils"
+></entry>
+
+<entry id="BLDROOT" 
+ type="char"
+ valid_values="" 
+ value="$CCSMROOT/scripts/ccsm_utils/Build" 
+ group="case_desc"
+ sdesc="dir of source code build scripts"
+ ldesc="dir of source code build scripts"
+></entry>
+
+<entry id="CODEROOT" 
+ type="char"
+ valid_values="" 
+ value="$CCSMROOT/models" 
+ group="case_desc"
+ sdesc="dir of source code for models"
+ ldesc="dir of source code for models"
+></entry>
+
+<entry id="SHAREROOT" 
+ type="char"
+ valid_values="" 
+ value="$CCSMROOT/models/csm_share" 
+ group="case_desc"
+ sdesc="dir of source share code"
+ ldesc="dir of source share code"
+></entry>
+
+<entry id="COMP_ATM" 
+ type="char"
+ valid_values="cam,datm,xatm,satm" 
+ value="cam"  
+ group="case_comp"
+ sdesc="Name of atmospheric component "
+ ldesc="Name of atmospheric component "
+></entry>
+
+<entry id="COMP_LND" 
+ type="char"
+ valid_values="clm,dlnd,xlnd,slnd" 
+ value="clm"  
+ group="case_comp"
+ sdesc="Name of land component"
+ ldesc="Name of land component"
+></entry>
+
+<entry id="COMP_ICE" 
+ type="char"
+ valid_values="cice,dice,xice,sice" 
+ value="cice"  
+ group="case_comp" 
+ sdesc="Name of sea ice component"
+ ldesc="Name of sea ice component"
+></entry>
+
+<entry id="COMP_GLC" 
+ type="char"
+ valid_values="xglc,sglc,gglc" 
+ value="sglc"  
+ group="case_comp" 
+ sdesc="Name of land ice component"
+ ldesc="Name of land ice component"
+></entry>
+
+<entry id="COMP_OCN" 
+ type="char"
+ valid_values="pop2,docn,xocn,socn,camdom" 
+ value="pop2"  
+ group="case_comp"
+ sdesc="Name of ocean component"
+ ldesc="Name of ocean component"
+></entry>
+
+<entry id="COMP_CPL" 
+ type="char"
+ valid_values="cpl" 
+ value="cpl"  
+ group="case_comp"
+ sdesc="Name of coupling component"
+ ldesc="Name of coupling component"
+></entry>
+
+<entry id="ATM_GRID" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_grid"
+ sdesc="atmosphere grid in atm grid format"
+ ldesc="atmosphere grid in atm grid format"
+></entry>
+
+<entry id="LND_GRID" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_grid"
+ sdesc="land grid in atm grid format"
+ ldesc="land grid in atm grid format"
+></entry>
+
+<entry id="OCN_GRID" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_grid"
+ sdesc="ocn grid in ocn grid format"
+ ldesc="ocn grid in ocn grid format"
+></entry>
+
+<entry id="ICE_GRID" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_grid"
+ sdesc="ice grid in ocn grid format (must equal ocn grid)"
+ ldesc="ice grid in ocn grid format (must equal ocn grid)"
+></entry>
+
+<entry id="GLC_GRID" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_grid"
+ sdesc="glc grid (must equal lnd grid)"
+ ldesc="glc grid (must equal lnd grid)"
+></entry>
+
+<entry id="ATM_NX" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of atmosphere longitudes"
+ ldesc="number of atmosphere longitudes"
+></entry>
+
+<entry id="ATM_NY" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of atmosphere latitudes"
+ ldesc="Number of atmosphere latitudes"
+></entry>
+
+<entry id="LND_NX" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of land longitudes"
+ ldesc="Number of land longitudes"
+></entry>
+
+<entry id="LND_NY" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of land latitudes"
+ ldesc="number of land latitudes"
+></entry>
+
+<entry id="GLC_NX" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of glc longitudes"
+ ldesc="number of glc longitudes"
+></entry>
+
+<entry id="GLC_NY" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of glc latitudes"
+ ldesc="number of glc latitudes"
+></entry>
+
+<entry id="ICE_NX" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of ice longitudes"
+ ldesc="number of ice longitudes"
+></entry>
+
+<entry id="ICE_NY" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of ice latitudes"
+ ldesc="number of ice latitudes"
+></entry>
+
+<entry id="OCN_NX" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of ocn longitudes"
+ ldesc="number of ocn longitudes"
+></entry>
+
+<entry id="OCN_NY" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_grid"
+ sdesc="number of ocn latitudes"
+ ldesc="number of ocn latitudes"
+></entry>
+
+<entry id="OS" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_mach"
+ sdesc="operating system"
+ ldesc="operating system"
+></entry>
+
+<entry id="SITE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_mach"
+ sdesc="location of platform"
+ ldesc="location of platform"
+></entry>
+
+<entry id="BATCH" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_mach"
+ sdesc="type of batch system"
+ ldesc="type of batch system"
+></entry>
+
+<entry id="ARCH" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="case_mach"
+ sdesc="platform architecture"
+ ldesc="platform architecture"
+></entry>
+
+<entry id="CCSM_LCOMPSET" 
+ type="char"
+ valid_values="" 
+ value="UNSET"  
+ group="case_last"
+ sdesc="CCSM component set, longname"
+ ldesc="CCSM component set, longname"
+></entry>
+
+<entry id="CCSM_SCOMPSET" 
+ type="char"
+ valid_values="" 
+ value="UNSET"  
+ group="case_last"
+ sdesc="CCSM component set, shortname"
+ ldesc="CCSM component set, shortname"
+></entry>
+
+<entry id="CCSM_CCOST" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_last"
+ sdesc="relative cost of compset B is 1"
+ ldesc="2**n relative cost of compset B is 1"
+></entry>
+
+<entry id="CCSM_GCOST" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_last"
+ sdesc="relative cost of grid f19_g15 is 1"
+ ldesc="2**n relative cost of grid f19_g15 is 1"
+></entry>
+
+<entry id="CCSM_MCOST" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="case_last"
+ sdesc="relative cost of machine"
+ ldesc="2**n relative cost of machine"
+></entry>
+
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - drv                                                       -->
+<!------------------------------------------------------------------------------>
+
+<entry id="RUN_TYPE" 
+ type="char"
+ valid_values="startup,hybrid,branch" 
+ value="startup" 
+ group="conf_def"
+ sdesc="Run initialization type."
+ ldesc="Run initialization type."
+></entry>
+
+<entry id="RUN_STARTDATE" 
+ type="char"
+ valid_values="" 
+ value="0001-01-01" 
+ group="conf_def"
+ sdesc="Run start date (yyyy-mm-dd). Only used for startup or hybrid runs."
+ ldesc="Run start date (yyyy-mm-dd). Only used for startup or hybrid runs.
+        Ignored for branch runs. "
+></entry>
+
+<entry id="RUN_REFCASE" 
+ type="char"
+ valid_values="" 
+ value="case.std" 
+ group="conf_def"
+ sdesc="Reference case for hybrid or branch runs."
+ ldesc="Reference case for hybrid or branch runs."
+></entry>
+
+<entry id="RUN_REFDATE" 
+ type="char"
+ valid_values="" 
+ value="0001-01-01" 
+ group="conf_def"
+ sdesc="Reference date for hybrid or branch runs (yyyy-mm-dd)."
+ ldesc="Reference date for hybrid or branch runs (yyyy-mm-dd).
+        Used to determine the component dataset that the model starts from.
+        Ignored for startup runs. "
+></entry>
+
+<entry id="MAP_A2OF_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="atm to ocn flux mapping file for fluxes"
+ ldesc="atm to ocn flux mapping file for fluxes (currently first order conservative)"
+></entry>
+
+<entry id="MAP_A2OS_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="atm to ocn state mapping file for states"
+ ldesc="atm to ocn state mapping file for states (currently bilinear)"
+></entry>
+
+<entry id="MAP_O2AF_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="ocn to atm mapping file for fluxes"
+ ldesc="ocn to atm mapping file for fluxes (currently first order conservative)"
+></entry>
+
+<entry id="MAP_O2AS_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="ocn to atm mapping file for states"
+ ldesc="ocn to atm mapping file for states"
+></entry>
+
+<entry id="MAP_A2LF_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="atm to land mapping file for fluxes"
+ ldesc="atm to land mapping file for fluxes"
+></entry>
+
+<entry id="MAP_A2LS_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="atm to land mapping file for states"
+ ldesc="atm to land mapping file for states"
+></entry>
+
+<entry id="MAP_L2AF_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="land to atm mapping file for fluxes"
+ ldesc="land to atm mapping file for fluxes"
+></entry>
+
+<entry id="MAP_L2AS_FILE" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="land to atm mapping file for states"
+ ldesc="land to atm mapping file for states"
+></entry>
+
+<entry id="MAP_R2O_FILE_R05" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="runoff (.5 degree) to ocn mapping filep"
+ ldesc="runoff (.5 degree) to ocn mapping filep"
+></entry>
+
+<entry id="MAP_R2O_FILE_R19" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="runoff (19 basin) to ocn mapping file"
+ ldesc="runoff (19 basin) to ocn mapping file"
+></entry>
+
+<entry id="MAP_R2O_FILE_RX1" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="conf_map"
+ sdesc="runoff (1 degree) to ocn mapping file"
+ ldesc="runoff (1 degree)  mapping file"
+></entry>
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - ccsm                                                      -->
+<!------------------------------------------------------------------------------>
+
+<entry id="CPL_EPBAL" 
+ type="char"
+ valid_values="off,ocn" 
+ value="off" 
+ group="conf_ccsm"
+ sdesc="Only used for C and G compsets."
+ ldesc="Only used for C and G compsets."
+></entry>
+
+<entry id="CPL_ALBAV" 
+ type="logical"
+ valid_values="true,false" 
+ value="false" 
+ group="conf_ccsm"
+ sdesc="Only used for C and G compsets."
+ ldesc="Only used for C and G compsets."
+></entry>
+
+<entry id="CCSM_BGC" 
+ type="char"
+ valid_values="none,CO2A,CO2B,CO2C,CO2_DMSA"  
+ value="none" 
+ group="conf_ccsm"
+ sdesc="BGC flag"
+ ldesc="BGC flag"
+></entry> 
+
+<entry id="CCSM_CO2_PPMV" 
+ type="real"
+ valid_values=""
+ value="379.000" 
+ group="conf_ccsm"
+ sdesc="CO2 ppmv" 
+ ldesc="CO2 ppmv"
+></entry> 
+
+<entry id="CCSM_IPCC" 
+ type="char"
+ valid_values="OFF,1850,1870_control,1850-2000_control" 
+ value="OFF" 
+ group="conf_ccsm"
+ sdesc="valid values: OFF,1870-2000_control" 
+ ldesc="Turns on various IPCC mode scenarios"
+></entry> 
+
+<entry id="PIO_CONFIG_OPTS" 
+ type="char"
+ valid_values=""
+ value=" --disable-mct --disable-timing "  
+ group="conf_ccsm"
+ sdesc="PIO configure options, see PIO configure utility for details"
+ ldesc="PIO configure options, see PIO configure utility for details"
+></entry>
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - cam                                                       -->
+<!------------------------------------------------------------------------------>
+
+<entry id="CAM_CONFIG_OPTS" 
+ type="char"
+ valid_values=""
+ value="" 
+ group="conf_cam"
+ sdesc="CAM configure options, see CAM configure utility for details"
+ ldesc="CAM configure options, see CAM configure utility for details"
+></entry>
+
+<entry id="CAM_NML_USE_CASE" 
+ type="char"
+ valid_values=""
+ value="UNSET" 
+ group="conf_cam"
+ sdesc="CAM namelist use_case"
+ ldesc="CAM namelist use_case"
+></entry>
+
+<entry id="CAM_NAMELIST_OPTS"
+ type="char"
+ valid_values=""
+ value=""
+ group="conf_cam"
+ sdesc="CAM specific namelist settings for -namelist option"
+ ldesc="CAM specific namelist settings for -namelist option"
+></entry>
+
+<entry id="CAM_DYCORE" 
+ type="char"
+ valid_values="eul,fv" 
+ value="fv" 
+ group="conf_cam"
+ sdesc="CAM dynamical core"
+ ldesc="CAM dynamical core"
+></entry>
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - clm                                                       -->
+<!------------------------------------------------------------------------------>
+
+<entry id="CLM_BLDNML_OPTS" 
+ type="char"
+ valid_values=""  
+ value="" 
+ group="conf_clm"
+ sdesc="build-namelist options"  
+ ldesc="Options to send to CLM build-namelist (see build-namelist for list of options)"
+></entry> 
+
+<entry id="CLM_BGC" 
+ type="char"
+ valid_values="none,CN,CASA"  
+ value="none" 
+ group="conf_clm"
+ sdesc="valid values: none,CN,CASA"  
+ ldesc=" "
+></entry> 
+
+<entry id="CLM_DEMAND" 
+ type="char"
+ valid_values=""  
+ list="1"
+ value="none" 
+ group="conf_clm"
+ sdesc="required nl variables"  
+ ldesc="Comma-delimited list of variables to demand be set in the clm build-namelist.
+        Can NOT have spaces, only commas to separate variable-names.
+        Will abort in configure if it can not find defaults for the listed variables.
+        None implies only variables that build-namelist requires will be demanded."
+></entry> 
+
+<entry id="CLM_CO2_TYPE" 
+ type="char"
+ valid_values="constant,diagnostic,prognostic"  
+ value="constant" 
+ group="conf_clm"
+ sdesc="valid values: constant,diagnostic,prognostic"
+ ldesc="Value of constant implies that 280._r8(ppmv) is used.
+        Value of diagnostic implies that co2diag from coupler is used.
+        Value of pronostic implies that co2prog from coupler is used."
+></entry> 
+
+<entry id="CLM_DYNNDEP" 
+ type="char"
+ valid_values="off,transient"  
+ value="off" 
+ group="conf_clm"
+ sdesc="valid values: off,transient"  
+ ldesc="Value is changed to transient if CCSM_IPCC=1870_to_2000_control."
+></entry> 
+
+<entry id="CLM_DYNPFT" 
+ type="char"
+ valid_values="off,transient"  
+ value="off" 
+ group="conf_clm"
+ sdesc="valid values: off,transient"  
+ ldesc="Value is changed to transient if CCSM_IPCC=1870_to_2000_control."
+></entry> 
+
+<entry id="CLM_ARB_IC" 
+ type="char"
+ valid_values="on,off"  
+ value="on" 
+ group="conf_clm"
+ sdesc="valid values: on,off"  
+ ldesc="Value of on allows code to spin-up from arbitrary initial conditions."
+></entry> 
+
+<entry id="CLM_PT1_NAME" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="conf_clm"
+ sdesc="Name of single point that use to be used in I compset only"
+ ldesc="Name of single point that use to be used in I compset only"
+></entry> 
+
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - cice                                                      -->
+<!------------------------------------------------------------------------------>
+
+<entry id="CICE_MODE" 
+ type="char"
+ valid_values="prognostic,prescribed,thermo_only"
+ value="prognostic" 
+ group="conf_cice"
+ sdesc="valid values: prognostic,prescribed,thermo_only"
+ ldesc="cice mode"
+></entry> 
+
+<entry id="CICE_PRESTYPE" 
+ type="char"
+ valid_values="data_clim_1870,data_clim_2000" 
+ value="data_clim_2000"
+ group="conf_cice"
+ sdesc="valid values: data_clim_1870, data_clim_2000"
+ ldesc="cice prescribed type, only used if cice mode is set to prescribed"
+></entry> 
+
+<entry id="CICE_PRESAERO_TYPE" 
+ type="char"
+ valid_values="data_clim_2000,data_clim_1850,data_clim_1990,transient"
+ value="data_clim_2000"
+ group="conf_cice"
+ sdesc="valid values: data_clim_1870, data_clim_2000"
+ ldesc="cice prescribed aerosol type, only used if not obtained from atmosphere"
+></entry> 
+
+<entry id="CICE_CONFIG_OPTS" 
+ type="char"
+ valid_values=""
+ value="-ntr_aero 0 -ntr_pond 0 -ntr_iage 0" 
+ group="conf_cice"
+ sdesc="CICE configure options, see CICE configure utility for details"
+ ldesc="CICE configure options, see CICE configure utility for details"
+></entry>
+
+<entry id="CICE_NAMELIST_OPTS"
+ type="char"
+ value="shortwave=&apos;default&apos;"
+ group="conf_cice"
+ sdesc="CICE specific namelist settings for -namelist option"
+ ldesc="CICE specific namelist settings for -namelist option"
+></entry>
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - pop                                                       -->
+<!------------------------------------------------------------------------------>
+
+<entry id="OCN_COUPLING" 
+ type="char"
+ valid_values="full,partial"  
+ value="full" 
+ group="conf_pop2"
+ sdesc=" "
+ ldesc=" "
+></entry> 
+
+<entry id="OCN_ICE_FORCING" 
+ type="char"
+ valid_values="active,inactive"  
+ value="active" 
+ group="conf_pop2"
+ sdesc=" "
+ ldesc=" "
+></entry> 
+
+<entry id="OCN_CHL_TYPE" 
+ type="char"
+ valid_values="diagnostic,prognostic"  
+ value="diagnostic" 
+ group="conf_pop2"
+ sdesc=" "
+ ldesc=" "
+></entry> 
+
+<entry id="OCN_CO2_TYPE" 
+ type="char"
+ valid_values="constant,prognostic"  
+ value="constant" 
+ group="conf_pop2"
+ sdesc=" "
+ ldesc=" "
+></entry> 
+
+<entry id="OCN_TRANSIENT" 
+ type="char"
+ valid_values="unset,1850-2000"  
+ value="unset" 
+ group="conf_pop2"
+ sdesc=" "
+ ldesc=" "
+></entry> 
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - datm                                                      -->
+<!------------------------------------------------------------------------------>
+
+<entry id="DATM_MODE" 
+ type="char"
+ valid_values="CORE2_NYF,CORE2_IAF,TN460,CLM_QIAN,CLM1PT,CPLHIST3HrWx,CPLHIST3HrWxHfHrSol"  
+ value="CORE2_NYF" 
+ group="conf_datm"
+ sdesc="DATM7 mode."
+ ldesc="DATM7 mode."
+></entry> 
+
+<entry id="DATM_CLMNCEP_YR_ALIGN" 
+ type="integer"
+ valid_values="" 
+ value="1" 
+ group="conf_datm"
+ sdesc="year align"
+ ldesc="year align (simulation year corresponding to starting year) for CLM_QIAN mode"
+></entry> 
+
+<entry id="DATM_CLMNCEP_YR_START" 
+ type="integer"
+ valid_values="" 
+ value="2002" 
+ group="conf_datm"
+ sdesc="starting year to loop data over"
+ ldesc="starting year to loop data over for CLM_QIAN mode"
+></entry> 
+
+<entry id="DATM_CLMNCEP_YR_END" 
+ type="integer"
+ valid_values="" 
+ value="2004" 
+ group="conf_datm"
+ sdesc="ending year to loop data over"
+ ldesc="ending year to loop data over for CLM_QIAN mode"
+></entry> 
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - dice                                                      -->
+<!------------------------------------------------------------------------------>
+
+<entry id="DICE_MODE" 
+ valid_values="data_clim_1870,data_clim_2000,ssmi,ssmi_iaf" 
+ type="char"
+ value="data_clim_2000" 
+ group="conf_dice"
+ sdesc="DICE7 mode."
+ ldesc="DICE7 mode."
+></entry> 
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - docn                                                      -->
+<!------------------------------------------------------------------------------>
+
+<entry id="DOCN_MODE" 
+ type="char"
+ valid_values="data_clim_1870,data_clim_2000,som" 
+ value="data_clim_2000" 
+ group="conf_docn"
+ sdesc="valid values: data_clim_1870,data_clim_2000,som" 
+ ldesc="DOCN7 mode."
+></entry> 
+
+<!------------------------------------------------------------------------------>
+<!-- env_conf.xml - dlnd                                                      -->
+<!------------------------------------------------------------------------------>
+
+<entry id="DLND_MODE" 
+ type="char"
+ valid_values="CPLHIST,NULL" 
+ value="NULL" 
+ group="conf_dlnd"
+ sdesc="valid values: CPLHIST,NULL" 
+ ldesc="DLND7 mode."
+></entry> 
+
+<entry id="DLND_RUNOFF_MODE" 
+ type="char"
+ valid_values="CPLHIST,19BASIN,RX1" 
+ value="RX1" 
+ group="conf_dlnd"
+ sdesc="valid values: CPLHIST,19BASIN,RX1" 
+ ldesc="DLND7 runoff mode."
+></entry> 
+
+<!------------------------------------------------------------------------------>
+<!-- env_mach_pes.xml                                                         -->
+<!------------------------------------------------------------------------------>
+
+<entry id="NTASKS_ATM" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_atm"
+ sdesc="number of atmosphere tasks"
+ ldesc="number of atmosphere tasks"
+></entry>
+
+<entry id="NTHRDS_ATM" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_atm"
+ sdesc="number of atmosphere threads"
+ ldesc="number of atmosphere threads"
+></entry>
+
+<entry id="ROOTPE_ATM" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_atm"
+ sdesc="root atm mpi task"
+ ldesc="root atm mpi task"
+></entry>
+
+<entry id="NINST_ATM"
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_atm"
+ sdesc="Number of atmosphere instances"
+ ldesc="Number of atmosphere instances"
+></entry>
+
+<entry id="NTASKS_LND" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_lnd"
+ sdesc="number of land mpi tasks"
+ ldesc="number of land mpi tasks"
+></entry>
+
+<entry id="NTHRDS_LND" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_lnd"
+ sdesc="number of land mpi threads"
+ ldesc="number of land mpi threads"
+></entry>
+
+<entry id="ROOTPE_LND" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_lnd"
+ sdesc="root lnd mpi task"
+ ldesc="root lnd mpi task"
+></entry>
+
+<entry id="NINST_LND"
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_lnd"
+ sdesc="Number of land instances"
+ ldesc="Number of land instances"
+></entry>
+
+<entry id="NTASKS_ICE" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_ice"
+ sdesc="number of ice mpi tasks"
+ ldesc="number of ice mpi tasks"
+></entry>
+
+<entry id="NTHRDS_ICE" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_ice"
+ sdesc="number of ice mpi threads"
+ ldesc="number of ice mpi threads"
+></entry>
+
+<entry id="ROOTPE_ICE" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_ice"
+ sdesc="root ice mpi task"
+ ldesc="root ice mpi task"
+></entry>
+
+<entry id="NINST_ICE"
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_ice"
+ sdesc="Number of sea ice instances"
+ ldesc="Number of sea ice instances"
+></entry>
+
+<entry id="NTASKS_OCN" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_ocn"
+ sdesc="number of ocean mpi tasks"
+ ldesc="number of ocean mpi tasks"
+></entry>
+
+<entry id="NTHRDS_OCN" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_ocn"
+ sdesc="number of ocean mpi threads"
+ ldesc="number of ocean mpi threads"
+></entry>
+
+<entry id="ROOTPE_OCN" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_ocn"
+ sdesc="root ocn mpi task"
+ ldesc="root ocn mpi task"
+></entry>
+
+<entry id="NINST_OCN"
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_ocn"
+ sdesc="Number of ocean instances"
+ ldesc="Number of ocean instances"
+></entry>
+
+<entry id="NTASKS_CPL" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_cpl"
+ sdesc="number of coupler mpi tasks"
+ ldesc="number of coupler mpi tasks"
+></entry>
+
+<entry id="NTHRDS_CPL" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_cpl"
+ sdesc="number of coupler mpi threads"
+ ldesc="number of coupler mpi threads"
+></entry>
+
+<entry id="ROOTPE_CPL" 
+ type="char"
+ valid_values=""
+ value="0" 
+ group="mach_pes_cpl"
+ sdesc="root cpl mpi task"
+ ldesc="root cpl mpi task"
+></entry>
+
+<entry id="NTASKS_GLC" 
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_glc"
+ sdesc="number of glc mpi tasks"
+ ldesc="number of glc mpi tasks"
+></entry>
+
+<entry id="NTHRDS_GLC" 
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_glc"
+ sdesc="number of glc mpi threads"
+ ldesc="number of glc mpi threads"
+></entry>
+
+<entry id="ROOTPE_GLC" 
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_glc"
+ sdesc="root glc mpi task"
+ ldesc="root glc mpi task"
+></entry>
+
+<entry id="NINST_GLC"
+ type="char"
+ valid_values=""
+ value="0"
+ group="mach_pes_glc"
+ sdesc="Number of glacier instances"
+ ldesc="Number of glacier instances"
+></entry>
+
+<entry id="PSTRID_ATM"
+ type="integer"
+ valid_values="1"
+ value="1"
+ group="mach_pes_stride"
+ sdesc="stride of mpi tasks for atm comp - currently should always be set to 1"
+ ldesc="stride of mpi tasks for atm comp - currently should always be set to 1"
+></entry>
+
+<entry id="PSTRID_LND"
+ type="integer"
+ valid_values="1"
+ value="1"
+ group="mach_pes_stride"
+ sdesc="stride of mpi tasks for lnd comp - currently should always be set to 1"
+ ldesc="stride of mpi tasks for lnd comp - currently should always be set to 1"
+></entry>
+
+<entry id="PSTRID_ICE"
+ type="integer"
+ valid_values="1"
+ value="1"
+ group="mach_pes_stride"
+ sdesc="stride of mpi tasks for ice comp - currently should always be set to 1"
+ ldesc="stride of mpi tasks for ice comp - currently should always be set to 1"
+></entry>
+
+<entry id="PSTRID_OCN"
+ type="integer"
+ valid_values="1"
+ value="1"
+ group="mach_pes_stride"
+ sdesc="stride of mpi tasks for ocn comp - currently should always be set to 1"
+ ldesc="stride of mpi tasks for ocn comp - currently should always be set to 1"
+></entry>
+
+<entry id="PSTRID_CPL"
+ type="integer"
+ valid_values="1"
+ value="1"
+ group="mach_pes_stride"
+ sdesc="stride of mpi tasks for cpl comp - currently should always be set to 1"
+ ldesc="stride of mpi tasks for cpl comp - currently should always be set to 1"
+></entry>
+
+<entry id="PSTRID_GLC"
+ type="integer"
+ valid_values="1"
+ value="1"
+ group="mach_pes_stride"
+ sdesc="stride of mpi tasks for glc comp - currently should always be set to 1"
+ ldesc="stride of mpi tasks for glc comp - currently should always be set to 1"
+></entry>
+
+<entry id="TOTALPES"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="mach_pes_last"
+ sdesc="total number of pes (derived)"
+ ldesc="total number of pes (derived)"
+></entry>
+
+<entry id="PES_LEVEL"
+ type="char"
+ valid_values=""
+ value="UNSET"
+ group="mach_pes_last"
+ sdesc="pes level determined by automated initialization"
+ ldesc="pes level determined by automated initialization"
+></entry>
+
+<entry id="MAX_TASKS_PER_NODE" 
+ type="integer"
+ valid_values="" 
+ value="UNSET" 
+ group="mach_pes_last"
+ sdesc="maximum number of mpi tasks per node"
+ ldesc="maximum number of mpi tasks per node"
+></entry>
+
+<entry id="PES_PER_NODE" 
+ type="integer"
+ valid_values="" 
+ value="UNSET" 
+ group="mach_pes_last"
+ sdesc="pes per node for cost scaling"
+ ldesc="pes per node for cost scaling"
+></entry>
+
+<entry id="CCSM_PCOST"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="mach_pes_last"
+ sdesc="cost relative to 64 pes (derived)"
+ ldesc="cost relative to 64 pes (derived)"
+></entry>
+
+<entry id="CCSM_TCOST" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="mach_pes_last"
+ sdesc="relative cost of test ERS is 1"
+ ldesc="2**n relative cost of test ERS is 1"
+></entry>
+
+<entry id="CCSM_ESTCOST" 
+ type="integer"
+ valid_values="" 
+ value="0" 
+ group="mach_pes_last"
+ sdesc="relative cost of test ERS is 1"
+ ldesc="2**n relative cost of test ERS is 1"
+></entry>
+
+<entry id="CICE_AUTO_DECOMP"
+ type="logical"
+ valid_values="true,false"
+ value="true"
+ group="mach_pes_cice"
+ sdesc="if false, user can set their own cice decomp, otherwise configure sets it"
+ ldesc="if false, user can set their own cice decomp, otherwise configure sets it"
+></entry>
+
+<entry id="POP_AUTO_DECOMP"
+ type="logical"
+ valid_values="true,false"
+ value="true"
+ group="mach_pes_pop2"
+ sdesc="if false, user can set their own pop decomp, otherwise configure sets it"
+ ldesc="if false, user can set their own pop decomp, otherwise configure sets it"
+></entry>
+
+<!------------------------------------------------------------------------------>
+<!-- env_build.xml                                                            -->
+<!------------------------------------------------------------------------------>
+
+<entry id="EXEROOT" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="build_def"
+ sdesc="ccsm executable root directory"
+ ldesc="ccsm executable root directory"
+></entry> 
+
+<entry id="FRAMEWORK" 
+ type="char"
+ valid_values="MCT,ESMF" 
+ value="MCT" 
+ group="build_def"
+ sdesc="outmoded - this will go away "
+ ldesc="outmoded - this will go away "
+></entry>
+
+<entry id="COMP_INTERFACE" 
+ type="char"
+ valid_values="MCT,ESMF" 
+ value="MCT" 
+ group="build_def"
+ sdesc=" "
+ ldesc=" "
+></entry>
+
+<entry id="ESMF_LIBDIR" 
+ type="char"
+ valid_values="" 
+ value="" 
+ group="build_def"
+ sdesc="if not blank, use pre-built ESMF library"
+ ldesc="if not blank, use pre-built ESMF library"
+></entry>
+
+<entry id="USE_ESMF_LIB" 
+ type="char"
+ valid_values="TRUE,FALSE" 
+ value="FALSE" 
+ group="build_def"
+ sdesc="if TRUE, use the ESMF library specified by ESMF_LIBDIR"
+ ldesc="if TRUE, use the ESMF library specified by ESMF_LIBDIR"
+></entry>
+
+<entry id="DEBUG" 
+ type="logical"
+ valid_values="TRUE,FALSE" 
+ value="FALSE" 
+ group="build_def"
+ sdesc="Flag to turn on run and compile time debugging."
+ ldesc="Flag to turn on run and compile time debugging."
+></entry> 
+
+<entry id="BUILD_THREADED" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="build_def"
+ sdesc="If TRUE, always build model for openmp capability."
+ ldesc="If TRUE, always build model for openmp capability.
+   If FALSE, build model with openmp capability only if THREAD is > 1"
+></entry> 
+
+<entry id="USEPIO" 
+ type="logical"
+ valid_values="true,false"  
+ value="false" 
+ group="build_def"
+ sdesc="true implies use PIO library"
+ ldesc="true implies use PIO library"
+></entry> 
+
+<entry id="HIRES" 
+ type="logical"
+ valid_values="true,false"  
+ value="false" 
+ group="build_def"
+ sdesc="compile with HIRES CPP options"
+ ldesc="compile with HIRES CPP options"
+></entry> 
+
+<entry id="SPMD" 
+ type="logical" 
+ valid_values="TRUE,FALSE"  
+ value="TRUE" 
+ group="build_def"
+ sdesc="if FALSE mpi serial code is used, valid values are TRUE, FALSE"
+ ldesc="if FALSE mpi serial code is used, valid values are TRUE, FALSE
+        note that single column atmosphere model would want SPMD to FALSE
+        in generl, SPMD should be TRUE"  
+></entry> 
+
+<entry id="USE_MPISERIAL" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="build_def"
+ sdesc="TRUE implies code will be built using mpiserial lib"
+ ldesc="TRUE implies code will be built using mpiserial lib.
+        note normally USE_MPISERIAL is FALSE and thus a real mpi lib is used, 
+        but if a job uses only one mpi task, the mpiserial lib may be an alternative to real mpi,
+        for example, single column cam or clm generally use only one mpi task."
+></entry> 
+
+<entry id="MPISERIAL_SUPPORT" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="build_def"
+ sdesc="TRUE implies this machine supports the use of the mpiserial lib"
+ ldesc="TRUE implies this machine supports the use of the mpiserial lib.
+        note if a job uses only one mpi task, the mpiserial lib may be an alternative to real mpi,
+        but not all machines support the use of the mpiserial lib."
+></entry> 
+
+<entry id="GLC_NEC" 
+ type="integer"
+ valid_values="0,3,5,10" 
+ value="0" 
+ group="build_def"
+ sdesc="GLC number of elevation classes" 
+ ldesc="GLC number of elevation classes"
+></entry>
+
+<entry id="GMAKE_J" 
+ type="integer"
+ valid_values="" 
+ value="UNSET" 
+ group="build_def"
+ sdesc="number of processors for gmake"
+ ldesc="number of processors for gmake"
+></entry>
+
+<entry id="RUNDIR" 
+ type="char"
+ valid_values="" 
+ value="$EXEROOT/run" 
+ group="build_desc"
+ sdesc="run directory"
+ ldesc="run directory"
+></entry>
+
+<entry id="OBJROOT" 
+ type="char"
+ valid_values="" 
+ value="$EXEROOT" 
+ group="build_desc"
+ sdesc="top level build directory"
+ ldesc="top level build directory"
+></entry>
+
+<entry id="LIBROOT" 
+ type="char"
+ valid_values="" 
+ value="$EXEROOT/lib" 
+ group="build_desc"
+ sdesc="ccsm lib directory"
+ ldesc="ccsm lib directory"
+></entry>
+
+<entry id="INCROOT" 
+ type="char"
+ valid_values="" 
+ value="$EXEROOT/lib/include" 
+ group="build_desc"
+ sdesc="ccsm include directory"
+ ldesc="ccsm include directory"
+></entry>
+
+<entry id="CICE_BLCKX"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="build_cice"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="CICE_BLCKY"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="build_cice"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="CICE_MXBLCKS"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="build_cice"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="CICE_DECOMPTYPE"
+ type="char"
+ valid_values=""
+ value="0"
+ group="build_cice"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="OCN_TRACER_MODULES" 
+ type="char"
+ valid_values="" 
+ value="iage" 
+ group="build_pop2"
+ sdesc="any combination of: iage cfc ecosys"
+ ldesc="any combination of: iage cfc ecosys"
+></entry>
+
+<entry id="OCN_DAILY_OUTPUT"
+  type="logical"
+  valid_values="TRUE,FALSE"
+  value="FALSE"
+  group="build_pop2"
+  sdesc="Turns on daily output for POP"
+  ldesc="Turns on daily output for POP"
+></entry>
+
+<entry id="POP_BLCKX"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="build_pop2"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="POP_BLCKY"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="build_pop2"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="POP_MXBLCKS"
+ type="integer"
+ valid_values=""
+ value="0"
+ group="build_pop2"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="POP_DECOMPTYPE"
+ type="char"
+ valid_values=""
+ value="0"
+ group="build_pop2"
+ sdesc=""
+ ldesc=""
+></entry>
+
+<entry id="BUILD_COMPLETE" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="build_last"
+ sdesc="If TRUE, models, have been built successfully."
+ ldesc="If TRUE, models, have been built successfully.
+   If FALSE, build has not been done. User should not edit this.
+></entry> 
+
+<entry id="SMP_BUILD" 
+ type="char"
+ valid_values=""  
+ value="0" 
+ group="build_last"
+ sdesc="smp status of last build"  
+ ldesc="smp status of last build, binary string"
+></entry> 
+
+<entry id="SMP_VALUE" 
+ type="char"
+ valid_values=""  
+ value="0" 
+ group="build_last"
+ sdesc="smp status of current setup"  
+ ldesc="smp status of current setup, binary string"
+></entry> 
+
+<entry id="MACROS_STATUS" 
+ type="integer"
+ valid_values=""  
+ value="0" 
+ group="build_last"
+ sdesc="status of Macros file"  
+ ldesc="status of Macros file 0 is OK"
+></entry> 
+
+<!------------------------------------------------------------------------------>
+<!-- env_run.xml - drv                                                       -->
+<!------------------------------------------------------------------------------>
+
+<entry id="CONTINUE_RUN" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_def"
+ sdesc="A setting of TRUE implies a continuation run."
+ ldesc="A continue run extends an existing CCSM run exactly.                 
+        A setting of TRUE implies a continuation run."
+></entry>
+
+<entry id="RESUBMIT" 
+ type="integer"
+ valid_values=""  
+ value="0" 
+ group="run_def"
+ sdesc="if RESUBMIT is greater than 0, then will resubmit"
+ ldesc="if RESUBMIT is greater than 0, then will resubmit"
+></entry>
+
+<entry id="PTS_LAT" 
+ type="real(1)"
+ valid_values="" 
+ value="-999.99" 
+ group="run_def_pts"
+ sdesc="Latitude to find nearest points for points mode"
+ ldesc="Points mode latitudes"
+></entry>
+
+<entry id="PTS_LON" 
+ type="real(1)"
+ valid_values="" 
+ value="-999.99" 
+ group="run_def_pts"
+ sdesc="Longitude to find nearest points for points mode"
+ ldesc="Points mode longitudes"
+></entry>
+
+<entry id="CCSM_REPOTAG" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="run_desc"
+ sdesc="CCSM tag."
+ ldesc="CCSM tag."
+></entry> 
+
+<entry id="CASESTR" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="run_desc"
+ sdesc="case description"
+ ldesc="case description"
+></entry>
+
+<entry id="BUDGETS" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_flags"
+ sdesc=" "
+ ldesc=" "
+></entry>
+
+<entry id="DRV_THREADING" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_flags"
+ sdesc="Turns threading control on in the driver"
+ ldesc="Turns threading control on in the driver"
+></entry>
+
+<entry id="BFBFLAG" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_flags"
+ sdesc="turns on bfb option"
+ ldesc="turns on bfb option"
+></entry>
+
+<entry id="CHECK_TIMING" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="TRUE" 
+ group="run_flags"
+ sdesc="if TRUE, check timing"
+ ldesc="if TRUE, check timing"
+></entry>
+
+<entry id="INFO_DBUG" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="1" 
+ group="run_flags"
+ sdesc="level of debug output"
+ ldesc="level of debug output"
+></entry> 
+
+<entry id="TIMING_BARRIER" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_flags"
+ sdesc="if TRUE, turn on barriers in performing the timing calls"
+ ldesc="if TRUE, turn on barriers in performing the timing calls"
+></entry>
+
+<entry id="TIMER_LEVEL" 
+ type="integer"
+ valid_values="1,2,3,4,5,6,7,8,9,10"  
+ value="4" 
+ group="run_flags"
+ sdesc="call level for timer output"
+ ldesc="call level for timer output"
+></entry>
+
+<entry id="ATM_NCPL" 
+ type="char"
+ valid_values="" 
+ value="0" 
+ group="run_cpl"
+ sdesc="number of atm coupling intervals per day"
+ ldesc="number of atm coupling intervals per day"
+></entry>
+
+<entry id="LND_NCPL" 
+ type="char"
+ valid_values="" 
+ value="$ATM_NCPL" 
+ group="run_cpl"
+ sdesc="number of land coupling intervals per day (integer)"
+ ldesc="number of land coupling intervals per day (integer)"
+></entry>
+
+<entry id="ICE_NCPL" 
+ type="char"
+ valid_values="" 
+ value="$ATM_NCPL" 
+ group="run_cpl"
+ sdesc="number of ice coupling intervals per day (integer)"
+ ldesc="number of ice coupling intervals per day (integer)"
+></entry>
+
+<entry id="OCN_NCPL" 
+ type="char"
+ valid_values="" 
+ value="0" 
+ group="run_cpl"
+ sdesc="number of ocn coupling intervals per day (integer)"
+ ldesc="number of ocn coupling intervals per day (integer)"
+></entry>
+
+<entry id="OCN_TIGHT_COUPLING" 
+ type="logical"
+ valid_values="TRUE,FALSE" 
+ value="FALSE" 
+ group="run_cpl"
+ sdesc="if TRUE, treats ocean model like lnd/ice in coupling"
+ ldesc="if TRUE, treats ocean model like lnd/ice in coupling"
+></entry>
+
+<entry id="GLC_NCPL" 
+ type="integer"
+ valid_values="" 
+ value="1" 
+ group="run_cpl"
+ sdesc="number of glc coupling intervals per day (integer)"
+ ldesc="number of glc coupling intervals per day (integer)"
+></entry>
+
+<entry id="ATM_COMP_ICE_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge ice instances into atmosphere.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select ICE data merge type for mrg_x2a routines"
+></entry>
+
+<entry id="ATM_COMP_ICE_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer ICE instance index"
+ ldesc="Select ICE instance for single merge in mrg_x2a routines"
+></entry>
+
+<entry id="ICE_COMP_ATM_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge atmosphere instances into sea ice.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select atmosphere data merge type for mrg_x2i routines"
+></entry>
+
+<entry id="ICE_COMP_ATM_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer atmosphere instance index"
+ ldesc="Select atmosphere instance for single merge in mrg_x2i routines"
+></entry>
+
+<entry id="LND_COMP_ATM_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge atmosphere instances into land.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select atmosphere data merge type for mrg_x2l routines"
+></entry>
+
+<entry id="LND_COMP_ATM_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer atmosphere instance index"
+ ldesc="Select atmosphere instance for single merge in mrg_x2l routines"
+></entry>
+
+<entry id="OCN_COMP_ATM_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge atmosphere instances into ocean.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select atmosphere data merge type for mrg_x2o routines"
+></entry>
+
+<entry id="OCN_COMP_ATM_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer atmosphere instance index"
+ ldesc="Select atmosphere instance for single merge in mrg_x2o routines"
+></entry>
+
+<entry id="OCN_COMP_ICE_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge sea-ice instances into ocean.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select sea-ice data merge type for mrg_x2o routines"
+></entry>
+
+<entry id="OCN_COMP_ICE_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer sea-ice instance index"
+ ldesc="Select sea-ice instance for single merge in mrg_x2o routines"
+></entry>
+
+<entry id="ATM_FRACT_ICE_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge sea-ice instances for atmosphere-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select sea-ice data merge type for atmosphere grid in seq_frac_set routine"
+></entry>
+
+<entry id="ATM_FRACT_ICE_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer sea-ice instance index"
+ ldesc="Select sea-ice instance for single merge to atmosphere grid in seq_frac_set routine"
+></entry>
+
+<entry id="ATM_FRACT_LND_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge land instances for atmosphere-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select land data merge type for atmosphere grid in seq_frac_set routine"
+></entry>
+
+<entry id="ATM_FRACT_LND_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer land instance index"
+ ldesc="Select land instance for single merge to atmosphere grid in seq_frac_set routine"
+></entry>
+
+<entry id="ATM_FRACT_OCN_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge ocean instances for atmosphere-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select ocean data merge type for atmosphere grid in seq_frac_set routine"
+></entry>
+
+<entry id="ATM_FRACT_OCN_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer ocean instance index"
+ ldesc="Select ocean instance for single merge to atmosphere grid in seq_frac_set routine"
+></entry>
+
+<entry id="ICE_FRACT_ATM_MERGE_TYPE" 
+ type="char" 
+ valid_values="single,linked,random,arith-mean" 
+ value="single" 
+ group="run_cpl" 
+ sdesc="Merge atmosphere instances for sea-ice-grid fraction calculation.  Valid values: single,linked,random,arith-mean" 
+ ldesc="Select atmosphere data merge type for sea-ice grid in seq_frac_set routine" 
+></entry> 
+ 
+<entry id="ICE_FRACT_ATM_MERGE_INST" 
+ type="char" 
+ value="1" 
+ group="run_cpl" 
+ sdesc="valid values: Positive integer atmosphere instance index" 
+ ldesc="Select atmosphere instance for single merge to sea-ice grid in seq_frac_set routine" 
+></entry> 
+
+<entry id="ICE_FRACT_ICE_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge sea-ice instances for sea-ice-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select sea-ice data merge type for sea-ice grid in seq_frac_set routine"
+></entry>
+
+<entry id="ICE_FRACT_ICE_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer sea-ice instance index"
+ ldesc="Select sea-ice instance for single merge to sea-ice grid in seq_frac_set routine"
+></entry>
+
+<entry id="ICE_FRACT_OCN_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge ocean instances for sea-ice-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select ocean data merge type for sea-ice grid in seq_frac_set routine"
+></entry>
+
+<entry id="ICE_FRACT_OCN_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer ocean instance index"
+ ldesc="Select ocean instance for single merge to sea-ice grid in seq_frac_set routine"
+></entry>
+
+<entry id="LND_FRACT_ATM_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge atmosphere instances for land-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select atmosphere data merge type for land grid in seq_frac_set routine"
+></entry>
+
+<entry id="LND_FRACT_ATM_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer atmosphere instance index"
+ ldesc="Select atmosphere instance for single merge to land grid in seq_frac_set routine"
+></entry>
+
+<entry id="LND_FRACT_ICE_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge sea-ice instances for land-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select sea-ice data merge type for land grid in seq_frac_set routine"
+></entry>
+
+<entry id="LND_FRACT_ICE_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer sea-ice instance index"
+ ldesc="Select sea-ice instance for single merge to land grid in seq_frac_set routine"
+></entry>
+
+<entry id="OCN_FRACT_ATM_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge atmosphere instances for ocean-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select atmosphere data merge type for ocean grid in seq_frac_set routine"
+></entry>
+
+<entry id="OCN_FRACT_ATM_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer atmosphere instance index"
+ ldesc="Select atmosphere instance for single merge to ocean grid in seq_frac_set routine"
+></entry>
+
+<entry id="OCN_FRACT_ICE_MERGE_TYPE"
+ type="char"
+ valid_values="single,linked,random,arith-mean"
+ value="single"
+ group="run_cpl"
+ sdesc="Merge sea-ice instances for ocean-grid fraction calculation.  Valid values: single,linked,random,arith-mean"
+ ldesc="Select sea-ice data merge type for ocean grid in seq_frac_set routine"
+></entry>
+
+<entry id="OCN_FRACT_ICE_MERGE_INST"
+ type="char"
+ value="1"
+ group="run_cpl"
+ sdesc="valid values: Positive integer sea-ice instance index"
+ ldesc="Select sea-ice instance for single merge to ocean grid in seq_frac_set routine"
+></entry>
+
+<entry id="MRG_ATM_RANDOM_INST_SEED"
+ type="char"
+ value="0"
+ group="run_cpl"
+ sdesc="Integer seed for random atmosphere instance selection"
+ ldesc="Provide an integer seed for the random atmosphere instance selection"
+></entry>
+
+<entry id="MRG_ICE_RANDOM_INST_SEED"
+ type="char"
+ value="0"
+ group="run_cpl"
+ sdesc="Integer seed for random sea-ice instance selection"
+ ldesc="Provide an integer seed for the random sea-ice instance selection"
+></entry>
+
+<entry id="MRG_LND_RANDOM_INST_SEED"
+ type="char"
+ value="0"
+ group="run_cpl"
+ sdesc="Integer seed for random land instance selection"
+ ldesc="Provide an integer seed for the random land instance selection"
+></entry>
+
+<entry id="MRG_OCN_RANDOM_INST_SEED"
+ type="char"
+ value="0"
+ group="run_cpl"
+ sdesc="Integer seed for random ocean instance selection"
+ ldesc="Provide an integer seed for the random ocean instance selection"
+></entry>
+
+<entry id="RESTART_SINGLE_INST"
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE"
+ group="run_cpl"
+ sdesc="valid values: TRUE,FALSE" 
+ ldesc="Restart multi-instances using single-instance data"
+></entry>
+
+<entry id="LOGDIR" 
+ type="char"
+ valid_values=""  
+ value="$CASEROOT/logs" 
+ group="run_dout"
+ sdesc="save extra copy of log files here"
+ ldesc="save extra copy of log files here"
+></entry> 
+
+<entry id="BATCHQUERY" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="run_mach"
+ sdesc="command used to query batch system"
+ ldesc="command used to query batch system"
+></entry>
+
+<entry id="BATCHSUBMIT" 
+ type="char"
+ valid_values="" 
+ value="UNSET" 
+ group="run_mach"
+ sdesc="command used to submit to batch system"
+ ldesc="command used to submit to batch system"
+></entry>
+
+<entry id="DIN_LOC_ROOT_CSMDATA" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="run_din"
+ sdesc="ccsm inputdata directory"
+ ldesc="ccsm inputdata directory"
+></entry> 
+
+<entry id="DIN_LOC_ROOT_CLMQIAN" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="run_din"
+ sdesc="ccsm inputdata directory for CLM QIAN datm forcing files"
+ ldesc="ccsm inputdata directory for CLM QIAN datm forcing files"
+></entry> 
+
+<entry id="PRESTAGE_DATA" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_din"
+ sdesc="valid values: FALSE"
+ ldesc="if true, prestage data to DIN_LOC_ROOT" 
+></entry> 
+
+<entry id="DIN_LOC_ROOT" 
+ type="char"
+ valid_values=""  
+ value="$DIN_LOC_ROOT_CSMDATA"
+ group="run_din"
+ sdesc="local data input directory for CCSM prestaged data"
+ ldesc="local data input directory for CCSM prestaged data"
+></entry> 
+
+<entry id="DOUT_S" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="TRUE" 
+ group="run_dout"
+ sdesc="if TRUE, then short term archiving will be done"
+ ldesc="if TRUE, then short term archiving will be done"
+></entry>
+
+<entry id="DOUT_S_ROOT" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="run_dout"
+ sdesc="output local short term archiving root directory"
+ ldesc="output local short term archiving root directory"
+></entry> 
+
+<entry id="DOUT_S_SAVE_INT_REST_FILES" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="if TRUE, archive all interim restart files, not just those at eor"
+ ldesc="if TRUE, archive all interim restart files, not just those at eor"
+></entry> 
+
+<entry id="DOUT_L_MS" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="if TRUE, long term archiving will be done (if DOUT_S is also TRUE)"
+ ldesc="if TRUE, long term archiving will be done (if DOUT_S is also TRUE)"
+></entry>
+
+<entry id="DOUT_L_MSROOT" 
+ type="char"
+ valid_values=""  
+ value="UNSET" 
+ group="run_dout"
+ sdesc="output local long term archiving root directory"
+ ldesc="output local long term archiving root directory"
+></entry> 
+
+<entry id="DOUT_L_HTAR" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="long term archiver history tar flag, TRUE or FALSE"
+ ldesc="long term archiver history tar flag, TRUE or FALSE"
+></entry> 
+
+<entry id="DOUT_L_RCP" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="if TRUE, long term archiving is done via rcp commands"
+ ldesc="if TRUE, long term archiving is done via rcp commands"
+></entry>
+
+<entry id="DOUT_L_RCP_ROOT" 
+ type="char"
+ valid_values=""  
+ value="/CCSM/inputdata" 
+ group="run_dout"
+ sdesc="output remote long term archiving root directory"
+ ldesc="output remote long term archiving root directory"
+></entry> 
+
+<entry id="EPS_FRAC" 
+ type="real"
+ valid_values=""  
+ value="1.0e-02" 
+ group="run_flags"
+ sdesc="error tolerance for frac, real"
+ ldesc="error tolerance for frac, real"
+></entry>
+
+<entry id="EPS_AMASK" 
+ type="real"
+ valid_values=""  
+ value="1.0e-13" 
+ group="run_flags"
+ sdesc="error tolerance for atm mask, real"
+ ldesc="error tolerance for atm mask, real"
+></entry>
+
+<entry id="EPS_AGRID" 
+ type="real"
+ valid_values=""  
+ value="1.0e-12" 
+ group="run_flags"
+ sdesc="error tolerance for atm grid, real"
+ ldesc="error tolerance for atm grid, real"
+></entry>
+
+<entry id="EPS_AAREA" 
+ type="real"
+ valid_values=""  
+ value="9.0e-07" 
+ group="run_flags"
+ sdesc="error tolerance for atm area, real"
+ ldesc="error tolerance for atm area, real"
+></entry>
+
+<entry id="EPS_OMASK" 
+ type="real"
+ valid_values=""  
+ value="1.0e-06" 
+ group="run_flags"
+ sdesc="error tolerance for ocn mask, real"
+ ldesc="error tolerance for ocn mask, real"
+></entry>
+
+<entry id="EPS_OGRID" 
+ type="real"
+ valid_values=""  
+ value="1.0e-02" 
+ group="run_flags"
+ sdesc="error tolerance for ocn grid, real"
+ ldesc="error tolerance for ocn grid, real"
+></entry>
+
+<entry id="EPS_OAREA" 
+ type="real"
+ Valid_values=""  
+ value="1.0e-01" 
+ group="run_flags"
+ sdesc="error tolerance for ocn area, real"
+ ldesc="error tolerance for ocn area, real"
+></entry>
+
+<entry id="SHR_MAP_DOPOLE" 
+ type="logical"
+ Valid_values="TRUE,FALSE"  
+ value="TRUE" 
+ group="run_flags"
+ sdesc="invoke dopole in shr_map_mod"
+ ldesc="invoke dopole in shr_map_mod"
+></entry>
+
+<entry id="NPFIX" 
+ type="logical"
+ Valid_values="TRUE,FALSE"  
+ value="TRUE" 
+ group="run_flags"
+ sdesc="invoke npfix in map_atmocn"
+ ldesc="invoke npfix in map_atmocn"
+></entry>
+
+<entry id="AOFLUX_GRID" 
+ type="char"
+ Valid_values="ocn,atm"  
+ value="ocn" 
+ group="run_flags"
+ sdesc="grid for atm ocn flux calc"
+ ldesc="grid for atm ocn flux calc"
+></entry>
+
+<entry id="CCSM_BASELINE" 
+ type="char"
+ valid_values=""  
+ value="/UNSET" 
+ group="run_dout"
+ sdesc="standard ccsm baselines directory for testing"
+ ldesc="standard ccsm baselines directory for testing"
+></entry> 
+
+<entry id="CCSM_CPRNC" 
+ type="char"
+ valid_values=""  
+ value="/UNSET" 
+ group="run_dout"
+ sdesc="standard location of the cprnc tool"
+ ldesc="standard location of the cprnc tool"
+></entry> 
+
+<entry id="ATM_CDF64" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="flag for turning on 64bit netcdf output in atm history files"
+ ldesc="flag for turning on 64bit netcdf output in atm history files"
+></entry> 
+
+<entry id="LND_CDF64" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="flag for turning on 64bit netcdf output in lnd history files"
+ ldesc="flag for turning on 64bit netcdf output in lnd history files"
+></entry> 
+
+<entry id="ICE_CDF64" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="flag for turning on 64bit netcdf output in ice history files"
+ ldesc="flag for turning on 64bit netcdf output in ice history files"
+></entry> 
+
+<entry id="OCN_CDF64" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="flag for turning on 64bit netcdf output in ocn history files"
+ ldesc="flag for turning on 64bit netcdf output in ocn history files"
+></entry> 
+
+<entry id="CPL_CDF64" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout" 
+ sdesc="flag for turning on 64bit netcdf output in cpl history files"
+ ldesc="flag for turning on 64bit netcdf output in cpl history files"
+></entry> 
+
+<entry id="GLC_CDF64" 
+ type="logical"
+ valid_values="TRUE,FALSE"  
+ value="FALSE" 
+ group="run_dout"
+ sdesc="flag for turning on 64bit netcdf output in glc history files"
+ ldesc="flag for turning on 64bit netcdf output in glc history files"
+></entry> 
+
+<entry id="STOP_OPTION" 
+ type="char"
+ valid_values="none,never,nsteps,nstep,nseconds,nsecond,nminutes,nminute,nhours,nhour,ndays,nday,nmonths,nyears,nyear,date,ifdays0,end"
+ value="ndays" 
+ group="run_stop"
+ sdesc="ending simulation time"
+ ldesc="sets ending simultion time
+        if STOP_OPTION is:
+        [none/never], turns option off
+        [nstep/s]   , stops every STOP_N nsteps  , relative to current run start time
+        [nsecond/s] , stops every STOP_N nseconds, relative to current run start time
+        [nminute/s] , stops every STOP_N nminutes, relative to current run start time
+        [nhour/s]   , stops every STOP_N nhours  , relative to current run start time
+        [nday/s]    , stops every STOP_N ndays   , relative to current run start time
+        [nmonth/s]  , stops every STOP_N nmonths , relative to current run start time
+        [nyear/s]   , stops every STOP_N nyears  , relative to current run start time
+        [date]      , stops at STOP_DATE value
+        [ifdays0]   , stops at calenday day value when seconds are 0
+        [end]       , stops at end"
+></entry>
+
+<entry id="STOP_N" 
+ type="integer"
+ valid_values=""  
+ value="5" 
+ group="run_stop"
+ sdesc="provides additional info for STOP_OPTION setting"
+ ldesc="provides additional info for STOP_OPTION setting"
+></entry>
+
+<entry id="STOP_DATE" 
+ type="integer"
+ valid_values="" 
+ value="-999" 
+ group="run_stop"
+ sdesc="alternative yyyymmdd date option, negative value implies off"
+ ldesc="alternative yyyymmdd date optino, negative value implies off"
+></entry>
+
+<entry id="REST_OPTION" 
+ type="char"
+ valid_values=""  
+ value="$STOP_OPTION" 
+ group="run_rest"
+ sdesc="calendar_alarm (same options as STOP_OPTION)"
+ ldesc="calendar_alarm (same options as STOP_OPTION)"
+></entry>
+
+<entry id="REST_N" 
+ type="char"
+ valid_values=""  
+ value="$STOP_N" 
+ group="run_rest"
+ sdesc=" "
+ ldesc=" "
+></entry>
+
+<entry id="REST_DATE" 
+ type="char"
+ valid_values=""  
+ value="$STOP_DATE" 
+ group="run_rest"
+ sdesc="yyyymmdd"
+ ldesc="yyyymmdd"
+></entry>
+
+<entry id="AVGHIST_OPTION" 
+ type="char"
+ valid_values=""  
+ value="never" 
+ group="run_cplhist"
+ sdesc="calendar_alarm (same options as STOP_OPTION)"
+ ldesc="calendar_alarm (same options as STOP_OPTION)"
+></entry>
+
+<entry id="AVGHIST_N" 
+ type="char"
+ valid_values=""  
+ value="-999" 
+ group="run_cplhist"
+ sdesc=" "
+ ldesc=" "
+></entry>
+
+<entry id="AVGHIST_DATE" 
+ type="integer"
+ valid_values=""  
+ value="-999" 
+ group="run_cplhist"
+ sdesc="yyyymmdd"
+ ldesc="yyyymmdd"
+></entry>
+
+<entry id="HIST_64BIT" 
+ type="char"
+ valid_values=".false.,.true."  
+ value=".false." 
+ group="run_cplhist"
+ sdesc="use 32-but is default"
+ ldesc="use 32-but is default"
+></entry>
+
+<entry id="HIST_OPTION" 
+ type="char"
+ valid_values=""  
+ value="never" 
+ group="run_cplhist"
+ sdesc="calendar_alarm (same options as STOP_OPTION)"
+ ldesc="calendar_alarm (same options as STOP_OPTION, but relative to overall run start date)"
+></entry>
+
+<entry id="HIST_N" 
+ type="char"
+ valid_values=""  
+ value="-999" 
+ group="run_cplhist"
+ sdesc=" "
+ ldesc=" "
+></entry>
+
+<entry id="HIST_DATE" 
+ type="integer"
+ valid_values=""  
+ value="-999" 
+ group="run_cplhist"
+ sdesc="yyyymmdd"
+ ldesc="yyyymmdd"
+></entry>
+
+<entry id="TPROF_OPTION" 
+ type="char"
+ valid_values=""  
+ value="never" 
+ group="run_diag"
+ sdesc="calendar_alarm (same options as STOP_OPTION)"
+ ldesc="calendar_alarm (same options as STOP_OPTION, but relative to overall run start date)"
+></entry>
+
+<entry id="TPROF_N" 
+ type="char"
+ valid_values=""  
+ value="-999" 
+ group="run_diag"
+ sdesc=" "
+ ldesc=" "
+></entry>
+
+<entry id="TPROF_DATE" 
+ type="integer"
+ valid_values=""  
+ value="-999" 
+ group="run_diag"
+ sdesc="yyyymmdd"
+ ldesc="yyyymmdd"
+></entry>
+
+<entry id="BUDGET_INST" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="0" 
+ group="run_cplhist"
+ sdesc="output level for instantaneous budget diagnostics"
+ ldesc="output level for instantaneous budget diagnostics
+        0=none, 1=net summary, 2=+detailed surface, 3=+detailed atm"
+></entry>
+
+<entry id="BUDGET_DAILY" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="0" 
+ group="run_cplhist"
+ sdesc="output level for daily average budget diagnostics"
+ ldesc="output level for daily average budget diagnostics
+        0=none, 1=net summary, 2=+detailed surface, 3=+detailed atm"
+></entry>
+
+<entry id="BUDGET_MONTHLY" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="1" 
+ group="run_cplhist"
+ sdesc="output level for monthly average budget diagnostics"
+ ldesc="output level for monthly average budget diagnostics
+        0=none, 1=net summary, 2=+detailed surface, 3=+detailed atm"
+></entry>
+
+<entry id="BUDGET_ANNUAL" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="1" 
+ group="run_cplhist"
+ sdesc="output level for annual average budget diagnostics"
+ ldesc="output level for annual average budget diagnostics
+        0=none, 1=net summary, 2=+detailed surface, 3=+detailed atm"
+></entry>
+
+<entry id="BUDGET_LONGTERM_EOY" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="1" 
+ group="run_cplhist"
+ sdesc="output level for longterm average budget diagnostics written at end of year"
+ ldesc="output level for longterm average budget diagnostics written at end of year"
+        0=none, 1=net summary, 2=+detailed surface, 3=+detailed atm"
+></entry>
+
+<entry id="BUDGET_LONGTERM_STOP" 
+ type="integer"
+ valid_values="0,1,2,3"  
+ value="0" 
+ group="run_cplhist"
+ sdesc="output level for longterm average budget diagnostics written at end of run"
+ ldesc="output level for longterm average budget diagnostics written at end of run"
+        0=none, 1=net summary, 2=+detailed surface, 3=+detailed atm"
+></entry>
+
+<entry id="XMLMODE"
+ type="char"
+ valid_values="normal,expert"  
+ value="normal" 
+ group="run_last"
+ sdesc="xml format"
+ ldesc="xml format"
+></entry>
+
+</config_definition>

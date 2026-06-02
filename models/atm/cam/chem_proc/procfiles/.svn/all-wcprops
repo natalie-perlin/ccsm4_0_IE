@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/!svn/ver/21104/tools/proc_atm/chem_proc/trunk_tags/chem_proc3_6_05/procfiles
+END
+mo_chem.mod
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/!svn/ver/21104/tools/proc_atm/chem_proc/trunk_tags/chem_proc3_6_05/procfiles/mo_chem.mod
+END
+mo_grid.mod
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/!svn/ver/21104/tools/proc_atm/chem_proc/trunk_tags/chem_proc3_6_05/procfiles/mo_grid.mod
+END

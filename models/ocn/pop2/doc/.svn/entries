@@ -1,0 +1,70 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/doc
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2005-12-12T17:50:21.964636Z
+19
+mvr
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+IOdesign.tex
+file
+
+
+
+
+2011-11-03T17:49:32.000000Z
+1e82039d4bf8269655e446cc0144b46b
+2005-12-12T17:50:21.964636Z
+19
+mvr
+has-props
+
+GNUmakefile
+file
+
+
+
+
+2011-11-03T17:49:32.000000Z
+c152b2f4b3310e6d321cae44270469d3
+2005-12-12T17:50:21.964636Z
+19
+mvr
+has-props
+
+userguide
+dir
+
+io.eps
+file
+
+
+
+
+2011-11-03T17:49:32.000000Z
+1ee2204c89e845459eef2febd00f0ad8
+2005-12-12T17:50:21.964636Z
+19
+mvr
+has-props
+

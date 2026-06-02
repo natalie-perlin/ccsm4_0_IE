@@ -1,0 +1,95 @@
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme
+END
+pmgrid.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/pmgrid.F90
+END
+dycore.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/dycore.F90
+END
+io_dist.F90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/io_dist.F90
+END
+trunc.F90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/trunc.F90
+END
+dyn_grid.F90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/dyn_grid.F90
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/README
+END
+initcom.F90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/initcom.F90
+END
+dp_coupling.F90
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/dp_coupling.F90
+END
+stepon.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/stepon.F90
+END
+inidat.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/inidat.F90
+END
+dyn_comp.F90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/dyn_comp.F90
+END
+restart_dynamics.F90
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/restart_dynamics.F90
+END
+commap.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/commap.F90
+END
+spmd_dyn.F90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/spmd_dyn.F90
+END
+inital.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/dynamics/homme/inital.F90
+END

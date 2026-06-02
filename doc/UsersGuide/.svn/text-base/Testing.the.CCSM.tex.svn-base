@@ -1,0 +1,510 @@
+\newpage\section{Testing}
+\label{sec_testing}
+
+This section describes some of the practical tests that can be used to
+validate model installation as well as verify that key model features
+still work after source code modifications. Several pre-configured
+test cases are included in the CCSM3.0 distribution.  Their use is
+strong encouraged.  This section will be expanded as more
+pre-configured test cases are created.
+
+\textbf{These tests are provided for validation 
+and verification only and must not be used as starting points for
+production runs}.  The user should always start a production run by
+invoking the \textsf{\textbf{create\_newcase}} command.
+
+\subsection{Features to be tested}
+\label{subsec_features_to_be_tested}
+
+Below is a summary of some of the critical aspects of CCSM3 that are
+tested regularly as part of the CCSM development process.  These 
+tests are performed over a range of resolutions, component sets, and 
+machines.  For those features where pre-configured test cases exist, 
+the first three letters of the test case names are specified.  
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item 
+  {\bf Exact restart}: The ability to stop a run and then restart it
+  with bit-for-bit continuity is key to making long production runs. 
+  This is tested by executing a 10 day startup run, writing restarts at the end 
+  of day 5, and then restarting the run from the component restart files 
+  produced at day 5 and running for an additional 5 days.  The results 
+  at day 10 should be identical for both runs. Note that processor 
+  configuration (MPI processes, OpenMP threads, load balance) is not changed 
+  during these tests.  Test case names begin with "ER".  
+  \item 
+  {\bf Exact restart for branch runs}: The exact restart capability is tested 
+  in a similar way for branch runs.  Test case names begin with "BR".  
+  \item 
+  {\bf Exact restart for hybrid runs}: The exact restart capability is tested 
+  in a similar way for hybrid runs.  Test case names begin with "HY".  
+  \item 
+  {\bf Software Trapping}: Short CCSM runs are carried out regularly with
+  hardware and software trapping turned on.  Often, such 
+  trapping will detect code that produces floating-point exceptions, 
+  out-of-bounds array indexing and other run-time errors.  Runs with 
+  trapping turned on are typically much slower than production runs, 
+  but they provide extra confidence in the robustness of the code.  
+  Trapping is turned on automatically in these test cases via setting 
+  \textsl{\$DEBUG} to TRUE in \textsf{env\_run}.
+  Test case names begin with "DB".  
+  \item 
+  {\bf Regression}:  Often, a source code change is not expected to change 
+  results for one or more test case(s).  It is always a good idea to 
+  test this expectation.  A regression tests runs a test case and compares 
+  results with a previous run of the same test case.  The regression test 
+  fails if results are not identical.  Regression testing can be enabled 
+  for any pre-configured test case when the test case is created.  
+  \item 
+  {\bf Parallelization}: Several CCSM components produce bit-for-bit identical
+  results on different processor configurations.  Tests are carried out
+  to verify this capability with many different processor counts using MPI, 
+  OpenMP, hybrid parallel, and no parallelization.  Pre-configured test 
+  cases that compare runs made with different process configurations are 
+  under development.  
+  \item 
+  {\bf Science Validation}: CCSM science validation takes several
+  forms.  First, the model should run for several months or years
+  without any failures.  Second, multi-year and multi-century runs are
+  reviewed by scientists for problems, trends, and comparison with
+  observations.  Third, an automated climate validation test has been
+  developed at NCAR that compares two multi-decadel runs for climate
+  similarity.  This test is performed as a part of port validation and
+  for model changes.  Pre-configured test cases for automated climate
+  validation are under development.
+\end{itemize}
+
+\subsection{Testing script}
+
+The \textsf{\textbf{create\_test}} script is used to create the pre-configured 
+tests mentioned in section \ref{subsec_features_to_be_tested}.  A brief overview 
+of \textsf{\textbf{create\_test}} follows.
+
+\subsubsection {\textsf{\textbf{create\_test}}}
+
+The script \textsf{\textbf{create\_test}} in
+\textsf{\$CCSMROOT/scripts/} generates test cases automatically.
+\textsf{\textbf{create\_test}} was developed to facilitate rapid
+testing of CCSM3 under many different configurations with minimal
+manual intervention.  Many of the scripts and tools used by
+\textsf{\textbf{create\_newcase}} are also used by
+\textsf{\textbf{create\_test}}.  Following is a usage summary 
+for \textsf{\textbf{create\_test}}:
+
+\begin{verbatim}
+      method 1:
+      ========================================================
+ 
+      create_test -test <testcase> -mach <machine> -res <resolution>
+         -compset <component-set> [-testroot <test-root-directory>]
+         [-ccsmroot <ccsm-root-directory>] [-pes_file <PES_file>]
+         [-clean <clean_option>] [-inputdataroot <input-data-root-directory>]
+         [-testid <id>] [-regress <regress_action> -regress_name <baseline_name>
+         [-baselineroot <baseline_root_directory>] ]
+ 
+      method 2:
+      =========================================================
+ 
+      create_test -testname <full-test-name> [-testroot <test-root-directory>]
+         [-ccsmroot <ccsm-root-directory>] [-pes_file <PES_file>] [-testid <id>]
+         [-clean <clean_option>] [-inputdataroot <input-data-root-directory>]
+         [-baselineroot <baseline_root_directory>]
+ 
+      help option:
+      =========================================================
+ 
+      create_test -help
+\end{verbatim}
+
+\noindent
+An up-to-date version of the above text can be generated by typing the 
+\textsf{\textbf{create\_test}} command without any arguments.  
+\textsf{\textbf{create\_test}} must be invoked from the 
+\textsf{\$CCSMROOT/ccsm3/scripts/} directory.  Detailed descriptions of 
+options and usage examples can be obtained via the \textsf{\textbf{-help}} 
+option:  
+\begin{verbatim}
+ > create_test -help
+\end{verbatim}
+\noindent
+Note that the \textsf{\textbf{-ccsmroot}} and \textsf{\textbf{-testid}} 
+options are primarily used by developers to test \textsf{\textbf{create\_test}}.  
+Normally these options should be avoided as incorrect use can lead to obscure 
+errors.  
+
+In general, test cases are created for a
+supported machine, resolution and component-set combination.  Test
+cases generated using the second method above use the standard CCSM3
+shorthand test case naming convention.  For example,
+\begin{verbatim}
+ > create_test -testname TER.01a.T42_gx1v3.B.blackforest 
+               -testroot /ptmp/$USER/tst
+\end{verbatim}
+\noindent creates an exact restart test, ER.01a, at T42\_gx1v3 resolution for
+component set B on machine blackforest.  An equivalent command using the first 
+method is:  
+\begin{verbatim}
+ > create_test -test ER.01a -mach blackforest -res T42_gx1v3 -compset B 
+               -testroot /ptmp/$USER/tst
+\end{verbatim}
+Note that in using method 2, an extra ``T'' must prepend the testname
+in the ``-test'' argument.  The \textsf{\textbf{-testroot}}
+option causes \textsf{\textbf{create\_test}} to create the test in the directory
+\begin{verbatim}
+     /ptmp/$USER/tst/TER.01a.T42_gx1v3.B.blackforest.TESTID/
+\end{verbatim}
+\noindent
+where TESTID is a unique integer string identifying the test.  TESTID is generated 
+automatically by \textsf{\textbf{create\_test}}.  The intent of TESTID is to make 
+it difficult to accidentally overwrite a previously created test with a new one.  
+
+If the \textsf{\textbf{-testroot}} option is not used,
+\textsf{\textbf{create\_test}} creates 
+the test in the \textsf{\$CCSMROOT/ccsm3/scripts/} directory.  It is much safer to 
+create tests in a completely separate directory.  We recommend that the 
+\textsf{\textbf{-testroot}} option always be used and that the test root directory 
+always be outside of the \textsf{\$CCSMROOT/} tree.  
+
+\subsubsection{Using \textsf{\textbf{create\_test}}}
+
+The following steps should be followed to create a new test case.  Sample commands 
+follow most steps.  
+
+\begin{enumerate}\setlength{\parskip}{-0.1cm}
+  \item Go to the CCSM scripts directory \textsf{\$CCSMROOT/ccsm3/scripts/}
+\begin{verbatim}
+ > cd $CCSMROOT/ccsm3/scripts/
+\end{verbatim}
+  \item Execute \textsf{\textbf{create\_test}}:
+\begin{verbatim}
+ > ./create_test -testname TER.01a.T42_gx1v3.B.blackforest 
+                 -testroot /ptmp/$USER/tst
+\end{verbatim}
+Note that \textsf{\textbf{create\_test}} prints the location of the test directory
+\begin{verbatim}
+ ...
+ Successfully created new case root directory \
+       /ptmp/$USER/tst/TER.01a.T42_gx1v3.B.blackforest.163729
+ ...
+\end{verbatim}
+  \item Go to the test directory:
+\begin{verbatim}
+ > cd /ptmp/$USER/tst/TER.01a.T42_gx1v3.B.blackforest.163729
+\end{verbatim}
+\item 
+Build the model interactively:
+\begin{verbatim}
+ > ./TER.01a.T42_gx1v3.B.blackforest.163729.build
+\end{verbatim}
+\item 
+Edit the test script to modify the default batch queue setting (optional):
+\begin{verbatim}
+ > vi ./TER.01a.T42_gx1v3.B.blackforest.163729.test
+\end{verbatim}
+\item 
+Submit the test script to the batch queueing system (using llsubmit, or qsub, or ...):
+\newline {\bf Note that users must submit the test script} 
+\begin{verbatim}
+       TER.01a.T42_gx1v3.B.blackforest.163729.test
+\end{verbatim}
+\noindent {\bf NOT the run script} 
+\begin{verbatim}
+       TER.01a.T42_gx1v3.B.blackforest.163729.run.
+\end{verbatim}
+\begin{verbatim}
+ > llsubmit ./TER.01a.T42_gx1v3.B.blackforest.163729.test
+\end{verbatim}
+\item 
+When the batch job completes, the result of the test will be written
+to file \textsf{Teststatus.out} Examine \textsf{Teststatus.out} to
+find out if the test passed: If the last line of
+\textsf{Teststatus.out} is "PASS", then the test passed.  Otherwise,
+the test either failed or did not run.
+\end{enumerate}
+
+A script, \textsf{batch.\$MACH}, is created in
+\textsf{\$CCSMROOT/ccsm3/scripts/} the first time \textsf{\textbf{create\_test}} 
+is invoked for a test root directory.  This file will contain both the 
+interactive command to build the test and the batch submission command to 
+run the test.  Each time a new test is subsequently created in the same test 
+root directory, build and run commands for the new test are appended to
+\textsf{batch.\$MACH}.  Thus, \textsf{batch.\$MACH} can be used as follows to easily 
+build and run a whole sequence of tests that share the same test root
+directory.
+\begin{verbatim}
+      > cd /ptmp/$USER/tst
+      > ./batch.$MACH
+\end{verbatim}
+The test scripts (\textsf{TER.01a.T42\_gx1v3.B.blackforest.163729.test}, etc.)  should
+be modified prior to running \textsf{batch.\$MACH} if the default
+queue is not adequate. Finally, if a new series of tests are to be
+created, \textsf{batch.\$MACH} should be deleted before
+\textsf{\textbf{create\_test}} is invoked again.
+
+\subsubsection{Available tests}
+
+The following list comprises the most commonly used tests. A full
+list of all available tests is obtained by running
+\textsf{\textbf{create\_test -help}}.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item {\bf SM.01a} = Smoke test. \newline
+                  Model does a 5 day startup run. \newline
+                  The test passes if the run finishes without errors.  
+  \item {\bf ER.01a} = Exact restart test for startup run. \newline
+                  Model does a 10 day startup test, writing a restart file at day 5. 
+                  A restart run is then done starting from day 5 of the startup run
+                  of the initial 10 day run. \newline
+                  The test passes if the restart run is identical to the last 5 days of the 
+                  startup run.
+  \item {\bf ER.01b} = Same as ER.01a but with IPCC\_MODE set to 1870\_CONTROL
+  \item {\bf ER.01e} = Same as ER.01a but with IPCC\_MODE set to RAMP\_CO2\_ONLY
+  \item {\bf DB.01a} = Software trapping test. \newline
+                  Model does a 5 day startup run where \textsl{\$DEBUG} 
+                  is set to TRUE in \textsf{env\_run}. \newline
+                  The test passes if the run finishes without errors.
+  \item {\bf BR.01a} = Branch run test. \newline
+                  Model executes a startup reference run followed by branch run using
+                  the reference run restart output for initialization. \newline
+                  The test passes if the branch run is identical to the reference run.
+  \item {\bf BR.02a} = Exact restart test of branch run. \newline
+                  Model does a branch run test followed by an exact restart test of the 
+                  branch run (executes a startup, branch, and continue run). \newline
+                  The test passes if the restart run is identical to the last 
+                  5 days of the branch run.
+  \item {\bf HY.01a} = Hybrid run test. \newline
+                  Model executes a startup reference run followed by a hybrid run using 
+                  the reference run output for initialization. \newline
+                  The test passes if the hybrid run finishes without errors (this
+                  is effectively a smoke test of a hybrid run).
+  \item {\bf HY.02a} = Exact restart test of hybrid run. \newline
+                  Model executes a hybrid run followed by an exact restart test
+                  of the hybrid run (executes a startup, hybrid, and continue run). \newline
+                  The test passes if the restart run is identical to the hybrid run.
+\end{itemize}
+
+Users are encouraged to provide feedback and suggestions for new CCSM 
+tests by sending email to \textbf{csm@ucar.edu}.
+
+\subsection{Common \textsf{\textbf{create\_test}} use cases}
+\label{subsec_test_use_cases}
+
+The two most common applications of CCSM tests are described in more detail 
+below.  
+
+\subsubsection{Validation of an Installation}
+\label{subsubsec_install_validation}
+
+After installing CCSM3.0, it is recommended that users run the following 
+suite of low-resolution tests before starting scientific runs.  If these 
+tests all pass it is very likely that installation has been done properly 
+for the tested resolution and component set.  
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item {\bf TER.01a.T31\_gx3v5.B}
+  \item {\bf TDB.01a.T31\_gx3v5.B}
+  \item {\bf TBR.01a.T31\_gx3v5.B}
+  \item {\bf TBR.02a.T31\_gx3v5.B}
+  \item {\bf THY.01a.T31\_gx3v5.B}
+  \item {\bf THY.02a.T31\_gx3v5.B}
+\end{itemize}
+
+The sample session below demonstrates how this test suite can be built and 
+run on the IBM "bluesky" machine at NCAR.  Note that when testing on machines 
+located at other sites, the \textsf{\textbf{-inputdataroot}} option can be used 
+to tell \textsf{\textbf{create\_test}} where to find input data sets.  See the 
+text generated by \textsf{\textbf{create\_test -help}} for more about this 
+option.  Also see section \ref{subsubsec_src_change_verification} for an 
+example showing use of the \textsf{\textbf{-inputdataroot}} option.  
+
+\begin{enumerate}\setlength{\parskip}{-0.1cm}
+  \item Create a new directory for testing:
+\begin{verbatim}
+ > mkdir -p /ptmp/$USER/tstinstall
+\end{verbatim}
+  \item Go to the CCSM scripts directory \textsf{\$CCSMROOT/ccsm3/scripts/}
+\begin{verbatim}
+ > cd $CCSMROOT/ccsm3/scripts/
+\end{verbatim}
+  \item Execute \textsf{\textbf{create\_test}} for each test case:
+\begin{verbatim}
+ > ./create_test -testname TER.01a.T31_gx3v5.B.bluesky 
+                 -testroot /ptmp/$USER/tstinstall
+ > ./create_test -testname TDB.01a.T31_gx3v5.B.bluesky 
+                 -testroot /ptmp/$USER/tstinstall
+ > ./create_test -testname TBR.01a.T31_gx3v5.B.bluesky 
+                 -testroot /ptmp/$USER/tstinstall
+ > ./create_test -testname TBR.02a.T31_gx3v5.B.bluesky 
+                 -testroot /ptmp/$USER/tstinstall
+ > ./create_test -testname THY.01a.T31_gx3v5.B.bluesky 
+                 -testroot /ptmp/$USER/tstinstall
+ > ./create_test -testname THY.02a.T31_gx3v5.B.bluesky 
+                 -testroot /ptmp/$USER/tstinstall
+\end{verbatim}
+  \item Go to the test directory:
+\begin{verbatim}
+ > cd /ptmp/$USER/tstinstall/
+\end{verbatim}
+  \item Edit the test scripts to modify the default batch queue (optional):
+\begin{verbatim}
+ > vi ./T*/*test
+\end{verbatim}
+  \item Build and submit all of the tests:
+\begin{verbatim}
+ > ./batch.bluesky
+\end{verbatim}
+  \item Check test results. \newline
+        When the batch jobs complete, look for test results in 
+        \textsf{T*/Teststatus.out}.  If a test fails, then model 
+        installation may not be correct.  
+\end{enumerate}
+
+Users are advised to run additional test that specifically 
+exercise features they plan to use (such as other component sets, 
+model resolutions, dynamical cores, etc.).  
+
+\subsubsection{Verification of Source Code Changes}
+\label{subsubsec_src_change_verification}
+
+When model source code is modified, several tests should be run to verify 
+that essential model features have not been broken.  The following suite 
+should be run at a resolution of the users choosing:  
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item {\bf TER.01a.*.B}
+  \item {\bf TDB.01a.*.B}
+  \item {\bf TBR.02a.*.B}
+  \item {\bf THY.02a.*.B}
+\end{itemize}
+
+Users are advised to run additional test that specifically 
+exercise features they plan to use (such as other component sets, 
+model resolutions, dynamical cores, etc.).  
+
+In some cases, source code modifications are not intended to cause any 
+changes in model output.  Examples include structural improvements or 
+addition of new features that can be turned off at run time (or, 
+less preferably, at build time).  The regression testing features of 
+\textsf{\textbf{create\_test}} can be used to quickly determine if 
+model output has been changed unintentionally.  
+
+CCSM regression testing has two phases: baseline data set generation and 
+comparison with a baseline data set.  In the first phase, a test case is 
+run using a "known-good" version of CCSM and model output is 
+stored as a "baseline".  A "known-good" version might be an unmodified 
+copy of CCSM3.0, or it might be a version in which the user has confidence in
+due to previous testing.  In the second phase, the same test case is run 
+using newly modified CCSM source code and model output is compared with 
+the "baseline".  The test passes if there are no differences.  Baseline 
+data set generation and comparison are both enabled using the 
+\textsf{\textbf{-regress}} and \textsf{\textbf{-regress\_name}} options 
+to \textsf{\textbf{create\_test}}.  Use \textsf{\textbf{-regress generate}} 
+for baseline generation or \textsf{\textbf{-regress compare}} for baseline 
+comparison.  Every baseline data set must have a unique name.  When generating 
+a new baseline data set, use the \textsf{\textbf{-regress\_name}} option 
+to specify the new name.  When comparing with an existing baseline data set, 
+use the \textsf{\textbf{-regress\_name}} option to specify an existing name.
+
+The sample session below demonstrates baseline data set generation and 
+comparison for a single test case, \textsf{\textbf{ER.01a}} using the 
+IBM "bluesky" machine at NCAR.  Note that when testing on machines
+located at other sites, the \textsf{\textbf{-baselineroot}} option can 
+be used to tell \textsf{\textbf{create\_test}} where baseline data sets 
+should be located.  Also, the \textsf{\textbf{-inputdataroot}} option 
+can be used to tell \textsf{\textbf{create\_test}} where to find input 
+data sets.  Both of these options are used in the sample session below.  
+Also, see the text generated by \textsf{\textbf{create\_test -help}} for 
+more about this option.  In the sample session, assume that the 
+"known-good" version is stored in \textsf{\$CCSMROOTOK/ccsm3/} and the 
+version under test is stored in \textsf{\$CCSMROOT/ccsm3/}.  
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item Create a new directory for testing:
+\begin{verbatim}
+ > mkdir -p /ptmp/$USER/tstregress
+\end{verbatim}
+
+\item \textbf{Create the baseline data set:}  
+\begin{enumerate}\setlength{\parskip}{-0.1cm}
+  \item Create a new directory for the baseline data set:
+\begin{verbatim}
+ > mkdir -p /ptmp/$USER/mybaseline
+\end{verbatim}
+  \item Go to the CCSM scripts directory for the "known-good" version 
+       \textsf{\$CCSMROOTOK/ccsm3/scripts/}:
+  \item Execute \textsf{\textbf{create\_test}} with baseline generation:
+      This use of the \textsf{\textbf{-inputdataroot}} option assumes that CCSM input 
+      data sets exist in \textsf{/ptmp/\$USER/mybaseline/}.
+\begin{verbatim}
+ > create_test -test ER.01a -mach bluesky -res T31_gx3v5 -compset B 
+               -inputdataroot /ptmp/$USER/CCSM3.0/inputdata -regress generate 
+               -regress_name mynewbaseline -baselineroot /ptmp/$USER/mybaseline 
+               -testroot /ptmp/$USER/tstregress
+\end{verbatim}
+  \item Go to the test directory:
+\begin{verbatim}
+ > cd /ptmp/$USER/tstregress/TER.01a.T31_gx3v5.B.bluesky.G.130344/
+\end{verbatim}
+  \item Build the model interactively:
+\begin{verbatim}
+ > ./TER.01a.T31_gx3v5.B.bluesky.G.130344.build
+\end{verbatim}
+  \item Edit the test script to select queue for batch submission (optional):
+\begin{verbatim}
+ > vi ./TER.01a.T31_gx3v5.B.bluesky.G.130344.test
+\end{verbatim}
+  \item Submit the test script to the batch queue system (using llsubmit, or qsub, or ...):
+\begin{verbatim}
+ > llsubmit ./TER.01a.T31_gx3v5.B.bluesky.G.130344.test
+\end{verbatim}
+  \item Check test results. \newline
+        When the batch jobs complete, look for test results in 
+        \textsf{Teststatus.out}.  If a test fails, then something 
+        is wrong with the "known-good" model (i.e. maybe it is not 
+        good after all).  Fix the problem and start over from step 1.  
+        The new baseline data set will be stored in the specified 
+        baseline root directory with the specified name if and only if 
+        the ER.01a test case passes.  Verify that model output was 
+        stored in the directory \newline
+        \textsf{/ptmp/\$USER/mybaseline/mynewbaseline/TER.01a.T31\_gx3v5.B.bluesky}. \newline
+\end{enumerate}
+
+\item \textbf{Compare with the baseline data set:}  
+\begin{enumerate}\setlength{\parskip}{-0.1cm}
+\item Go to the CCSM scripts directory for the version under test \textsf{\$CCSMROOT/ccsm3/scripts/}:
+\item Execute \textsf{\textbf{create\_test}} with baseline comparison:
+\begin{verbatim}
+ > create_test -test ER.01a -mach bluesky -res T31_gx3v5 -compset B 
+               -inputdataroot /ptmp/$USER/CCSM3.0/inputdata -regress compare 
+               -regress_name mynewbaseline -baselineroot /ptmp/$USER/mybaseline 
+               -testroot /ptmp/$USER/tstregress
+\end{verbatim}
+  \item Go to the test directory:
+\begin{verbatim}
+ > cd /ptmp/$USER/tstregress/TER.01a.T31_gx3v5.B.bluesky.C.162532/
+\end{verbatim}
+  \item Build the model interactively:
+\begin{verbatim}
+ > ./TER.01a.T31_gx3v5.B.bluesky.C.162532.build
+\end{verbatim}
+  \item Edit the test script to select queue for batch submission (optional):
+\begin{verbatim}
+ > vi ./TER.01a.T31_gx3v5.B.bluesky.C.162532.test
+\end{verbatim}
+  \item Submit the test script to the batch queueing system (using llsubmit, or qsub, or ...):
+\begin{verbatim}
+ > llsubmit ./TER.01a.T31_gx3v5.B.bluesky.C.162532.test
+\end{verbatim}
+  \item Check test results:
+        When the batch jobs complete, look for test results in 
+        \textsf{Teststatus.out}.  If baseline comparison failed, 
+        then the two models are not producing identical reults.  
+\end{enumerate}
+\end{itemize}
+
+Note that coupler log files are currently used for baseline comparison.  Since 
+these are ASCII text files it is possible, though unlikely, that a very small 
+error appearing late in a test run might escape detection.  The baseline data 
+sets also include full-precision coupler history files.  In a future patch these 
+will be compared too to reduce chances of undetected bit-for-bit changes.  
+

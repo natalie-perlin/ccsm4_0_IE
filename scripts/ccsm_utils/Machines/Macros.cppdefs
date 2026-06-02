@@ -1,0 +1,38 @@
+#===============================================================================
+# set CPP options (must use this before any flags or cflags settings)
+# Scripts build: this file is prepended to the $CASEROOT/Macros.machine file 
+# by create_newcase
+# Cam build: this file is prepended to the $cam_bld/Macros file 
+# by cam's configure
+#===============================================================================
+
+CPPDEFS := $(USER_CPPDEFS)
+
+# HIRES is currently only defined in env_build.xml
+ifeq ($(HIRES),true)
+   CPPDEFS += -D_HIRES
+endif
+
+# USEPIO is currently only defined by in env_build.xml
+ifeq ($(USEPIO),true)
+   CPPDEFS += -D_PNETCDF -DUSEMPIIO -D_USE_FLOW_CONTROL  ## Keep _USE_FLOW_CONTROL???
+endif
+
+# USE_ESMF_LIB is currently only defined by in env_build.xml
+ifeq ($(USE_ESMF_LIB), TRUE)
+   CPPDEFS += -DUSE_ESMF_LIB
+endif
+
+
+# CCSM_BGC is currently only defined in env_conf.xml
+ifneq ($(CCSM_BGC),)
+  ifneq ($(CCSM_BGC),none)
+    CPPDEFS += -D$(CCSM_BGC)
+  endif
+endif
+
+# GLC_NEC is defined in env_conf.xml
+ifneq ($(GLC_NEC),0)
+   CPPDEFS += -DGLC_NEC_$(GLC_NEC)
+endif
+

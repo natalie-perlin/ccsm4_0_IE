@@ -1,0 +1,143 @@
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf
+END
+chkdims.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/chkdims.f90
+END
+varf2c.f90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/varf2c.f90
+END
+map_i.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/map_i.f90
+END
+fmain.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/fmain.f90
+END
+inimland.f90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/inimland.f90
+END
+endrun.f90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/endrun.f90
+END
+wrap_nf.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/wrap_nf.f90
+END
+ao.f90
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/ao.f90
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/README
+END
+shr_kind_mod.f90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/shr_kind_mod.f90
+END
+binf2c.f90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/binf2c.f90
+END
+area_ave.f90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/area_ave.f90
+END
+sm121.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/sm121.f90
+END
+lininterp.f90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/lininterp.f90
+END
+handle_error.f90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/handle_error.f90
+END
+map2f.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/map2f.f90
+END
+sghphis.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/sghphis.f90
+END
+cell_area.f90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/cell_area.f90
+END
+ao_i.f90
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/ao_i.f90
+END
+terrain_filter.f90
+K 25
+svn:wc:ra_dav:version-url
+V 114
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/terrain_filter.f90
+END
+max_ovr.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/max_ovr.f90
+END
+interplandm.f90
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/interplandm.f90
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definesurf/Makefile
+END

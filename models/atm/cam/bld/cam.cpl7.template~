@@ -1,0 +1,261 @@
+#! /bin/csh -f
+
+if !(-d ${CASEBUILD}) mkdir ${CASEBUILD}
+if !(-d ${CASEBUILD}/camconf) mkdir ${CASEBUILD}/camconf
+
+#--------------------------------------------------------------------
+# Create "ccsm_namelist" file in camconf/ directory
+#--------------------------------------------------------------------
+
+## Set output filenames
+
+set ccsm_namelist_file  = ${CASEBUILD}/camconf/ccsm_namelist
+
+set cam_input_data_file = ${CASEBUILD}/cam.input_data_list
+
+set cam_buildnml_file   = ${CASEBUILD}/cam.buildnml.csh
+set cam_buildexe_file   = ${CASEBUILD}/cam.buildexe.csh
+
+set refdate_suffix = ${RUN_REFDATE}-00000
+
+# --- set initial or hybrid datasets
+
+set nrevsn_nml      = ' '
+set nrevsn_dom_nml  = ' '
+if ((${RUN_TYPE} == 'branch') || (${RUN_TYPE} == 'hybrid')) then
+   if ((${NINST_ATM} > 1) && (${RESTART_SINGLE_INST} != 'TRUE')) then  
+       set nrevsn_nml      = ${RUNDIR}/${RUN_REFCASE}.cam2.\$\{atm_inst_counter\}.r.${refdate_suffix}.nc
+       set nrevsn_dom_nml  = ${RUNDIR}/${RUN_REFCASE}.camdom.\$\{atm_inst_counter\}.r.${refdate_suffix}
+   else
+       set nrevsn_nml      = ${RUNDIR}/${RUN_REFCASE}.cam2.r.${refdate_suffix}.nc
+       set nrevsn_dom_nml  = ${RUNDIR}/${RUN_REFCASE}.camdom.r.${refdate_suffix}
+   endif
+endif
+
+if ((${NINST_ATM} > 1) && (${RESTART_SINGLE_INST} != 'TRUE')) then
+    set ncdata_file = ${RUN_REFCASE}.cam2.\$\{atm_inst_counter\}.i.${refdate_suffix}.nc
+else
+    set ncdata_file = ${RUN_REFCASE}.cam2.i.${refdate_suffix}.nc
+endif
+
+# Determine dtime (needed below)
+
+@ cam_dtime = ( 3600 * 24 ) / ${ATM_NCPL}
+
+if (${COMP_OCN} == camdom ) then
+    cat >! ${ccsm_namelist_file} << EOF1
+ &dom_inparm
+ dom_branch_file= '${nrevsn_dom_nml}'
+ /
+EOF1
+endif
+
+cat >> ${ccsm_namelist_file} << EOF1
+ &cam_inparm
+ dtime          =  ${cam_dtime}
+ cam_branch_file= '${nrevsn_nml}'
+ co2vmr         = ${CCSM_CO2_PPMV}e-6
+ phys_loadbalance  = 2
+EOF1
+
+if (${RUN_TYPE} == 'hybrid') then
+    cat >> ${ccsm_namelist_file} << EOF1
+ ncdata  = '${ncdata_file}'
+EOF1
+endif
+
+cat >> ${ccsm_namelist_file} << EOF1
+/
+EOF1
+
+# Allow the user to supply namelist values by putting them in the file
+# $CASEROOT/user_nl_cam.  The file should contain
+# a valid namelist, just like any file that supplies user input to
+# build-namelist via the -infile argument.
+if (-f $CASEROOT/user_nl_cam) then
+   cat $CASEROOT/user_nl_cam >> $CASEBUILD/camconf/ccsm_namelist || exit -1
+endif
+
+#--------------------------------------------------------------------
+# Invoke cam configure and build-namelist utility
+# output will go in $CASEBUILD/camconf
+#--------------------------------------------------------------------
+
+cd ${CASEBUILD}/camconf || exit -1
+
+# invoke configure
+#-----------------------------------
+set ocn = "-ocn none"
+if (${COMP_OCN} == camdom) set ocn = "-ocn dom"
+
+# Some settings for single column mode.
+
+set scm = ""
+set scmb = ""
+set spmd = ""
+
+if (${PTS_MODE} == 'TRUE') then
+   set scm = "-scam -nosmp"
+   set scmb = "scmlon=$PTS_LON scmlat=$PTS_LAT"
+   set spmd = "-nospmd"
+else
+   if ($USE_MPISERIAL == 'TRUE') then
+     set spmd = "-nospmd"
+   else
+     set spmd = "-spmd"
+   endif
+endif
+
+${CODEROOT}/atm/cam/bld/configure -s -ccsm_seq -ice none ${ocn} ${spmd} ${scm} -dyn ${CAM_DYCORE} -res ${ATM_GRID} \
+    ${CAM_CONFIG_OPTS} || exit -1
+
+# Determine number of levels (needed below)
+set nlevs = `perl -ane 'foreach $i (@F) {if ($i =~ m/^-DPLEV=(.+)/ ) {print "$1 \n"}}' < CCSM_cppdefs`
+
+# invoke build_namelist
+#-----------------------------------
+# following logic may need tweaking to account for configurations where start year is important
+if ((${RUN_STARTDATE} =~ *-01-01*) || (${RUN_STARTDATE} =~ *-09-01*)) then
+    set ignore = "-ignore_ic_year"
+else
+    set ignore = "-ignore_ic_date"
+endif
+
+if (${CAM_NML_USE_CASE} == UNSET) then
+    set usecase = " "
+else
+    set usecase = "-use_case ${CAM_NML_USE_CASE}"
+endif
+
+#build-namelist needs start date in different format
+set yyyymmdd = `echo $RUN_STARTDATE | sed s/-//g `
+
+if (${CAM_DYCORE} == 'fv') then
+   ${CODEROOT}/atm/cam/bld/build-namelist ${ignore} -s -infile ccsm_namelist -csmdata \$\{DIN_LOC_ROOT\} ${usecase} \
+       -inputdata ${cam_input_data_file} -namelist "&atm npr_yz=991,992,992,991 start_ymd=${yyyymmdd} ${CAM_NAMELIST_OPTS} ${scmb} /" || exit -1
+
+   # replace the string '991,992,992,991' by '$npr_y,$npr_z,$npr_z,$npr_y' in 
+   # the cam.buildnml.csh script.  The decomp will be generate based on the values
+   # of NTASKS_ATM and ATM_NY at the time that that script is executed.
+   perl -pi -e 's/npr_yz\s*=\s*991,992,992,991/npr_yz\t\t= \$npr_y,\$npr_z,\$npr_z,\$npr_y/' atm_in
+
+else
+   ${CODEROOT}/atm/cam/bld/build-namelist ${ignore} -s -infile ccsm_namelist -csmdata \$\{DIN_LOC_ROOT\} ${usecase} \
+        -inputdata ${cam_input_data_file} -namelist "&atm start_ymd=$yyyymmdd ${CAM_NAMELIST_OPTS} ${scmb} /" || exit -1
+endif
+
+#--------------------------------------------------------------------
+# create script to generate namelist
+#--------------------------------------------------------------------
+
+cat >! ${cam_buildnml_file} << EOF1
+#! /bin/csh -f 
+
+#******************************************************************#
+#                  WARNING:                                        #
+# - CAM and CLM namelist variable dtime must have same values      #
+# - If the user changes any input datasets - be sure to give it a  #
+#   unique filename. Do not duplicate any existing input files     #
+#******************************************************************#
+
+set exedir = \${RUNDIR}; cd \${exedir}
+
+EOF1
+
+if (${CAM_DYCORE} == fv) then
+cat >> ${cam_buildnml_file} << EOF1
+
+# --- 2d decomp based on at least 3 lons, lat, and levels/pe
+
+if (\${NINST_ATM} < 1) then
+  echo "NINST_ATM must be at least one for CAM"
+  exit -1
+endif
+
+@ inst_ntasks   = \${NTASKS_ATM} / \${NINST_ATM}
+@ inst_npes     = \${inst_ntasks} * \${NTHRDS_ATM}
+@ nlats    = ${ATM_NY}
+@ maxnpr_z = ${nlevs}
+
+echo "ATM setup: atm_ntasks \${NTASKS_ATM} ninst \${NINST_ATM} inst_npes \${inst_npes} nthrds \${NTHRDS_ATM} inst_ntasks \${inst_ntasks}"
+
+set done = 0
+@ npr_z = 0
+while (\${done} == "0")
+  @ npr_z = \${npr_z} + 1
+  @ npr_y = \${inst_ntasks} / \${npr_z}
+  @ mydec = \${npr_y} * \${npr_z}
+  @ nlatppe = \${nlats} / \${npr_y}
+  if ((\${mydec} == \${inst_ntasks}) && (\${nlatppe} >= 3)) set done = 1
+  if (\${npr_z} > \${maxnpr_z}) set done = 1
+end
+if (\${npr_z} > \${maxnpr_z}) then
+  echo "ERROR: number of cam pes/tasks not possible: \${inst_ntasks}"
+  exit 2
+endif
+
+EOF1
+endif
+
+cat >> ${cam_buildnml_file} << EOF1
+
+set default_atm_in_filename = "atm_in"
+
+set atm_nml_prefix = "atm."
+set atm_nml_suffix = "_in"
+
+set atm_inst_counter = 1
+## set pertlim_mantissa = 0
+
+while (\${atm_inst_counter} <= \${NINST_ATM})
+
+    set atm_in_filename = \${default_atm_in_filename}
+
+    if (\${NINST_ATM} > 1) then
+        set atm_in_filename = \${atm_nml_prefix}\${atm_inst_counter}\${atm_nml_suffix}
+    endif
+
+    cat >! \${atm_in_filename} << EOF
+
+EOF1
+
+cat atm_in >> ${cam_buildnml_file} || exit -1
+
+cat >> ${cam_buildnml_file} << EOF1
+
+EOF
+    ## @ pertlim_mantissa = \${pertlim_mantissa} + 1
+    @ atm_inst_counter = \${atm_inst_counter} + 1
+end
+
+EOF1
+
+rm atm_in
+
+#--------------------------------------------------------------------
+# create script to generate executable
+#--------------------------------------------------------------------
+
+cat >! ${cam_buildexe_file} << EOF2
+#! /bin/csh -f
+
+set objdir = \${OBJROOT}/atm/obj; cd \${objdir}
+
+set comp = "unknown"
+if (\$COMP_INTERFACE == 'MCT' ) set comp = mct
+if (\$COMP_INTERFACE == 'ESMF') set comp = esmf
+
+\cat >! .tmp << EOF; cmp -s .tmp Filepath || mv -f .tmp Filepath 
+EOF2
+
+cat ${CASEBUILD}/camconf/Filepath >> ${cam_buildexe_file}
+
+cat >> ${cam_buildexe_file} << EOF2
+EOF
+
+set camdefs = "`cat \$CASEBUILD/camconf/CCSM_cppdefs`"
+gmake complib -j \$GMAKE_J MODEL=cam COMPLIB=\$LIBROOT/libatm.a MACFILE=\$CASEROOT/Macros.\$MACH USER_CPPDEFS="\$camdefs" -f \$CASETOOLS/Makefile || exit 2
+
+wait
+
+EOF2

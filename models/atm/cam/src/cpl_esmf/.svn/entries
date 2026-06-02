@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/cpl_esmf
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2010-09-03T23:20:01.214416Z
+24621
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+atm_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:47:07.000000Z
+d77dbcbae9f26619613a7b4c6cdcee5f
+2010-01-05T16:50:12.142743Z
+20179
+eaton
+
+atm_comp_esmf.F90
+file
+
+
+
+
+2011-11-03T17:47:07.000000Z
+6edd521859395c5db9effbe4029d04b1
+2010-09-03T23:20:01.214416Z
+24621
+tcraig
+

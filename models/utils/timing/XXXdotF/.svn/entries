@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/timing/branch_tags/a38hr_tags/hr02_timing_090929/XXXdotF
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2008-10-24T16:58:24.778058Z
+12458
+pworley
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+perf_mod.F
+file
+
+
+
+
+2011-11-03T17:51:21.000000Z
+b436d467b12835d6483b60d2cf496168
+2008-10-24T16:58:24.778058Z
+12458
+pworley
+
+perf_utils.F
+file
+
+
+
+
+2011-11-03T17:51:21.000000Z
+39c0cc64ac27399918c4cfabf53b4310
+2008-10-24T16:58:24.778058Z
+12458
+pworley
+

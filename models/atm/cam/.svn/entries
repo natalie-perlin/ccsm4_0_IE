@@ -1,0 +1,55 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2010-12-09T22:21:08.222348Z
+26020
+dennis
+has-props
+
+svn:special svn:externals svn:needs-lock
+svn:externals
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+test
+dir
+
+tools
+dir
+
+bld
+dir
+
+SVN_EXTERNAL_DIRECTORIES
+file
+
+
+
+
+2011-11-03T17:47:09.000000Z
+8fe12aa5b6dcca32bc2dccc62413dc29
+2010-09-03T23:20:01.214416Z
+24621
+tcraig
+
+doc
+dir
+
+src
+dir
+

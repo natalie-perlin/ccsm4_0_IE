@@ -1,0 +1,65 @@
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg
+END
+radconstants.F90
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/radconstants.F90
+END
+ebert_curry.F90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/ebert_curry.F90
+END
+oldcloud.F90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/oldcloud.F90
+END
+radlw.F90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/radlw.F90
+END
+radiation.F90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/radiation.F90
+END
+slingo.F90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/slingo.F90
+END
+cloud_diagnostics.F90
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/cloud_diagnostics.F90
+END
+rad_solar_var.F90
+K 25
+svn:wc:ra_dav:version-url
+V 114
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/rad_solar_var.F90
+END
+cloud_rad_props.F90
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/cloud_rad_props.F90
+END
+radsw.F90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/physics/rrtmg/radsw.F90
+END

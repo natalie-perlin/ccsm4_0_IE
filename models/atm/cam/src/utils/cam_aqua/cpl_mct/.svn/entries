@@ -1,0 +1,40 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/utils/cam_aqua/cpl_mct
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2010-08-31T23:25:35.869403Z
+24573
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+ocn_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:46:22.000000Z
+8e21c9a5c4b3cba9aa894e7443600dfa
+2010-08-31T23:25:35.869403Z
+24573
+tcraig
+

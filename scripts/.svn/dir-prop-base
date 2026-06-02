@@ -1,0 +1,6 @@
+K 13
+svn:externals
+V 103
+ccsm_utils/Tools/perl5lib     https://svn-ccsm-models.cgd.ucar.edu/perl5lib/trunk_tags/perl5lib_090804
+
+END

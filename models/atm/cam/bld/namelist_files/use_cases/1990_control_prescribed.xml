@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<namelist_defaults>
+
+<!-- 1990 CO2 value matches that in CCSM -->
+<co2vmr>355.0e-6</co2vmr>
+
+<!-- All other 1990 GHG values from ghg_1870_2100_c040122.nc -->
+<ch4vmr>1700.0e-9</ch4vmr>
+<n2ovmr>308.0e-9</n2ovmr>
+<f11vmr>491.84e-12</f11vmr>
+<f12vmr>462.67e-12</f12vmr>
+
+<prescribed_aero_datapath>atm/cam/chem/trop_mozart_aero/aero</prescribed_aero_datapath>
+<prescribed_aero_file>aero_1.9x2.5_L26_1990clim_c070604.nc</prescribed_aero_file>
+<prescribed_aero_type>CYCLICAL</prescribed_aero_type>
+<prescribed_aero_ymd>19900101</prescribed_aero_ymd>
+
+<prescribed_ozone_datapath>atm/cam/ozone</prescribed_ozone_datapath>
+<prescribed_ozone_file>mozart.o3.128x64_L18_1870-2000_xyzt_c040123.nc</prescribed_ozone_file>
+<prescribed_ozone_name>OZONE</prescribed_ozone_name>
+<prescribed_ozone_type>CYCLICAL</prescribed_ozone_type>
+<prescribed_ozone_ymd>19900101</prescribed_ozone_ymd>
+
+<solar_const>1366.5</solar_const>
+
+
+<nspltvrm>2</nspltvrm>
+
+
+</namelist_defaults>

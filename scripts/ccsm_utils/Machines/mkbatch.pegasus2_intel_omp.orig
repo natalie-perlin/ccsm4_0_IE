@@ -1,0 +1,103 @@
+#! /bin/csh -f
+
+set mach = pegasus2_intel_omp
+
+#################################################################################
+if ($PHASE == set_batch) then
+#################################################################################
+
+source ./Tools/ccsm_getenv || exit -1
+
+# Determine tasks and threads for batch queue 
+
+set max_tasks_per_node = $MAX_TASKS_PER_NODE
+
+set maxthrds = 0
+@ n = 0
+foreach model ($MODELS)
+  @ n = $n + 1
+  if ($NTHRDS[$n] > $max_tasks_per_node ) then
+     echo "ERROR, NTHRDS maximum is $max_tasks_per_node"
+     echo "you have set NTHRDS = ( $NTHRDS[$n] ) - must reset"
+     exit 1
+  endif
+  if ($NTHRDS[$n] > $maxthrds) then
+     set maxthrds = $NTHRDS[$n]
+  endif
+end
+
+set ntasks_tot = `${UTILROOT}/Tools/taskmaker.pl -sumonly`
+set task_geo   = `${UTILROOT}/Tools/taskmaker.pl`
+
+
+#--- Job name is first fifteen characters of case name ---
+set jobname = `echo ${CASE} | cut -c1-15`
+
+cat >! $CASEROOT/${CASE}.${mach}.run << EOF1
+#! /bin/csh -f
+#==============================================================================
+#  This is a CCSM coupled model LSF batch job script for $mach
+#==============================================================================
+#BSUB -n $ntasks_tot
+#BSUB -R "span[ptile=16]"
+#BSUB -q rack1
+##BSUB -a openmpi
+##BSUB -N
+#BSUB -o mpirun.stdout.%J
+#BSUB -e mpirun.stderr.%J
+#BSUB -J $CASE
+#BSUB -W 48:00
+##BSUB -P 0000000000
+
+#setenv LSB_PJL_TASK_GEOMETRY "{$task_geo}"
+#setenv OMP_NUM_THREADS $maxthrds
+EOF1
+
+
+#################################################################################
+else if ($PHASE == set_exe) then
+#################################################################################
+
+set maxthrds = `${UTILROOT}/Tools/taskmaker.pl -maxthrds`
+set maxtasks = `${UTILROOT}/Tools/taskmaker.pl -sumtasks`
+
+cat >> ${CASEROOT}/${CASE}.${MACH}.run << EOF1
+# -------------------------------------------------------------------------
+# Run the model
+# -------------------------------------------------------------------------
+
+sleep 25
+cd \$RUNDIR
+echo "\`date\` -- CSM EXECUTION BEGINS HERE" 
+
+limit coredumpsize 1000000
+limit stacksize unlimited
+setenv OMP_NUM_THREADS ${maxthrds}
+mpiexec --mca btl self,sm,openib ./ccsm.exe >&! ccsm.log.\$LID
+wait
+
+echo "\`date\` -- CSM EXECUTION HAS FINISHED" 
+
+EOF1
+
+
+#################################################################################
+else if ($PHASE == set_larch) then
+#################################################################################
+
+
+   #This is a place holder for a long-term archiving script
+
+
+#################################################################################
+else
+#################################################################################
+
+    echo "mkscripts.$mach"
+    echo "  PHASE setting of $PHASE is not an accepted value"
+    echo "  accepted values are set_batch, set_exe and set_larch"
+    exit 1
+
+#################################################################################
+endif
+#################################################################################

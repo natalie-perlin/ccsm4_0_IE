@@ -1,0 +1,59 @@
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero
+END
+modal_aero_rename.F90
+K 25
+svn:wc:ra_dav:version-url
+V 125
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_rename.F90
+END
+modal_aero_coag.F90
+K 25
+svn:wc:ra_dav:version-url
+V 123
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_coag.F90
+END
+modal_aero_data.F90
+K 25
+svn:wc:ra_dav:version-url
+V 123
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_data.F90
+END
+modal_aero_gasaerexch.F90
+K 25
+svn:wc:ra_dav:version-url
+V 129
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_gasaerexch.F90
+END
+modal_aero_initialize_data.F90
+K 25
+svn:wc:ra_dav:version-url
+V 134
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_initialize_data.F90
+END
+modal_aero_wateruptake.F90
+K 25
+svn:wc:ra_dav:version-url
+V 130
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_wateruptake.F90
+END
+modal_aero_calcsize.F90
+K 25
+svn:wc:ra_dav:version-url
+V 127
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_calcsize.F90
+END
+modal_aero_deposition.F90
+K 25
+svn:wc:ra_dav:version-url
+V 129
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_deposition.F90
+END
+modal_aero_newnuc.F90
+K 25
+svn:wc:ra_dav:version-url
+V 125
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/chemistry/modal_aero/modal_aero_newnuc.F90
+END

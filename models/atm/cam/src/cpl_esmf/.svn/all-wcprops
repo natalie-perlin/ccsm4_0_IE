@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/cpl_esmf
+END
+atm_comp_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/cpl_esmf/atm_comp_mct.F90
+END
+atm_comp_esmf.F90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/cpl_esmf/atm_comp_esmf.F90
+END

@@ -1,0 +1,41 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xice/cpl_mct
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:41:31.864709Z
+18196
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+ice_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:50:31.000000Z
+7906d0a99b2e9c7ed2d19ed4e76232d1
+2009-09-07T19:41:31.864709Z
+18196
+tcraig
+has-props
+

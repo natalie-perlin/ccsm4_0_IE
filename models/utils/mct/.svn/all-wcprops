@@ -1,0 +1,77 @@
+K 25
+svn:wc:ra_dav:version-url
+V 46
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317
+END
+mkinstalldirs
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mkinstalldirs
+END
+README.CCSM
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/README.CCSM
+END
+configure
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/configure
+END
+configure.ac
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/configure.ac
+END
+Makefile.conf.in
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/Makefile.conf.in
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/ChangeLog
+END
+COPYRIGHT
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/COPYRIGHT
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/README
+END
+.cvsignore
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/.cvsignore
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/Makefile
+END
+aclocal.m4
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/aclocal.m4
+END
+install-sh
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/install-sh
+END

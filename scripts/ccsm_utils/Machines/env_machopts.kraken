@@ -1,0 +1,40 @@
+#! /bin/csh 
+#cmin#! /bin/csh -f 
+
+#===============================================================================
+# Pegasus machine specific settings
+#===============================================================================
+
+# -------------------------------------------------------------------------
+# Modules
+# -------------------------------------------------------------------------
+
+source /share/Modules/3.2.10/init/csh
+module purge
+module load intel
+module load openmpi/1.6.2
+#module load intel/netcdf/4.2.1.1 
+module list
+
+#-------------------------------------------------------------------------------
+# Platform-specific software versions/locations
+#-------------------------------------------------------------------------------
+
+setenv INTEL /share/opt/intel/composer_xe_2013.2.146
+
+setenv NETCDF_PATH /nethome/bkirtman/bin/netcdf/3.6.3/intel/64
+setenv INC_NETCDF ${NETCDF_PATH}/include
+setenv LIB_NETCDF ${NETCDF_PATH}/lib
+
+setenv MPICH_PATH /share/apps/openmpi/1.6.2/intel/13.0.2.146
+setenv INC_MPI ${MPICH_PATH}/include
+setenv LIB_MPI ${MPICH_PATH}/lib
+
+#-------------------------------------------------------------------------------
+# Runtime environment variables
+#-------------------------------------------------------------------------------
+
+setenv PATH ${INTEL}/bin/intel64:${MPICH_PATH}/bin:${PATH}
+setenv LD_LIBRARY_PATH ${INTEL}/compiler/lib/intel64:${MPICH_PATH}/lib:${LD_LIBRARY_PATH}
+setenv P4_GLOBMEMSIZE 500000000
+

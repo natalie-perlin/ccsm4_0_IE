@@ -1,0 +1,77 @@
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr
+END
+dshr_iocdf.F90
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_iocdf.F90
+END
+dshr_kind.F90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_kind.F90
+END
+dshr_tInterp.F90
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_tInterp.F90
+END
+dshr_const.F90
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_const.F90
+END
+dshr_nml.F90
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_nml.F90
+END
+dshr_domain.F90
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_domain.F90
+END
+dshr_hist.F90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_hist.F90
+END
+dshr_bundle.F90
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_bundle.F90
+END
+dshr_hubInfo.F90
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_hubInfo.F90
+END
+dshr_map.F90
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_map.F90
+END
+dshr_rest.F90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_rest.F90
+END
+dshr_dataIn.F90
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/19024/csm_share/trunk_tags/share3_091026/dshr/dshr_dataIn.F90
+END

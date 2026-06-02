@@ -1,0 +1,41 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xocn/bld
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:41:46.136559Z
+18197
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+xocn.template
+file
+
+
+
+
+2011-11-03T17:50:38.000000Z
+e088ac4e80709f9b48a4e74e23d0f290
+2009-09-07T19:41:46.136559Z
+18197
+tcraig
+has-props
+

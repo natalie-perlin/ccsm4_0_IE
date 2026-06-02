@@ -1,0 +1,35 @@
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/namelist_files
+END
+namelist_definition.xml
+K 25
+svn:wc:ra_dav:version-url
+V 132
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/namelist_files/namelist_definition.xml
+END
+streams.txt.readme
+K 25
+svn:wc:ra_dav:version-url
+V 127
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/namelist_files/streams.txt.readme
+END
+namelist_definition.xsl
+K 25
+svn:wc:ra_dav:version-url
+V 132
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/namelist_files/namelist_definition.xsl
+END
+datm.streams.template.xml
+K 25
+svn:wc:ra_dav:version-url
+V 134
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/namelist_files/datm.streams.template.xml
+END
+namelist_defaults_clm.xml
+K 25
+svn:wc:ra_dav:version-url
+V 134
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/namelist_files/namelist_defaults_clm.xml
+END

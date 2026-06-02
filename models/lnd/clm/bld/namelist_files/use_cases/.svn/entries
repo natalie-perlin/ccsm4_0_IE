@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/clm2/branches/hrie/a38hr07_hr14_newmerge/bld/namelist_files/use_cases
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2008-07-09T05:15:41.776920Z
+10344
+erik
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+pergro.xml
+file
+
+
+
+
+2011-11-03T17:48:41.000000Z
+5c4ec0c4d9d282399184596ff8b62aab
+2008-07-09T05:15:41.776920Z
+10344
+erik
+
+pergro0.xml
+file
+
+
+
+
+2011-11-03T17:48:41.000000Z
+3ec03c8ad535691d7a483516677b6687
+2008-07-09T05:15:41.776920Z
+10344
+erik
+

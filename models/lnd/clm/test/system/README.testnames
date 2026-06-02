@@ -1,0 +1,63 @@
+Test naming conventions:
+
+Test names are:
+
+xxnmi
+
+Where: xx is the two-letter test type 
+       sm=smoke, br=branch, er=exact restart, bl=base-line comparision,
+       cb=configure-build
+
+n is the configuration type:
+
+6 -- mkgriddata
+7 -- mksurfdata
+8 -- interpinic
+9 -- External Sequential CCSM CAM - remove ?
+0 -- External CCSM concurrent - remove ?
+A -- Standard Sequential CCSM mode 
+B -- Test run script
+C -- ccsm_seq URBAN
+D -- ccsm_seq Pergro
+E -- ccsm_seq numpft=4, VOC, DUST, RTM
+F -- ccsm_seq numpft=17, VOC, DUST, RTM
+G -- ccsm_seq numpft=17
+H -- ccsm_seq numpft=17, CN
+J -- ccsm_seq numpft=4, CASA
+K -- ccsm_seq numpft=10, DGVM
+L -- ccsm_seq Standard default
+M -- ndepregrid
+N -- ccsm_seq MEXICOCITY
+O -- ccsm_seq VANCOUVER
+P -- ccsm_seq standard scripts
+Q -- generate_urban_input
+
+m is the resolution
+
+1 -- 48x96
+2 -- 48x96 debug mode
+3 -- 64x128 with 360x720 fine mesh
+4 -- 10x15 with pftdyn
+5 -- 10x15 with DGVM or without
+6 -- 1.9x2.5
+7 -- 1x1 brazil
+8 -- 5x5 amazon
+9 -- 4x5
+0 -- 0.47x0.63
+A -- 1x1 Camden NJ         (Urban test)
+B -- 1x1 Mexicocity Mexico (Urban test)
+C -- 1x1 Vancouver Canada  (Urban test)
+D -- 2.65x3.33
+E -- 1x1 urbanc_alpha      (Urban CLM1PT_URBANC test)
+
+i is the specific test (usually this implies...)
+
+1 -- hybrid
+2 -- mpi-only
+3 -- OpenMP only
+4 -- serial
+5 -- hybrid second test
+6 -- mpi-only second test
+7 -- OpenMP only second test
+
+

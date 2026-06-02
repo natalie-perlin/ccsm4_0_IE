@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/doc/texsrc
+END
+SRCS_tex.mk
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/doc/texsrc/SRCS_tex.mk
+END
+.cvsignore
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/doc/texsrc/.cvsignore
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/doc/texsrc/Makefile
+END

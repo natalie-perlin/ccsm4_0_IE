@@ -1,0 +1,57 @@
+#! /bin/csh -f
+
+#===============================================================================
+# Kraken machine specific settings
+#===============================================================================
+
+#-------------------------------------------------------------------------------
+# Modules
+#-------------------------------------------------------------------------------
+
+if (-e /opt/modules/default/init/csh) then
+  source /opt/modules/default/init/csh
+  module switch pgi pgi/9.0.4       # 7.1.6     is default on 2008-sep-03
+  module load netcdf/3.6.2          # 4.0.0_par is defualt on 2008-sep-03
+  module switch xt-libsci xt-libsci/10.3.9  # 10.3.5 is default on 2009-sep-25
+  module load p-netcdf/1.1.1
+  module load iobuf/beta
+# module list
+endif
+
+#-------------------------------------------------------------------------------
+# Runtime environment variables
+#-------------------------------------------------------------------------------
+
+setenv MPICH_MAX_SHORT_MSG_SIZE   4096 # default is 128000 bytes
+#setenv MPICH_PTL_UNEX_EVENTS    960000 # default is  90000 (unexpected recv queue size)
+setenv MPICH_PTL_UNEX_EVENTS      81920 # default is  90000 (unexpected recv queue size)
+setenv MPICH_UNEX_BUFFER_SIZE     200M # default is    60M (unexpected short msgs buff size)
+#setenv MPICH_MSGS_PER_PROC      160000 # default is  32768
+#setenv MPICH_PTL_SEND_CREDITS       -1
+setenv MPICH_PTL_OTHER_EVENTS     4096 # default is 2048 
+
+#-------------------------------------------------------------------------------
+# Added by request (tcraig 16 Dec 2008)
+#-------------------------------------------------------------------------------
+setenv MPICH_CPU_YIELD 1
+
+setenv CORE_ACTION_FIRST TRACE
+setenv CORE_ACTION_OTHER TRACE
+setenv CORE_MAX_PROCESSES -1
+
+setenv MALLOC_MMAP_MAX_ 0
+setenv MALLOC_TRIM_THRESHOLD_ 536870912
+
+setenv IOBUF_PARAMS "*:size=32M:verbose"
+
+setenv MPICH_ENV_DISPLAY 1
+setenv MPICH_VERSION_DISPLAY 1
+
+# The environment variables below produce corefiles and maybe (?) should be
+# moved to DEBUG mode at some point
+setenv MPICH_DBMASK 0x200
+limit coredumpsize unlimited
+
+# The environment variable below increase the stack size, which is necessary for
+# CICE to run threaded on this machine.  
+setenv MPSTKZ 64M

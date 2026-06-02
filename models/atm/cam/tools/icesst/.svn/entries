@@ -1,0 +1,58 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2006-08-17T19:54:20.108664Z
+1673
+eaton
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+regrid
+dir
+
+Makefile
+file
+
+
+
+
+2011-11-03T17:46:04.000000Z
+3088535ef7d4c478344fe2f3b68dd60b
+2005-12-12T18:09:38.151443Z
+22
+mvr
+
+README
+file
+
+
+
+
+2011-11-03T17:46:04.000000Z
+e9edc3a7ccf3052b467abf2e9e39a3d3
+2006-08-17T19:54:20.108664Z
+1673
+eaton
+
+bcgen
+dir
+

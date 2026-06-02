@@ -1,0 +1,75 @@
+This README file describes a quick start approach to creating,
+configuring, building and running a case.
+
+Pleaes see README/readme_quickstart in the case directory for full
+details.
+
+   In the following:
+
+   > is a unix prompt
+
+   $CCSMROOT : refers to the full pathname of the root directory 
+               of the user's ccsm source code
+   $CASE     : defines both case name and case directory name 
+               containing build and run scripts
+   $CASEROOT : refers to the full pathname of the root directory 
+               for case scripts (e.g. /user/$CASE)
+   $EXEROOT  : executable directory root
+   $MACH     : machine name that is supported by the scripts
+
+====================================================================
+        QUICSTART DIRECTIONS FOR CREATING A NEW CASE
+====================================================================
+
+   For a full description of the new script hierarchy see the 
+   section below (Directory Structure of new scripts)
+
+1) cd to the directory where you want to create the case
+
+   > $CCSMROOT/scripts/create_newcase -help
+        describes usage 
+
+   > $CCSMROOT/scripts/create_newcase -list
+        describes supported machines, resolutions and components sets (compsets)
+
+   Once the appropriate usage for create_newcase has been determined,
+   invoke it. As an example
+
+   > $CCSMROOT/scripts/create_newcase -case Test1 -mach bluefire -res f19_g15 -compset B -pecount L
+
+   Will create a case root directory, /user/Test1/, for machine bluefire 
+   at a resolution of 1.9x2.5_gx1v5 for component set "B". The env_mach_pes.xml file 
+   created for bluefire will be created for a L pecount setting. 
+
+
+2) cd $CASEROOT (e.g. cd Test1)
+
+   a) edit the following files if appropriate
+      Note - to edit any of the xml files - use the xmlchange command in the 
+        $CASEROOT directory (invoke xmlchange -h for options)
+
+         env_conf.xml
+         env_mach_pes.xml
+
+    b) invoke the following command
+         
+         > configure -case
+
+    c) edit the following files if appropriate
+      
+         env_build.xml
+       
+    d) invoke the following command to interactively build the model
+      
+         >  $CASE.$MACH.build 
+
+    e) edit the following files if appropriate
+
+         env_run.xml
+         $CASE.$MACH.run (to change the queue settings)
+
+    f) Perform a batch submission of the script $CASE.$MACH.run. ( e.g. on bluefire)
+   
+      >  bsub < $CASE.$MACH.run
+
+ 

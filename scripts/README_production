@@ -1,0 +1,19 @@
+=====================================================================
+  Running Restart Test Before Production Run
+=====================================================================
+
+User is strongly advised to perform a 2 month restart test 
+on their particular configuration, processor set and source code 
+modifications as a first step before performing a production run.
+ 
+The reason we need month-long restart test is that bugs have already 
+been discovered in restarts that occured across month boundaries that
+did not occur in 5/10 day runs.              
+ 
+From the caseroot that is to run the production run,
+run the scripts create_production_test,
+e.g.  create_production_test -mach bluevista -testroot /ptmp/USER
+ 
+For the proper usage of the scripts create_production_test,
+> create_production_test -help
+ 

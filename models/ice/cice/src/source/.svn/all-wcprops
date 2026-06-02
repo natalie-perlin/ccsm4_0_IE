@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/30415/cice/branches/hrie/hrpeta15_hr14_newmerge/src/source
+END
+ice_init.F90
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/!svn/ver/30415/cice/branches/hrie/hrpeta15_hr14_newmerge/src/source/ice_init.F90
+END
+ice_fileunits.F90
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/!svn/ver/30414/cice/branches/hrie/hrpeta15_hr14_newmerge/src/source/ice_fileunits.F90
+END

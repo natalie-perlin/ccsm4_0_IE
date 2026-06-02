@@ -1,0 +1,67 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/perl5lib/trunk_tags/perl5lib_090804
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-08-04T23:54:50.412646Z
+17641
+erik
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+Build
+dir
+
+XML
+dir
+
+t
+dir
+
+Decomp
+dir
+
+ChangeLog
+file
+
+
+
+
+2011-11-03T17:45:19.000000Z
+bc8aa1b4e977d50f8e21f33838752a8b
+2009-08-04T23:52:36.051484Z
+17639
+erik
+
+README
+file
+
+
+
+
+2011-11-03T17:45:19.000000Z
+88ec2028510d200eaaa900e557c903cf
+2009-06-14T01:37:10.971559Z
+16655
+erik
+
+Streams
+dir
+

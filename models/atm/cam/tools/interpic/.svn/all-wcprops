@@ -1,0 +1,125 @@
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic
+END
+varspecs_mod.f90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/varspecs_mod.f90
+END
+template.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/template.ncl
+END
+fmain.f90
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/fmain.f90
+END
+driver.f90
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/driver.f90
+END
+wrap_nf.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/wrap_nf.f90
+END
+fill_positions.f90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/fill_positions.f90
+END
+compare_var.f90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/compare_var.f90
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/README
+END
+shr_kind_mod.f90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/shr_kind_mod.f90
+END
+lininterp.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/lininterp.f90
+END
+is_special_case.f90
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/is_special_case.f90
+END
+dimensions.f90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/dimensions.f90
+END
+handle_special_cases.f90
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/handle_special_cases.f90
+END
+addglobal.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/addglobal.f90
+END
+cpvar.f90
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/cpvar.f90
+END
+interp_driver.f90
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/interp_driver.f90
+END
+create_template.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/create_template.ncl
+END
+control.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/control.f90
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/Makefile
+END
+err_exit.f90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/interpic/err_exit.f90
+END

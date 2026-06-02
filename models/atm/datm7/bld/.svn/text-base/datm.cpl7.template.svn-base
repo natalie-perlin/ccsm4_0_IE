@@ -1,0 +1,554 @@
+#! /bin/csh -f
+if !(-d $CASEBUILD) mkdir $CASEBUILD
+
+#------------------------------------------------------------------------------
+#  determine input data files and resolution dependent variables            
+#------------------------------------------------------------------------------
+
+set DOMAINFILE = unset
+
+set DOMAINPATH = \$DIN_LOC_ROOT/atm/datm7
+
+if ( $GRID =~ 4x5_gx3v5        ) set DOMAINFILE = domain.lnd.4x5_gx3v5.060404.nc
+if ( $GRID =~ 1.9x2.5_gx1v5    ) set DOMAINFILE = domain.lnd.1.9x2.5_gx1v5.070102.nc
+if ( $GRID =~ 1.9x2.5_gx1v6    ) set DOMAINFILE = domain.lnd.fv1.9x2.5_gx1v6.090206.nc
+if ( $GRID =~ 1.9x2.5_tx1v1    ) set DOMAINFILE = domain.lnd.fv1.9x2.5_tx1v1_090713.nc
+if ( $GRID =~ 0.9x1.25_gx1v5   ) set DOMAINFILE = domain.lnd.0.9x1.25_gx1v5.070831.nc
+if ( $GRID =~ 0.9x1.25_gx1v6   ) set DOMAINFILE = domain.lnd.fv0.9x1.25_gx1v6.090309.nc
+if ( $GRID =~ 0.9x1.25_tx0.1v2 ) set DOMAINFILE = domain.lnd.fv0.9x1.25_tx0.1v2_070928.nc
+if ( $GRID =~ 0.47x0.63_gx1v5  ) set DOMAINFILE = domain.lnd.fv0.47x0.63_gx1v5.071005.nc
+if ( $GRID =~ 0.47x0.63_gx1v6  ) set DOMAINFILE = domain.lnd.fv0.47x0.63_gx1v6.090407.nc
+if ( $GRID =~ 0.47x0.63_tx0.1v2) set DOMAINFILE = domain.lnd.fv0.47x0.63_tx0.1v2_070929.nc
+if ( $GRID =~ 0.23x0.31_tx0.1v2) set DOMAINFILE = domain.lnd.fv0.23x0.31_tx0.1v2_070929.nc
+
+if ( $GRID =~ T31_gx3v5        ) set DOMAINFILE = domain.lnd.T31_gx3v5.090206.nc
+if ( $GRID =~ T31_gx3v7        ) set DOMAINFILE = domain.lnd.T31_gx3v7.090903.nc
+if ( $GRID =~ T42_gx1v5        ) set DOMAINFILE = domain.lnd.T42_gx1v5.090206.nc
+if ( $GRID =~ T62_gx1v5        ) set DOMAINFILE = domain.lnd.T62_gx1v5.061230.nc
+if ( $GRID =~ T62_gx1v6        ) set DOMAINFILE = domain.lnd.T62_gx1v6.090320.nc
+if ( $GRID =~ T62_gx3v5        ) set DOMAINFILE = domain.lnd.T62_gx3v5.051111.nc
+if ( $GRID =~ T62_gx3v7        ) set DOMAINFILE = domain.lnd.T62_gx3v7.090911.nc
+if ( $GRID =~ T62_tx1v1        ) set DOMAINFILE = domain.lnd.T62_tx1v1.090122.nc
+if ( $GRID =~ T62_tx0.1v2      ) set DOMAINFILE = domain.lnd.T62_tx0.1v2_090623.nc
+
+if ( $GRID =~ gx1v5_gx1v5      ) set DOMAINFILE = domain.lnd.gx1v5_gx1v5.070213.nc
+
+if ( $ATM_GRID =~ $OCN_GRID  )then
+
+   set DOMAINPATH = "$DOMAINPATH/domain.clm"
+   if ( $ATM_GRID =~ 10x15     ) set DOMAINFILE = 'domain.lnd.fv10x15_USGS.090106.nc'
+   if ( $ATM_GRID =~ 4x5       ) set DOMAINFILE = 'domain.lnd.fv4x5_USGS.090106.nc'
+   if ( $ATM_GRID =~ 2.65x3.33 ) set DOMAINFILE = 'domain.lnd.fv2.65x3.33_USGS.090106.nc'
+   if ( $ATM_GRID =~ 1.9x2.5   ) set DOMAINFILE = 'domain.lnd.fv1.9x2.5_USGS.090106.nc'
+   if ( $ATM_GRID =~ 0.9x1.25  ) set DOMAINFILE = 'domain.lnd.fv0.9x1.25_USGS.090106.nc'
+   if ( $ATM_GRID =~ 0.47x0.63 ) set DOMAINFILE = 'domain.lnd.fv0.47x0.63_USGS.090106.nc'
+   if ( $ATM_GRID =~ 0.23x0.31 ) set DOMAINFILE = 'domain.lnd.fv0.23x0.31_USGS.090106.nc'
+
+   if ( $ATM_GRID =~ 8x16      ) set DOMAINFILE = 'domain.lnd.T5_USGS.090106.nc'
+   if ( $ATM_GRID =~ 32x64     ) set DOMAINFILE = 'domain.lnd.T21_USGS.090106.nc'
+   if ( $ATM_GRID =~ 48x96     ) set DOMAINFILE = 'domain.lnd.T31_USGS.090106.nc'
+   if ( $ATM_GRID =~ 64x128    ) set DOMAINFILE = 'domain.lnd.T42_USGS.090106.nc'
+   if ( $ATM_GRID =~ 128x256   ) set DOMAINFILE = 'domain.lnd.T85_USGS.090106.nc'
+
+endif
+
+if ( $GRID =~ pt1_pt1  )then
+
+   set DOMAINPATH = "$DOMAINPATH/domain.clm"
+   if ( $CLM_PT1_NAME =~ 1x1_brazil          ) set DOMAINFILE = 'domain.lnd.1x1pt-brazil_navy.090715.nc'
+   if ( $CLM_PT1_NAME =~ 1x1_camdenNJ        ) set DOMAINFILE = 'domain.lnd.1x1pt-camdenNJ_navy.071220.nc'
+   if ( $CLM_PT1_NAME =~ 1x1_tropicAtl       ) set DOMAINFILE = 'domain.lnd.1x1pt-tropicAtl_test.071010.nc'
+   if ( $CLM_PT1_NAME =~ 1x1_asphaltjungleNJ ) set DOMAINFILE = 'domain.lnd.1x1pt-camdenNJ_navy.071220.nc'
+   if ( $CLM_PT1_NAME =~ 1x1_mexicocityMEX   ) set DOMAINFILE = 'domain.lnd.1x1pt-mexicocityMEX_navy.090715.nc'
+   if ( $CLM_PT1_NAME =~ 1x1_vancouverCAN    ) set DOMAINFILE = 'domain.lnd.1x1pt-vancouverCAN_navy.090715.nc'
+   if ( $CLM_PT1_NAME =~ 1x1_urbanc_alpha    ) set DOMAINFILE = 'domain.lnd.1x1pt-urbanc_alpha_navy.090715.nc'
+
+   # For CLM1PT generic mode
+   if ( $DATM_MODE == "CLM1PT" && $DOMAINFILE == "unset" ) set DOMAINFILE = "domain.lnd.$CLM_PT1_NAME.nc"
+
+endif
+
+if ( $DOMAINFILE == "unset" ) then
+   echo "ERROR: unsupported grid = $GRID"
+   exit -1
+endif
+
+if ($RUN_TYPE == 'branch' ) then
+   set RESTBFILE = $RUN_REFCASE.datm7.rb.${RUN_REFDATE}-00000.nc
+   set RESTSFILE = $RUN_REFCASE.datm7.rs.${RUN_REFDATE}-00000.bin
+else
+   set RESTBFILE = "null "
+   set RESTSFILE = "null "
+endif
+
+#==============================================================================
+# Create resolved prestage data script
+#==============================================================================
+
+cat >! $CASEBUILD/datm.buildnml.csh << EOF
+#! /bin/csh -f 
+
+set exedir = \$RUNDIR; cd \$exedir
+
+#------------------------------------------------------------------------------
+# specify input data files
+#------------------------------------------------------------------------------
+# If the user changes any input datasets - be sure they have unique filenames.  
+# Do not duplicate existing input file names.
+#------------------------------------------------------------------------------
+
+set DOMAINPATH = $DOMAINPATH
+set DOMAINFILE = \$DOMAINPATH/$DOMAINFILE
+
+EOF
+
+echo DOMAINFILE = $DOMAINPATH/$DOMAINFILE >! $CASEBUILD/datm.input_data_list
+
+#----- TN460 mode -------------------------------------------------------------
+if ($DATM_MODE == "TN460") then
+
+set STREAM1TXT = nyf.giss.T62.stream.txt
+set STREAM2TXT = nyf.gxgxs.T62.stream.txt
+set STREAM3TXT = nyf.ncep.T62.stream.txt
+
+set FFN = \$DIN_LOC_ROOT/atm/datm7/TN460/tn460nyf.correction_factors.T62.050923.nc
+set iradsw = 1
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = 1
+set year_start = 1
+set year_end   = 1
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'TN460'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end',
+                    '$STREAM2TXT \$year_align \$year_start \$year_end',
+                    '$STREAM3TXT \$year_align \$year_start \$year_end'
+   vectors        = 'u:v'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM2TXT >! $STREAM2TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM3TXT >! $STREAM3TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml "
+$UTILROOT/Tools/build_streams $bsopts -s NYF.GISS  >! $CASEBUILD/$STREAM1TXT || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NYF.GXGXS >! $CASEBUILD/$STREAM2TXT || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NYF.NCEP  >! $CASEBUILD/$STREAM3TXT || exit 3
+
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM2TXT >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM3TXT >> $CASEBUILD/datm.input_data_list
+
+echo FFN = DIN_LOC_ROOT/atm/datm7/TN460/tn460nyf.correction_factors.T62.050923.nc >> $CASEBUILD/datm.input_data_list
+
+#----- CORE2_NYF mode -----------------------------------------------------------
+else if ($DATM_MODE == "CORE2_NYF") then
+
+set STREAM1TXT = nyf.giss.T62.stream.txt
+set STREAM2TXT = nyf.gxgxs.T62.stream.txt
+set STREAM3TXT = nyf.ncep.T62.stream.txt
+
+set FFN = \$DIN_LOC_ROOT/atm/datm7/CORE2/COREv2.correction_factors.T62.121007.nc
+set iradsw = 1
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = 1
+set year_start = 1
+set year_end   = 1
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'CORE2'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end ' ,
+                    '$STREAM2TXT \$year_align \$year_start \$year_end ' ,
+                    '$STREAM3TXT \$year_align \$year_start \$year_end ' 
+   vectors        = 'u:v'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM2TXT >! $STREAM2TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM3TXT >! $STREAM3TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml "
+$UTILROOT/Tools/build_streams $bsopts -s NYF.GISS  >! $CASEBUILD/$STREAM1TXT || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NYF.GXGXS >! $CASEBUILD/$STREAM2TXT || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NYF.NCEP  >! $CASEBUILD/$STREAM3TXT || exit 3
+
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM2TXT >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM3TXT >> $CASEBUILD/datm.input_data_list
+
+echo FFN = DIN_LOC_ROOT/atm/datm7/CORE2/COREv2.correction_factors.T62.121007.nc >> $CASEBUILD/datm.input_data_list
+
+#----- CORE2_IAF mode -----------------------------------------------------------
+else if ($DATM_MODE == "CORE2_IAF") then
+
+set STREAM1TXT  = gcgcs.prec.T62.stream.txt
+set STREAM2TXT  = giss.lwdn.T62.stream.txt
+set STREAM3TXT  = giss.swdn.T62.stream.txt
+set STREAM4TXT  = giss.swup.T62.stream.txt
+set STREAM5TXT  = ncep.dn10.T62.stream.txt
+set STREAM6TXT  = ncep.q_10.T62.stream.txt
+set STREAM7TXT  = ncep.slp_.T62.stream.txt
+set STREAM8TXT  = ncep.t_10.T62.stream.txt
+set STREAM9TXT  = ncep.u_10.T62.stream.txt
+set STREAM10TXT = ncep.v_10.T62.stream.txt
+
+set FFN = \$DIN_LOC_ROOT/atm/datm7/CORE2/COREv2.correction_factors.T62.121007.nc
+set iradsw = 1
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = 1
+set year_start = 1948
+set year_end   = 2004
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'CORE2'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM2TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM3TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM4TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM5TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM6TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM7TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM8TXT \$year_align \$year_start \$year_end ',
+		    '$STREAM9TXT \$year_align \$year_start \$year_end ',
+		    '$STREAM10TXT \$year_align \$year_start \$year_end '
+   vectors        = 'u:v'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM2TXT >! $STREAM2TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM3TXT >! $STREAM3TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM4TXT >! $STREAM4TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM5TXT >! $STREAM5TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM6TXT >! $STREAM6TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM7TXT >! $STREAM7TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM8TXT >! $STREAM8TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM9TXT >! $STREAM9TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM10TXT >! $STREAM10TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml "
+$UTILROOT/Tools/build_streams $bsopts -s GCGCS.PREC  >! $CASEBUILD/$STREAM1TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s GISS.LWDN   >! $CASEBUILD/$STREAM2TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s GISS.SWDN   >! $CASEBUILD/$STREAM3TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s GISS.SWUP   >! $CASEBUILD/$STREAM4TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NCEP.DN10   >! $CASEBUILD/$STREAM5TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NCEP.Q_10   >! $CASEBUILD/$STREAM6TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NCEP.SLP_   >! $CASEBUILD/$STREAM7TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NCEP.T_10   >! $CASEBUILD/$STREAM8TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NCEP.U_10   >! $CASEBUILD/$STREAM9TXT  || exit 3
+$UTILROOT/Tools/build_streams $bsopts -s NCEP.V_10   >! $CASEBUILD/$STREAM10TXT || exit 3
+
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM2TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM4TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM3TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM5TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM6TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM7TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM8TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM9TXT  >> $CASEBUILD/datm.input_data_list
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM10TXT >> $CASEBUILD/datm.input_data_list
+
+echo FFN = DIN_LOC_ROOT/atm/datm7/CORE2/COREv2.correction_factors.T62.121007.nc >> $CASEBUILD/datm.input_data_list
+
+#----- CLM_QIAN mode ----------------------------------------------------------
+else if ($DATM_MODE == "CLM_QIAN" ) then
+
+set STREAM1TXT = "clm_qian.T62.stream.Solar.txt"
+set STREAM2TXT = "clm_qian.T62.stream.Precip.txt"
+set STREAM3TXT = "clm_qian.T62.stream.TPQW.txt"
+
+set FFN  = "unused "   
+set iradsw = 1
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = $DATM_CLMNCEP_YR_ALIGN
+set year_start = $DATM_CLMNCEP_YR_START
+set year_end   = $DATM_CLMNCEP_YR_END
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'CLMNCEP'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM2TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM3TXT \$year_align \$year_start \$year_end '
+   vectors        = 'null'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM2TXT >! $STREAM2TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM3TXT >! $STREAM3TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml "
+
+set bs1opts = "$bsopts -s CLM_QIAN.Solar -b $DATM_CLMNCEP_YR_START -e $DATM_CLMNCEP_YR_END "
+set bs1opts = "$bs1opts -p $DIN_LOC_ROOT_CLMQIAN/Solar6Hrly "
+$UTILROOT/Tools/build_streams $bs1opts  >! $CASEBUILD/$STREAM1TXT || exit 3
+
+set bs2opts = "$bsopts -s CLM_QIAN.Precip -b $DATM_CLMNCEP_YR_START -e $DATM_CLMNCEP_YR_END "
+set bs2opts = "$bs2opts -p $DIN_LOC_ROOT_CLMQIAN/Precip6Hrly "
+$UTILROOT/Tools/build_streams $bs2opts  >! $CASEBUILD/$STREAM2TXT || exit 3
+
+set bs3opts = "$bsopts -s CLM_QIAN.TPQW -b $DATM_CLMNCEP_YR_START -e $DATM_CLMNCEP_YR_END "
+set bs3opts = "$bs3opts -p $DIN_LOC_ROOT_CLMQIAN/TmpPrsHumWnd3Hrly "
+$UTILROOT/Tools/build_streams $bs3opts  >! $CASEBUILD/$STREAM3TXT || exit 3
+
+#----- CLM1PT   mode ----------------------------------------------------------
+else if ($DATM_MODE == "CLM1PT" ) then
+
+# Error checking
+if ( "$GRID"         != "pt1_pt1" ) echo "ERROR: CLM1PT and GRID NE pt1_pt1"
+if ( "$GRID"         != "pt1_pt1" ) exit 3
+if ( "$CLM_PT1_NAME" == "UNSET"   ) echo "ERROR: CLM1PT and CLM_PT1_NAME NOT set"
+if ( "$CLM_PT1_NAME" == "UNSET"   ) exit 3
+
+set STREAM1TXT = "clm1PT.$CLM_PT1_NAME.stream.txt"
+
+set FFN  = "unused "   
+set iradsw = 1
+
+# Determine if this is a generic case where the user will create data for it 
+# or specific cases where we know explicitly where the data is and the names for it
+set generic_case = FALSE
+if ( $CLM_PT1_NAME !~ 1x1_mexicocityMEX && $CLM_PT1_NAME !~ 1x1_vancouverCAN && \
+     $CLM_PT1_NAME !~ 1x1_urbanc_alpha ) set generic_case = TRUE
+
+# Starting year
+set year_start = 1
+if ( $CLM_PT1_NAME =~ 1x1_mexicocityMEX   ) set year_start = 1993
+if ( $CLM_PT1_NAME =~ 1x1_vancouverCAN    ) set year_start = 1992
+if ( $CLM_PT1_NAME =~ 1x1_urbanc_alpha    ) set year_start = 0001
+
+# Ending year
+set year_end   = 1
+if ( $CLM_PT1_NAME =~ 1x1_mexicocityMEX   ) set year_end  = 1993
+if ( $CLM_PT1_NAME =~ 1x1_vancouverCAN    ) set year_end  = 1992
+if ( $CLM_PT1_NAME =~ 1x1_urbanc_alpha    ) set year_end  = 0002
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = 1
+set year_start = $year_start
+set year_end   = $year_end
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'CLMNCEP'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end ',
+   vectors        = 'null'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml "
+
+set bs1opts = "$bsopts -s CLM1PT -b $year_start -e $year_end "
+set bs1opts = "$bs1opts -res $CLM_PT1_NAME "
+if ( "$generic_case" == "TRUE" ) set bs1opts = "$bs1opts -do ${DOMAINFILE:t} -dp $DOMAINPATH -p $DOMAINPATH"
+$UTILROOT/Tools/build_streams $bs1opts  >! $CASEBUILD/$STREAM1TXT || exit 3
+
+#----- CPLHIST 3-hourly time-averaging mode ----------------------------------------------------------
+else if ($DATM_MODE == "CPLHIST3HrWx" ) then
+
+set STREAM1TXT = "CPLHIST.3Hrly.f09in.stream.Solar.txt"
+set STREAM2TXT = "CPLHIST.3Hrly.f09in.stream.Precip.txt"
+set STREAM3TXT = "CPLHIST.3Hrly.f09in.stream.Other.txt"
+
+set FFN        = "unused "   
+set iradsw     = 1
+
+set year_align = 1
+set year_start = 1
+set year_end   = 4
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = $year_align
+set year_start = $year_start
+set year_end   = $year_end
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'CPLHIST'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM2TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM3TXT \$year_align \$year_start \$year_end '
+   vectors        = 'u:v'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM2TXT >! $STREAM2TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM3TXT >! $STREAM3TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml -b $year_start -e $year_end "
+
+set bs1opts = "$bsopts -s CPLHIST3Hrly.Solar"
+$UTILROOT/Tools/build_streams $bs1opts  >! $CASEBUILD/$STREAM1TXT || exit 3
+
+set bs2opts = "$bsopts -s CPLHIST3Hrly.Precip"
+$UTILROOT/Tools/build_streams $bs2opts  >! $CASEBUILD/$STREAM2TXT || exit 3
+
+set bs3opts = "$bsopts -s CPLHIST3Hrly.nonSolarNonPrecip"
+$UTILROOT/Tools/build_streams $bs3opts  >! $CASEBUILD/$STREAM3TXT || exit 3
+
+#----- CPLHIST 3-hourly time-averaging mode ----------------------------------------------------------
+else if ($DATM_MODE == "CPLHIST3HrWxHfHrSol" ) then
+
+set STREAM1TXT = "CPLHIST.HalfHrly.f09in.stream.Solar.txt"
+set STREAM2TXT = "CPLHIST.3Hrly.f09in.stream.Precip.txt"
+set STREAM3TXT = "CPLHIST.3Hrly.f09in.stream.Other.txt"
+
+set FFN        = "unused "   
+set iradsw     = -1
+
+set year_align = 1
+set year_start = 1
+set year_end   = 4
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF 
+
+set year_align = $year_align
+set year_start = $year_start
+set year_end   = $year_end
+
+cat >! datm_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.atm '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'CPLHIST'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM2TXT \$year_align \$year_start \$year_end ',
+                    '$STREAM3TXT \$year_align \$year_start \$year_end '
+   vectors        = 'u:v'
+   infoDbug       = 1
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM2TXT >! $STREAM2TXT
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM3TXT >! $STREAM3TXT
+
+EOF
+
+set bsopts = "-t datm.template.streams.xml -b $year_start -e $year_end "
+
+set bs1opts = "$bsopts -s CPLHISTHalfHrly.Solar"
+$UTILROOT/Tools/build_streams $bs1opts  >! $CASEBUILD/$STREAM1TXT || exit 3
+
+set bs2opts = "$bsopts -s CPLHIST3Hrly.Precip"
+$UTILROOT/Tools/build_streams $bs2opts  >! $CASEBUILD/$STREAM2TXT || exit 3
+
+set bs3opts = "$bsopts -s CPLHIST3Hrly.nonSolarNonPrecip"
+$UTILROOT/Tools/build_streams $bs3opts  >! $CASEBUILD/$STREAM3TXT || exit 3
+#----- INVALID mode -----------------------------------------------------------
+else 
+  echo "ERROR: unrecognized DATM_MODE = \$DATM_MODE "
+  exit -1
+endif
+
+#==============================================================================
+# Create remaining resolved namelist
+#==============================================================================
+
+cat >> $CASEBUILD/datm.buildnml.csh << EOF
+cat >! datm_in << EOF1
+  &datm_nml
+    factorFn  = '$FFN'
+    iradsw    = $iradsw
+  /
+EOF1
+
+EOF
+
+#==============================================================================
+#  Create script to build executable
+#==============================================================================
+
+cat >! $CASEBUILD/datm.buildexe.csh << EOF
+#! /bin/csh -f 
+
+set objdir = \$OBJROOT/atm/obj; cd \$objdir
+set comp = 'unknown'
+if (\$COMP_INTERFACE == 'MCT' ) set comp = mct
+if (\$COMP_INTERFACE == 'ESMF') set comp = esmf
+
+#------------------------------------------------------------------------------
+# Filepath: List of source code directories (in order of importance).
+#------------------------------------------------------------------------------
+
+\cat >! Filepath << EOF1
+\$CASEROOT/SourceMods/src.datm
+\$CODEROOT/atm/datm7
+\$CODEROOT/atm/datm7/cpl_\$comp
+EOF1
+
+#------------------------------------------------------------------------------
+# run make
+#------------------------------------------------------------------------------
+
+gmake complib -j \$GMAKE_J MODEL=datm COMPLIB=\$LIBROOT/libatm.a -f \$BLDROOT/Makefile MACFILE=\$CASEROOT/Macros.\$MACH || exit 2
+
+EOF
+
+#==============================================================================
+# end of script
+#==============================================================================

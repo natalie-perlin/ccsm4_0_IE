@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+
+<head>
+
+	<title>CCSM Research Tools: CCSM4.0 Users' Guide - DRAFT</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+</head>
+	
+<body>
+	
+	<!-- main navigation include -->
+	<!--#include virtual="/cms/fischer/ccsm4.0/includes/head.html" -->
+	<!--#include virtual="/cms/fischer/ccsm4.0/includes/tools.html" -->
+	
+	<div id="wrap"><!-- begin wrap -->
+	<div id="content"><!-- begin content -->
+	
+	<!-- ######### BEGIN EDITABLE PAGE CONTENT ######### -->
+
+			<div id="subheader"><!-- begin subheader -->
+			<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsmsubheader.html" -->
+			</div><!-- end subheader -->
+			
+			
+			<!-- begin wrap_pagecontent -->
+			<div id="wrap_pagecontent">
+			
+				<!-- begin tree -->
+				<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsm4.0.tree.html" -->
+				
+				<!-- begin column_pagecontent -->
+				<div id="column_pagecontent_feature">
+				
+				<h1 class="bigheading">CCSM Research Tools: CCSM4.0 Users' Guide - DRAFT</h1>
+							
+								<!-- begin maincontent_subcolumn_full -->
+								<div id="maincontent_subcolumn_full">
+								
+								<h2>Section 5: Running a case</h2>
+								<h3>Subsection 5.5: What does it mean to load balance a run?</h3>
+								
+								
+									
+								
+								<p class="center">.....................................</p>
+								<p class="center">[<a href="/cms/fischer/ccsm4.0/">contents</a>] [<a href="/cms/fischer/ccsm4.0/section4/">previous section</a>] <a href="/cms/fischer/ccsm4.0/section5/subsection5.4.html">previous subsection</a>] [<a href="/cms/fischer/ccsm4.0/section5/subsection5.6.html">next subsection</a>] [<a href="/cms/fischer/ccsm4.0/section6/">next section</a>]</p>
+						
+								<!-- end maincontent_subcolumn_full -->
+				    			</div>
+				
+				<!-- end column_pagecontent_feature -->
+				</div>
+
+
+				    
+
+
+		<!-- end wrap_pagecontent -->
+		</div>
+
+
+
+		<!-- begin footer -->
+		<div id="footer">
+		
+		<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsmfooter.html" -->
+
+		<!-- end footer -->
+		</div>
+
+
+		<br class="clearboth"/>
+
+	<!-- end content -->
+	</div>
+
+	<p>&nbsp;  </p>
+	<p>&nbsp;  </p>
+
+
+<!-- end wrap -->
+</div>
+
+
+
+</body>
+
+</html>
+

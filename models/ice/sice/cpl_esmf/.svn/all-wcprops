@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/!svn/ver/18201/stubs/trunk_tags/stubs1_2_01/sice/cpl_esmf
+END
+ice_comp_esmf.F90
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/!svn/ver/18201/stubs/trunk_tags/stubs1_2_01/sice/cpl_esmf/ice_comp_esmf.F90
+END
+ice_comp_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/!svn/ver/18201/stubs/trunk_tags/stubs1_2_01/sice/cpl_esmf/ice_comp_mct.F90
+END

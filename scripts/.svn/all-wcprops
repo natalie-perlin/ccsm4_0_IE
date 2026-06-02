@@ -1,0 +1,95 @@
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811
+END
+create_clone
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/create_clone
+END
+switch_machine
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/switch_machine
+END
+pes_file_sample.xml
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/pes_file_sample.xml
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ChangeLog
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/README
+END
+create_test
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/create_test
+END
+README_production
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/README_production
+END
+SVN_EXTERNAL_DIRECTORIES
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/SVN_EXTERNAL_DIRECTORIES
+END
+check_rundb
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/check_rundb
+END
+README_quickstart
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/README_quickstart
+END
+create_newcase
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/create_newcase
+END
+README_bgc
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/README_bgc
+END
+link_dirtree
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/link_dirtree
+END
+create_suite
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/create_suite
+END
+run_test_suite
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/run_test_suite
+END

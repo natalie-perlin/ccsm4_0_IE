@@ -1,0 +1,11 @@
+#! /bin/csh -f
+
+# -------------------------------------------------------------------------
+# Modules
+# -------------------------------------------------------------------------
+
+#module load netcdf/3.6.2
+source /usr/share/modules/init/tcsh
+module load PrgEnv.pgi
+#module list
+

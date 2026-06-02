@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/MODIS_simulator
+END
+test_modis_simulator.F90
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/MODIS_simulator/test_modis_simulator.F90
+END
+modis_simulator.F90
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/MODIS_simulator/modis_simulator.F90
+END

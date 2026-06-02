@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/drivers/ccsm_cpl7
+END
+POP_FinalMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/drivers/ccsm_cpl7/POP_FinalMod.F90
+END
+ocn_communicator.F90
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/drivers/ccsm_cpl7/ocn_communicator.F90
+END
+ocn_comp_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/drivers/ccsm_cpl7/ocn_comp_mct.F90
+END
+POP_InitMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/drivers/ccsm_cpl7/POP_InitMod.F90
+END

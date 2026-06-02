@@ -1,0 +1,233 @@
+#! /bin/csh -f
+
+if !(-d $CASEBUILD) mkdir $CASEBUILD
+
+#------------------------------------------------------------------------------
+#  determine input data files and resolution dependent variables            
+#------------------------------------------------------------------------------
+
+set DOMAINFILE = unknown
+if ($ICE_GRID == 'gx1v5'  ) set DOMAINFILE = domain.ocn.gx1v5.061230.nc
+if ($ICE_GRID == 'gx1v6'  ) set DOMAINFILE = domain.ocn.gx1v6.090206.nc
+if ($ICE_GRID == 'gx3v5'  ) set DOMAINFILE = domain.ocn.gx3v5.071210.nc 
+if ($ICE_GRID == 'gx3v7'  ) set DOMAINFILE = domain.ocn.gx3v7.090903.nc 
+if ($ICE_GRID == 'tx0.1v2') set DOMAINFILE = domain.ocn.tx0.1v2_090218.nc
+if ($ICE_GRID == 'tx1v1'  ) set DOMAINFILE = domain.ocn.tx1v1.090122.nc
+if ($DOMAINFILE == "unknown") then
+   echo "ERROR: unsupported grid = $GRID"
+   exit -1
+endif
+
+if ($RUN_TYPE == 'branch' ) then
+   set RESTBFILE = $RUN_REFCASE.dice7.rb.${RUN_REFDATE}-00000.nc
+   set RESTSFILE = $RUN_REFCASE.dice7.rs.${RUN_REFDATE}-00000.bin
+else
+   set RESTBFILE = "null "
+   set RESTSFILE = "null "
+endif
+
+#==============================================================================
+# Create resolved prestage data script
+#==============================================================================
+
+cat >! $CASEBUILD/dice.buildnml.csh << EOF
+#! /bin/csh -f 
+#==============================================================================
+# CCSM dice: build namelist and prestage data
+#==============================================================================
+
+set exedir = \$RUNDIR; cd \$exedir
+
+#------------------------------------------------------------------------------
+# specify input data files
+#------------------------------------------------------------------------------
+# If the user changes any input datasets - be sure they have unique filenames.  
+# Do not duplicate existing input file names.
+#------------------------------------------------------------------------------
+
+set DOMAINFILE = \$DIN_LOC_ROOT/ice/dice7/$DOMAINFILE
+
+EOF
+
+echo DOMAINFILE = \$DIN_LOC_ROOT/ice/dice7/$DOMAINFILE >> $CASEBUILD/dice.input_data_list
+
+#----- data_clim_2000 mode ----------------------------------------------------
+if ($DICE_MODE == "data_clim_2000" ) then
+
+set STREAM1TXT = "hurrell_ifrac.1x1.stream.txt"
+
+cat >> $CASEBUILD/dice.buildnml.csh << EOF 
+
+set FLUXQACC = ".false."
+
+set year_align = 1
+set year_start = 1
+set year_end   = 1
+
+cat >! dice_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.ice '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'SSTDATA'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end '
+   vectors        = 'null'
+   infoDbug       = 0
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+
+EOF
+
+$UTILROOT/Tools/build_streams -t dice.template.streams.xml -s HURRELL >! $CASEBUILD/$STREAM1TXT || exit 3
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT >> $CASEBUILD/dice.input_data_list
+
+#----- data_clim_1870 mode ----------------------------------------------------
+else if ($DICE_MODE == "data_clim_1870" ) then
+
+set STREAM1TXT = "hadley.ifrac.1870-2003.1x1.stream.txt "
+
+cat >> $CASEBUILD/dice.buildnml.csh << EOF 
+
+oset FLUXQACC = ".false."
+
+set year_align = 1
+set year_start = 1870
+set year_end   = 1870
+
+cat >! dice_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.ice '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'SSTDATA'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end '
+   vectors        = 'null'
+   infoDbug       = 0
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+
+EOF
+
+$UTILROOT/Tools/build_streams -t dice.template.streams.xml -s HADLEY >! $CASEBUILD/$STREAM1TXT || exit 3
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT >> $CASEBUILD/dice.input_data_list
+
+#----- ssmi mode --------------------------------------------------------------
+else if ($DICE_MODE == "ssmi" ) then
+
+set STREAM1TXT = "ssmi_ifrac.clim.x0.5.txt"
+
+cat >> $CASEBUILD/dice.buildnml.csh << EOF 
+
+set FLUXQACC = ".true."
+
+set year_align = 1
+set year_start = 1
+set year_end   = 1
+
+cat >! dice_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.ice '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'SSTDATA'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end '
+   vectors        = 'null'
+   infoDbug       = 0
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+
+EOF
+
+$UTILROOT/Tools/build_streams -t dice.template.streams.xml -s SSMI >! $CASEBUILD/$STREAM1TXT || exit 3
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT >> $CASEBUILD/dice.input_data_list
+
+#----- ssmi_iaf mode --------------------------------------------------------------
+else if ($DICE_MODE == "ssmi_iaf" ) then
+
+set STREAM1TXT = "ssmi_ifrac.iaf.x0.5.txt"
+
+cat >> $CASEBUILD/dice.buildnml.csh << EOF 
+
+set FLUXQACC = ".true."
+
+set year_align = 1
+set year_start = 1948
+set year_end   = 2004
+
+cat >! dice_dshr_in << EOF1
+ &dshr_nml
+   restPfile      = 'rpointer.ice '
+   restBfile      = '$RESTBFILE'
+   restSfile      = '$RESTSFILE'
+   dataMode       = 'SSTDATA'
+   domainFile     = '\$DOMAINFILE'
+   streams        = '$STREAM1TXT \$year_align \$year_start \$year_end '
+   vectors        = 'null'
+   infoDbug       = 0
+  /
+EOF1
+
+sed -e "s#DIN_LOC_ROOT#\$DIN_LOC_ROOT#" < \$CASEBUILD/$STREAM1TXT >! $STREAM1TXT
+
+EOF
+
+$UTILROOT/Tools/build_streams -t dice.template.streams.xml -s SSMI_IAF  >! $CASEBUILD/$STREAM1TXT || exit 3
+$UTILROOT/Tools/listfilesin_streams -input_data_list -t $CASEBUILD/$STREAM1TXT >> $CASEBUILD/dice.input_data_list
+
+#----- unknown mode -----------------------------------------------------------
+else 
+  echo "ERROR: unrecognized DICE_MODE = \$DICE_MODE 
+  exit -1
+endif
+
+#==============================================================================
+# Create other resolved namelist
+#==============================================================================
+
+cat >> $CASEBUILD/dice.buildnml.csh << EOF
+cat >! dice_in << EOF1
+  &dice_nml
+    flux_Qacc     = \$FLUXQACC
+  /
+EOF1
+EOF
+
+#==============================================================================
+#  Create script to build executable
+#==============================================================================
+
+cat >! $CASEBUILD/dice.buildexe.csh << EOF
+#! /bin/csh -f 
+
+set objdir = \$OBJROOT/ice/obj; cd \$objdir
+set comp = 'unknown'
+if (\$COMP_INTERFACE == 'MCT' ) set comp = mct
+if (\$COMP_INTERFACE == 'ESMF') set comp = esmf
+
+#------------------------------------------------------------------------------
+# Build the library
+#------------------------------------------------------------------------------
+
+\cat >! Filepath << EOF1
+\$CASEROOT/SourceMods/src.dice
+\$CODEROOT/ice/dice7
+\$CODEROOT/ice/dice7/cpl_\$comp
+EOF1
+endif
+
+gmake complib -j \$GMAKE_J MODEL=dice COMPLIB=\$LIBROOT/libice.a -f \$BLDROOT/Makefile MACFILE=\$CASEROOT/Macros.\$MACH || exit 2
+
+EOF
+
+#==============================================================================
+# end of script
+#==============================================================================

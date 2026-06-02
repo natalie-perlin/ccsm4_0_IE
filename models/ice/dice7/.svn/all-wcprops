@@ -1,0 +1,71 @@
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907
+END
+dice_control.F90
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_control.F90
+END
+dice_physUSER.F90
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_physUSER.F90
+END
+dice_init.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_init.F90
+END
+dice_phys.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_phys.F90
+END
+dice_physTEST.F90
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_physTEST.F90
+END
+dice_diag.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_diag.F90
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/ChangeLog
+END
+dice_nml.F90
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_nml.F90
+END
+dice_physSSTDATA.F90
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_physSSTDATA.F90
+END
+dice_data.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_data.F90
+END
+dice_final.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/!svn/ver/18185/dice7/trunk_tags/dice7_090907/dice_final.F90
+END

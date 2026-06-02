@@ -1,0 +1,477 @@
+================================================================================
+ SVN $Id: ChangeLog 18182 2009-09-07 19:29:30Z tcraig $
+ SVN $URL: https://svn-ccsm-models.cgd.ucar.edu/docn7/trunk_tags/docn7_090907/ChangeLog $
+================================================================================
+This file describes what tags were created and why
+================================================================================
+Originator: tcraig
+Date: Mon Sep 7 2009
+Model: docn7
+Version: docn7_090907
+One-line summary: updated gx3v7 domain file
+
+ - fix petlist bug in debug mode
+ - update filepath setting to point to mct or esmf code at build time
+
+M      cpl_esmf/ocn_comp_mct.F90
+M      bld/docn.cpl7.template
+
+================================================================================
+Originator: kauff
+Date: Fri Sep  4 10:37:06 MDT 2009
+Model: docn7
+Version: docn7_090904
+One-line summary: updated gx3v7 domain file
+
+M      bld/docn.cpl7.template
+
+================================================================================
+Originator: feiliu
+Date: Sep 02 2009
+Model: docn7
+Version: docn7_090902
+One-line summary: added ESMF data ocean component
+
+A      cpl_esmf/ocn_comp_esmf.F90
+A      cpl_esmf/ocn_comp_mct.F90
+
+================================================================================
+Originator: kauff
+Date: Mon Jul 20 14:57:12 MDT 2009
+Model: docn7
+Version: docn7_090720
+One-line summary: use newer tx0.1v2 domain file: domain.ocn.tx0.1v2_090218.nc
+
+Newer file is compatable with cice (old has domain compare errors in cpl7)
+-if ($OCN_GRID == 'tx0.1v2') set DOMAINFILE = domain.ocn.tx0.1v2_070928.nc
++if ($OCN_GRID == 'tx0.1v2') set DOMAINFILE = domain.ocn.tx0.1v2_090218.nc
+
+M      bld/docn.cpl7.template
+
+================================================================================
+Originator: kauff
+Date: Thu Jun 25 17:06:11 MDT 2009
+Model: docn7
+Version: docn7_090625
+One-line summary: SOM mode: add latent heat of snow, ioff 
+	
+Changes made:
+M      docn_physSOM.F90
+M      docn_data.F90
+
+SOM mode is not bfb, others are.
+	
+================================================================================
+Originator: mvertens
+Date: June 24 2009
+Model: docn7
+Version: docn7_090624
+One-line summary: new directory structure to bring in ESMF interfaces
+
+A      cpl_mct
+A  +   cpl_mct/ocn_comp_mct.F90
+A      cpl_esmf
+D      ocn_comp_mct.F90
+M      bld/docn.cpl7.template
+	
+================================================================================
+Originator: mvertens
+Date: June 11 2009
+Model: docn7
+Version: docn7_090611
+One-line summary: removed SEQ_MCT #if-def
+	
+Changes made:
+M      ocn_comp_mct.F90
+	
+================================================================================
+Originator: mvertens
+Date: Mar 20 2009
+Model: docn7
+Version: docn7_090320
+One-line summary: add gx1v6 support
+	
+Changes made:
+M      bld/docn.cpl7.template
+M      bld/docn.template.streams.xml
+
+================================================================================
+Originator: jwolfe
+Date: Feb 9 2009
+Model: docn7
+Version: docn7_090209
+One-line summary: add tx1v1 to template and change stream defaults
+	
+Changes made:
+M      bld/docn.cpl7.template
+M      bld/docn.template.streams.xml
+
+================================================================================
+
+Originator: tcraig
+Date: Jan 7 2009
+Model: docn7
+Version: docn7_090107
+One-line summary: major template update
+	
+Changes made:
+M      bld/docn.cpl7.template
+
+================================================================================
+Originator: tcraig
+Date: Fri Dec 12 2008
+Model: docn7
+Version: docn7_081212
+One-line summary: fix bunname writing and current date initialization
+	
+Changes made:
+M      docn_init.F90
+       - fix bunname writing, remove loglevel logic which should never have been there
+M      ocn_comp_mct.F90
+       - fix current date initialization
+	
+================================================================================
+Originator: mvertens
+Date: Thu Sep 25 16:24:25 MDT 2008
+Model: docn7
+Version: docn7_080925
+One-line summary: modifications for new unified build
+	
+Changes made:
+M      bld/docn.cpl7.template
+	
+================================================================================
+Originator: mvertens
+Date: Sun Sep  7 21:07:05 MDT 2008
+Model: docn7
+Version: docn7_080907
+One-line summary: removed all cpl6 and hubinfo references 
+
+Changes made:
+M      docn_control.F90
+M      docn_init.F90
+M      docn_data.F90
+D      docn_main.F90
+D      docn_msg.F90
+D      docn_run.F90
+D      bld/docn.cpl6.template
+
+================================================================================
+Originator: santos,mvr
+Date: Thur Jul 31 2008
+Model: docn7
+Version: docn7_080731
+One-line summary: added inputdata list generation to docn.cpl7.template
+
+Changes made:
+M  docn.cpl7.template
+
+================================================================================
+Originator: mvertens
+Date: Tue Jul  8 15:09:05 MDT 2008
+Model: docn7
+Version: docn7_080708
+One-line summary: removed sourcing of env_xxx from docn.cpl7.template
+
+Changes made:
+M  docn.cpl7.template
+
+================================================================================
+	
+Originator: tcraig
+Date: Wed May 14 20:01:46 MDT 2008
+Model: docn7
+Version: docn7_080514
+One-line summary: merge drva13_docn7_071129 to trunk
+
+Changes made:
+- add cpl7
+- update logging
+- code cleanup
+
+M      docn_control.F90
+M      docn_physUSER.F90
+M      docn_physTEST.F90
+M      docn_phys.F90
+M      docn_main.F90
+M      docn_nml.F90
+M      docn_msg.F90
+M      docn_final.F90
+M      ocn_comp_mct.F90
+A  +   bld/docn.cpl7.template
+M      docn_physSOM.F90
+M      docn_init.F90
+M      docn_run.F90
+M      docn_diag.F90
+M      docn_physSSTDATA.F90
+M      docn_data.F90
+	
+================================================================================
+
+Originator: mvertens
+Date: Thu Nov 29 20:58:42 MST 2007
+Model: docn7
+Version: docn7_071129
+One-line summary: fix vector-map failure wrt (u,v) not in same file
+
+Changes made:
+
+A      bld
+A      bld/docn.cpl6.template
+A      bld/docn.template.streams.xml
+- added above files (Components/docn.template now simply sources docn.cpl6.template)
+
+================================================================================
+	
+Originator: kauff
+Date: Thu Nov  8 15:17:43 MST 2007
+Model: docn7
+Version: docn7_071108
+One-line summary: fix vector-map failure wrt (u,v) not in same file
+
+Changes made:
+
+M      docn_phys.F90
+- fix bug: vector-map failure wrt (u,v) not in same file (would abort, not run)
+
+================================================================================
+
+Originator: kauff
+Date: Fri Aug 24 16:47:30 MDT 2007
+Model: docn7
+Version: docn7_070824
+One-line summary: minor code mods wrt 070810 tag, bugz #569, share3_070824
+
+Changes made:
+
+- new shr_stream_getDomainInfo() API
+- no file names returned from any shr_stream routine have path prepended
+- makes use of new routine shr_stream_getFile
++ bug fix wrt last tag, docn7_070816
+  only read domain cell fractions when using sequential ccsm, via #if-def
+  current versions of ccsm3.x domain files don't have cell fraction in them
+  and thus this code will abort if asked to do so
+
+================================================================================
+
+Originator: mvertens
+Date: Fri Aug 10 16:44:50 MDT 2007
+Model: docn7
+Version: docn7_070816
+One-line summary: upgrades to sequential ccsm
+
+Changes made:
+M      ocn_comp_mct.F90
+       - new ocean domain file is now read that contains a valid ocean frac
+	 when all components are on the same grid (i.e. "stand-alone" cam)
+       - use previous sync clock date on restart	
+M      docn_init.F90
+       - read frac from ocean domain file	
+M      docn_run.F90
+      - update date before restart files are written 	
+	(only tested in data mode, where restart files really do not do anything)
+	
+================================================================================
+	
+Originator: kauff
+Date: Fri Aug 10 16:44:50 MDT 2007
+Model: docn7
+Version: docn7_070810
+One-line summary: send grid_frac to cpl, supports non-local stream.txt data (bugz #493, #72)
+
+Changes made:
+
+- send bufDomain(n,cpl_fields_grid_frac) = frac(i,j) data to cpl  (bugz #493)
+- docn_init now calls a new routine: shr_stream_parseInput(str,fileName,...)
+  so fileName's can contain a dir path
+  (which helps support functionality requested in bugz #72)
+- docn_int bug fix: map-bilin = T would force map-fill = T even if src data was global
+- now constructs domain names and sends them to dshr_domain_readData()
+  which requires use of share3_070810 or later
+    
+================================================================================
+
+Originator: kauff
+Date: Fri Jun  8 14:19:58 MDT 2007
+Model: docn7
+Version: docn7_070608
+One-line summary:  replace save statements to attributes wrt jaguar compiler bug
+Changes made:
+
+- replace save statements to attributes wrt jaguar compiler bug (bugz #455)
+- rework svnURL = "SVN $URL: https://svn-ccsm-models.cgd.ucar.edu/docn7/trunk_tags/docn7_090907/ChangeLog $" to maximize available F90 line-length
+
+=============================================================================
+
+Originator: mvertens
+Date: Tue Jun  5 10:36:45 MDT 2007
+Model: docn7
+Version: docn7_070605
+One-line summary:  fixed bugs in ocn_comp_mct.F90 and docn_init.F90
+Changes made:
+   M  ocn_comp_mct.F90
+     - put in fix so that area read in from domain file is now assumed
+       to be in radians^2 and not km^2 and set frac to mask rather than 1.	
+	
+=============================================================================
+	
+Originator: kauff
+Date: Thu May 31 14:14:08 MDT 2007
+Model: docn7
+Version: docn7_070531
+One-line summary: bug fix wrt non-end-of-run restart files
+Changes made:
+
+- docn_run.F90 ~ bug fix wrt non-end-of-run restart files
+
+=============================================================================
+Originator: mvertens
+Date: Sat May  5 18:50:49 MDT 2007
+Model: docn7
+Version: docn7_070505
+One-line summary:  fixed bugs in ocn_comp_mct.F90 and docn_init.F90
+Changes made:
+  M  ocn_comp_mct.F90
+     - added frac to ocn domain attribute
+     - moved check with SyncClock to occur at end of run phase rather than
+       at beginning since SyncClock update is now at beginning of driver 
+       time loop
+     - put in bug fix to call two phase docn_run_run
+  M  docn_init.F90
+     - bug fix for overwriting namelist input 
+       ( dshrnml%caseName ->  docn_data_dshrNml%caseName)	
+	
+============================================================================
+Originator: mvertens
+Date: Sat May  5 18:50:49 MDT 2007
+Model: docn7
+Version: docn7_070505
+One-line summary:  fixed bugs in ocn_comp_mct.F90 and docn_init.F90
+Changes made:
+  M  ocn_comp_mct.F90
+     - fixed compilation bugs to put in two run phases
+  M docn_init.F90
+     - added pointer dshrNml (needed by SEQ_MCT #ifdef)
+	
+=============================================================================
+Originator: mvertens
+Date: Wed May  2 21:32:47 MDT 2007
+Model: docn7
+Version: docn7_070502
+One-line summary:  removed references from seq_infobuf_mod
+Changes made:
+  M  ocn_comp_mct.F90
+     - removed reference to seq_infobuf_mod 
+
+=============================================================================
+Originator: mvertens
+Date: Sat Apr 21 17:14:09 MDT 2007
+Model: docn7
+Version: docn7_070421
+One-line summary:  incoporation of seq_mct mods into docn7 
+Changes made:
+
+- incorporation of changes to run docn7 through either sequential MCT 
+  system. Following files were modified, added or deleted
+	
+  M  docn_main.F90
+  M  docn_msg.F90
+  A  ocn_comp_mct.F90
+  D  docn_esmf.F90.hide
+  M  docn_init.F90
+  M  docn_data.F90
+
+=============================================================================
+	
+Originator: kauff
+Date: Wed Apr 18 16:58:07 MDT 2007
+Model: docn7
+Version: docn7_070418
+One-line summary:  docn7 is now parallel
+Changes made:
+
+- migrate docn7p_070418 branch code (parallel docn7) to docn7 main trunk
+- is the identical to datm7_070418 wherever it can be
+
+=============================================================================
+
+Originator: tcraig
+Date: Tue Oct 24 20:11:41 EDT 2006
+Model: docn7
+Version: docn7_061024
+One-line summary:
+Changes made: update save statements for pgi bug
+
+=============================================================================
+
+Originator: tcraig
+Date: Tue Oct 24 20:11:41 EDT 2006
+Model: docn7
+Version: docn7_061024
+One-line summary:
+Changes made: update save statements for pgi bug
+
+- update save statements for pgi save bug and general cleanup
+
+=============================================================================
+
+Originator: kauff
+Date: Thu Sep 21 16:33:19 MDT 2006
+Model: docn7
+Version: docn7_060921
+One-line summary:
+Changes made: remove SPMD if-def's wrt MPH/threading (model is not threaded)
+
+- remove SPMD if-def's wrt MPH/threading (model is not threaded)
+
+=============================================================================
+
+Originator: kauff
+Date: Fri Sep 15 12:40:23 MDT 2006
+Model: docn7
+Version: docn7_060915
+One-line summary:  add program/subroutine if-def's to support SPMD
+Changes made:
+
+- add program/subroutine if-def's to support SPMD
+- add unused nml var to avoid errors wrt empty nml
+
+================================================================================
+
+Originator: kauff
+Date: Fri Apr 21 17:21:42 MDT 2006
+Model: docn7
+Version: docn7_060421
+One-line summary: strong-type *all* real literal constants
+Changes made:
+
+- strong-type *all* real literal constants
+- note: all variable declarations were already strong typed
+
+================================================================================
+
+Originator: kauff
+Date: Wed Apr 12 14:02:40 MDT 2006
+Model: docn7
+Version: docn7_060412
+One-line summary: fix bug wrt use of TkFrzSw in docn_physSOM.F90
+Changes made:
+
+- fixed bug: formation of ice should be based on water T relative to
+  the freezing point of sea water (not fresh water).
+
+================================================================================
+
+Originator: kauff
+Date: Thu Mar  9 20:05:19 MST 2006
+Model: docn7
+Version: docn7_060309
+One-line summary: selective strong-typing of literal constants as per ORNL
+Changes made:
+
+- selective strong-typing of literal constants in docn_init as per ORNL for
+  running on Cray
+- make char arg kind(CL) in docn_nml.F90, for ORNL Cray, even though this
+  is totally valid F90
+
+================================================================================

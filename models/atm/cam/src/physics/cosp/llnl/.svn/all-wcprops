@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/llnl
+END
+prec_scops.f
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/llnl/prec_scops.f
+END
+pf_to_mr.f
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/llnl/pf_to_mr.f
+END
+cosp_radar.F90
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/llnl/cosp_radar.F90
+END
+llnl_stats.F90
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/cosp/llnl/llnl_stats.F90
+END

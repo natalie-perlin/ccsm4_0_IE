@@ -1,0 +1,41 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/src/utils/cam_csim4/cpl_mct
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2010-09-03T23:20:01.214416Z
+24621
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+ice_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:46:18.000000Z
+5363971ddf2f01e45b4b4662109a8d68
+2010-09-03T23:20:01.214416Z
+24621
+tcraig
+has-props
+

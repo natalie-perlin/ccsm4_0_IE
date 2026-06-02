@@ -1,0 +1,93 @@
+	<LINK REL="SHORTCUT ICON"
+	HREF="http://www.cgd.ucar.edu/Images/header/favicon.ico">
+
+	<!-- CGD CSS -->
+	<link rel="stylesheet" href="/cms/fischer/ccsm4.0/styles/ccsm.css" type="text/css" media="all">
+	
+	
+		<!-- Equal Height Columns -->
+		<script type="text/javascript" src="/scripts/column_height_equal.js"></script>
+		
+
+		<div id="top_colorbar"><!-- begin top_colorbar -->
+		</div><!-- end top_colorbar -->
+
+
+	<div id="nav_org_wrap"><!-- begin nav_org_wrap -->
+	<div id="nav_org"><!-- begin nav_org -->
+
+		<ul class="menubar">
+
+
+			<li><a class="trigger" href="http://www.ucar.edu">UCAR</a>
+				<ul>
+					<li><a href="http://www.ucar.edu" title="University Corporation for Atmospheric Research">University Corporation for Atmospheric Research</a></li>
+					<li><a href="http://www.ucp.ucar.edu">COMMUNITY PROGRAMS</a></li>
+					<li><a href="http://www.comet.ucar.edu/">COMET</a></li>
+					<li><a href="http://www.cosmic.ucar.edu/">COSMIC</a></li>
+					<li><a href="http://dlsciences.org">DLS</a></li>
+					<li><a href="http://www.globe.gov/fsl/html/templ.cgi?about">GLOBE</a></li>
+					<li><a href="http://www.joss.ucar.edu/">JOSS</a></li>
+					<li><a href="http://www.meted.ucar.edu/">MetEd</a></li>
+					<li><a href="http://nsdl.org/">NSDL</a></li>
+					<li><a href="http://www.unidata.ucar.edu/">Unidata</a></li>
+					<li><a href="http://www.vsp.ucar.edu/">VSP</a></li>
+					<li><a href="http://www.ucar.edu/tools/education.jsp">Education &amp; Outreach</a></li>
+					<li><a href="http://www.ucar.edu/pres/">President's Office</a></li>
+					<li><a href="http://www.ucar.edu/news/">Communications - News Center</a></li>
+					<li><a href="http://www.fin.ucar.edu/">Finance &amp; Administration</a></li>
+					<li><a href="http://www.ucar.edu/governance/index.jsp">Governance/Members/Affiliates</a></li>
+					<li><a href="http://www.ucar.edu/oga/">Office of Government Affairs</a></li>
+				</ul>
+			</li>
+
+
+			<li><a class="trigger" href="http://www.ncar.ucar.edu">NCAR</a>
+				<ul>
+					<li><a href="http://www.ncar.ucar.edu" title="National Center for Atmospheric Research">National Center for Atmospheric Research</a></li>
+					<li><a href="http://www.cisl.ucar.edu">Computational &amp; Information Systems Laboratory</a></li>
+					<li><a href="http://www.eol.ucar.edu">Earth Observing Laboratory</a></li>
+					<li><a href="http://www.essl.ucar.edu">Earth &amp; Sun Systems Laboratory</a></li>
+					<li><a href="http://www.ral.ucar.edu">Research Applications Laboratory</a></li>
+					<li><a href="http://www.asp.ucar.edu/">Advanced Study Program</a></li>
+					<li><a href="http://www.ncar.ucar.edu/ncardir/isp.php"> Integrated Science Program</a></li>
+					<li><a href="http://www.ncar.ucar.edu/ncardir/">Director's Office</a></li>
+					<li><a href="http://www.ncar.ucar.edu/planning/">Budget &amp; Planning Office</a></li>
+					<li><a href="http://www.ncar.ucar.edu/resrel/">Research Relations Office</a></li>
+					<li><a href="http://www.ucar.edu/library/">NCAR Library</a></li>
+
+				</ul>
+			</li>
+		</ul>
+
+	</div><!-- end nav_org -->
+
+	<div id="search"><!-- begin search -->
+
+		<ul class="menubar">
+
+			<li><a class="trigger" href="http://www.people.ucar.edu/">Find People</a>
+				<ul class="dropleftorg">
+					<li><a href="http://www.people.ucar.edu/" title="People Search">People Search</a></li>
+					<li><a href="http://www.ucar.edu/today/Visitors/" title="Visitors Directory">Find Scientific Visitors</a></li>
+				</ul>
+			</li>
+
+
+			<li><a class="trigger" href="http://www.ncar.ucar.edu/organization/about/">Contact/Visit</a>
+				<ul class="dropleftorg">
+					<li><a href="http://www.ncar.ucar.edu/organization/about/" title="NCAR Maps and Directions">Contact or Visit NCAR</a></li>
+					<li><a href="http://www.eo.ucar.edu/visit/" title="NCAR Maps and Directions">NCAR Exhibits &amp; Tours</a></li>
+					<li><a href="http://www.ucar.edu/org/bouldermap.shtml" title="Maps and Directions">UCAR's Maps and Directions Page</a></li>
+				</ul>
+
+			</li>
+
+		</ul>
+
+	</div><!-- end search -->
+
+	</div><!-- end nav_org_wrap -->
+	
+	
+	

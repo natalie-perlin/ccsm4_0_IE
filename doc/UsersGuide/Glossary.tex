@@ -1,0 +1,108 @@
+
+\newpage\section{Glossary}
+
+\begin{itemize}
+\item \textbf{archive}         - a phase of the CCSM production process in 
+  which model output is moved from the executable directory to a local disk
+  before being saved to the local long-term storage system.  This encompasses
+  both short and long term archiving.  See also \textbf{ccsm\_archive} or 
+  \textbf{l\_archive}.
+\item \textbf{ARCH}          - machine architecture, set in env\_mach.
+\item \textbf{BATCH}         - machine batch system, set in env\_mach.
+\item \textbf{branch} - a specific RUN\_TYPE that starts the model from 
+a complete restart set from a previous run.
+\item \textbf{build script}    - The C-shell scripts which builds the CCSM.  
+  In the CCSM3 distribution, this script is created by configure for a
+  specific machine.
+\item \textbf{CASE}          - experiment or case name.
+\item \textbf{ccsm\_archive}   - a script that carries out short term archiving
+  of model output.  See  also \textbf{archive}.
+\item \textbf{CASEROOT}       - full path to the scripts directory (often
+  this is \$CCSMROOT/scripts/\$CASE).
+\item \textbf{CCSMROOT}      - full path to the top directory of the source
+  code release.
+\item \textbf{COMP\_}  - Defines a specific CCSM component.
+  There are five CCSM components, ATM, LND, ICE, OCN, CPL which are 
+  set in env\_conf.  This parameter is resolved in CCSM script generation.
+\item \textbf{component} - Each CCSM model (except for the coupler) is represented
+  by at least three CCSM components. The CCSM components are 
+  are cam, latm, datm, xatm, clm, dlnd, xlnd, csim, dice, xice, pop,
+  docn, xocn, cpl.  
+\item \textbf{component set} - A unique set of CCSM3 component combinations.
+  Often designated by a single letter like A, B, F, G, M, or X. 
+\item \textbf{CONTINUE\_RUN}  - Sets the run type.  A run is either a 
+  continue run or it will be a RUN\_TYPE run.  See \textbf{RUN\_TYPE}
+\item \textbf{Delay Mode} - Runs of CCSM where the ocean model starts on
+the second day of the run.  This is the default way of starting up for
+startup and hybrid runs.
+\item \textbf{DIN\_LOC\_ROOT}  - full path to the inputdata directory.
+\item \textbf{DOUT\_S}    - logical that turns on short term archiving.
+\item \textbf{DOUT\_S\_ROOT}    - full path to the short term archival 
+   directory.  See also \textbf{archive} and \textbf{ccsm\_archive}.
+\item \textbf{DOUT\_L}    - logical that turns on long term archiving.
+\item \textbf{DOUT\_S\_ROOT}    - full path to the long term archival 
+   directory on the mass store.  
+\item \textbf{EXEROOT}       - full path to the top directory where CCSM is
+  going to run.
+\item \textbf{GRID}  - overall CCSM grid combination.  Set in env\_conf.  GRID
+  is a resolved parameter in script generation.
+\item \textbf{hybrid} - a specific RUN\_TYPE that starts the model from 
+restart and initial datafiles from previous runs (hybrid mode).  
+Can also refer to combined MPI/OpenMP parallelization paradigm (hybrid parallel).
+\item \textbf{l\_archive}       - See \textbf{l\_archive script}.
+\item \textbf{l\_archive script} - the long term archiver script.  a phase of 
+  the CCSM production process in which model output is moved from local disk
+  to the local long-term storage system.  The l\_archive is 
+  \$CASE.\$MACH.l\_archive. 
+\item \textbf{MACH}          - machine name, typically blackforest, seaborg,
+  moon, etc.
+\item \textbf{model}  - There are are five in CCSM3: atmosphere, land,
+  sea-ice, ocean, and coupler.  See also \textbf{component}.
+See also \textbf{component} or \textbf{component set}.
+\item \textbf{NTASK\_}         - the number of MPI tasks for each model, set 
+  in the env\_mach script.
+\item \textbf{NTHRD\_}         - the number of OpenMP threads for each MPI task
+  for each model.  Set in the env\_mach script.
+\item \textbf{OS}            - local operating system, typically AIX, IRIX64,
+  etc.
+\item \textbf{resolution}      - The grid, see also \textbf{GRID}
+\item \textbf{resolved scripts}      - Scripts that are generated for
+  a specific configuration.  Configuration settings that are resolved
+  include resolution (grid), components, RUN\_TYPE, and machine.  If
+  any of these items is changed, new scripts must be generated.
+\item \textbf{RESUBMIT}      - an integer flag in env\_run.  If it's greater
+  than zero, the run will be resubmitted after completion and the flag will
+  be decremented.
+\item \textbf{RUN\_TYPE} - Sets the initialization type for the given case. This variable
+  should not be confused with CONTINUE\_RUN which is a flag which
+  determines whether the given case is restarted or not. This is set
+  in env\_conf and is a resolved variable in the generation of
+  scripts.  RUN\_TYPE can have values of STARTUP, BRANCH, or HYBRID.
+  The initial run is executed when CONTINUE\_RUN is FALSE.  If
+  CONTINUE\_RUN is TRUE, then the run operates in continue mode.  See
+  \textbf{CONTINUE\_RUN}.
+\item \textbf{run script}     - The C-shell scripts which runs the CCSM.  
+  In the CCSM3 distribution, this script is created by configure for a
+  specific machine.
+\item \textbf{sandbox} - A users working directory.  This term is typically
+used when referring to a users local copy of a version of CCSM under
+development.  A shared source code area is NOT a sandbox.
+\item \textbf{script or scripts} - The term script refers to two 
+different things in CCSM.
+First, there are scripts that are used to generate files that will run
+CCSM.  These are things like create\_newcase, configure, and files that
+exist in the ccsm\_utils directory.  Second, scripts also refer to
+the files that build, run, and archive CCSM.  These are also called run 
+scripts.  Those files are usually named \$CASE.\$MACH.[build/run/l\_archive]
+In the most sense, CCSM scripts generate CCSM run scripts.
+\item \textbf{script or scripts directory} - The directory named scripts
+  in the ccsm3 directory.  Scripts required to create a CCSM3 case are
+  here.  Typically, CCSM3 run scripts and cases are also located in this
+  directory.
+\item \textbf{SITE}          - location, typically NCAR, LANL, ORNL, NERSC, 
+  etc.  The env\_mach script sets this automatically.
+\item \textbf{startup} - a specific RUN\_TYPE that starts the model from some
+arbitrary initial conditions.
+\end{itemize}
+
+

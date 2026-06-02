@@ -1,0 +1,77 @@
+K 25
+svn:wc:ra_dav:version-url
+V 45
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907
+END
+docn_control.F90
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_control.F90
+END
+docn_physSOM.F90
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_physSOM.F90
+END
+docn_physUSER.F90
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_physUSER.F90
+END
+docn_init.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_init.F90
+END
+docn_phys.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_phys.F90
+END
+docn_physTEST.F90
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_physTEST.F90
+END
+docn_diag.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_diag.F90
+END
+docn_nml.F90
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_nml.F90
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/ChangeLog
+END
+docn_physSSTDATA.F90
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_physSSTDATA.F90
+END
+docn_data.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_data.F90
+END
+docn_final.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/!svn/ver/18183/docn7/trunk_tags/docn7_090907/docn_final.F90
+END

@@ -1,0 +1,41 @@
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom
+END
+ocn_filenames.F90
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom/ocn_filenames.F90
+END
+ocn_spmd.F90
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom/ocn_spmd.F90
+END
+sst_data.F90
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom/sst_data.F90
+END
+ocn_types.F90
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom/ocn_types.F90
+END
+ocn_time_manager.F90
+K 25
+svn:wc:ra_dav:version-url
+V 99
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom/ocn_time_manager.F90
+END
+ocn_comp.F90
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/!svn/ver/21712/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom/ocn_comp.F90
+END

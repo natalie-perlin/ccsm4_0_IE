@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+
+<head>
+
+	<title>CCSM Research Tools: CCSM4.0 Users' Guide - DRAFT</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+</head>
+	
+<body>
+	
+	<!-- main navigation include -->
+	<!--#include virtual="/cms/fischer/ccsm4.0/includes/head.html" -->
+	<!--#include virtual="/cms/fischer/ccsm4.0/includes/tools.html" -->
+	
+	<div id="wrap"><!-- begin wrap -->
+	<div id="content"><!-- begin content -->
+	
+	<!-- ######### BEGIN EDITABLE PAGE CONTENT ######### -->
+
+			<div id="subheader"><!-- begin subheader -->
+			<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsmsubheader.html" -->
+			</div><!-- end subheader -->
+			
+			
+			<!-- begin wrap_pagecontent -->
+			<div id="wrap_pagecontent">
+			
+				<!-- begin tree -->
+				<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsm4.0.tree.html" -->
+				
+				<!-- begin column_pagecontent -->
+				<div id="column_pagecontent_feature">
+				
+				<h1 class="bigheading">CCSM Research Tools: CCSM4.0 Users' Guide - DRAFT</h1>
+							
+								<!-- begin maincontent_subcolumn_full -->
+								<div id="maincontent_subcolumn_full">
+								
+								<h2>Section 2: Basics</h2>
+								<h3>Subsection 2.1: What is the ccsm directory tree?</h3>
+								
+								<p><span class="textblue">Climate Validation</span></p>
+								<p>Although CCSM4.0 can be run "out of the box" for a variety of resolutions and component sets, it must be stressed that not all combinations of component sets, resolution and machines have been tested or have undergone full climate validations. </p>
+								<p>Long control runs are being carried out and will be documented in future versions of this FAQ. </p>
+								<p>Model output from these long control runs will accompany the release. Users should be able to duplicate the climate of the released control runs using the CCSM4.0 source code on the NCAR IBM systems. Bit-for-bit duplication cannot be ensured due to post-release compiler changes that may occur. Users should carry out their own validations on any platform prior to doing scientific runs or scientific analysis and documentation. </p>
+								
+								<p><span class="textblue">CCSM Model Components</span></p>
+								<p>The CCSM consists of four dynamical geophysical models (and a land ice model) linked by a central coupler. Each model contains ``active'', ``data'', ``dead'' or "stub" component versions allowing for a variety of ``plug and play'' combinations. The active dynamical models consume substantial amounts of memory and CPU time and produce large volumes of output data. The data-cycling models (data models), on the other hand, are small, simple models which simply read existing datasets that were previously written by the dynamical models and pass the resulting data to the coupler. These data-cycling components are very inexpensive to run and produce no output data. For these reasons they are used for both test runs and certain types of model simulation runs. The dead models are simple codes that facilitate system testing. They generate unrealistic forcing data internally, require no input data and can be run on multiple processors to simulate the software behavior of the fully active system.
+</p>
+								<p>The CCSM components can be summarized as follows:</p>
+								
+								<table class="bordered">
+								
+									<tr bgcolor="#E8E8E8"><td width="120px"><b>Model</b></td><td width="120px"><b>Model Name</b></td><td width="120px"><b>Component name</b></td><td width="120px"><b>Type</b></td></tr>
+									<tr><td>atmosphere </td><td> atm </td><td>cam</td><td>active</td></tr>
+									<tr><td>atmosphere</td><td>atm</td><td>datm</td><td>data</td></tr>
+									<tr><td>atmosphere </td><td>atm </td><td>xatm</td><td>dead</td></tr>
+									<tr><td>atmosphere </td><td>atm </td><td>satm </td><td>stub</td></tr>
+									<tr><td>land</td><td>lnd</td><td>clm</td><td>active</td></tr>
+									<tr><td>land</td><td>lnd</td><td>dlnd</td><td>data</td></tr>
+									<tr><td>land </td><td>lnd</td><td>xlnd</td><td>dead</td></tr>
+									<tr><td>land</td><td>lnd</td><td>slnd</td><td>stub</td></tr>
+									<tr><td>ocean</td><td>ocn</td><td>pop </td><td>active</td></tr>
+									<tr><td>ocean</td><td>ocn</td><td>docn</td><td>data</td></tr>
+									<tr><td>ocean</td><td>ocn</td><td>xocn</td><td>dead</td></tr>
+									<tr><td>ocean</td><td>ocn</td><td>socn</td><td>stub</td></tr>
+									<tr><td>sea-ice</td><td>ice</td><td>csim</td><td>active</td></tr>
+									<tr><td>sea-ice</td><td>ice</td><td>dice</td><td>data</td></tr>
+									<tr><td>sea-ice</td><td>ice</td><td>xice</td><td>dead</td></tr>
+	 								<tr><td>sea-ice</td><td>ice</td><td>sice</td><td>stub</td></tr>
+									<tr><td>coupler</td><td>cpl</td><td>cpl</td><td>active</td></tr>
+								
+								</table>
+								
+								<p>During the course of a CCSM run, the four non-coupler components integrate forward in time and periodically stopping to exchange information with the coupler. The coupler meanwhile receives fields from the component models, computes, maps and merges this information and sends the fields back to the component models. The coupler brokers this sequence of communication interchanges and manages the overall time progression of the coupled system.  Currently, the ice-sheet model only has an active component and a stub component. A CCSM component set is comprised of six model components - one component from each model (including the ice-sheet model) and the coupler. All model components are written primarily in FORTRAN 90.</p>
+								
+								<ul>
+									<li><strong>Active atmospheric component</strong><br  />
+									The dynamical atmosphere model is the Community Atmosphere Model (CAM), a global atmospheric general circulation model developed from the NCAR CCM3. </li>
+									<li><strong>Active land component</strong><br />
+									The Community Land Model, CLM, is the result of a collaborative project between scientists in the Terrestrial Sciences Section of the Climate and Global Dynamics Division (CGD) at NCAR and the CCSM Land Model Working Group. Other principal working groups that also contribute to the CLM are Biogeochemistry, Paleoclimate, and Climate Change and Assessment. In general, the land model grid is identical to the atmosphere model grid, but the system has the capability to run the land and atmosphere components on different grids. </li>
+									<li><strong>Active ocean component</strong><br />
+									The ocean model is an extension of the Parallel Ocean Program (POP) Version 2 from Los Alamos National Laboratory (LANL). POP grids in CCSM are displaced-pole grids (centered at Greenland) at approximately 1-degree (gx1v6) and 3.6-degree (gx3v5) horizontal resolutions with 60 vertical levels.</li>
+									<li><strong>Active sea-ice component</strong><br  />
+									The sea-ice component of CCSM is the Community Sea-Ice Model (CICE). The sea-ice component includes the elastic-viscous-plastic (EVP) dynamics scheme, an ice thickness distribution, energy-conserving thermodynamics, a slab ocean mixed layer model, and the ability to run using prescribed ice concentrations. It is supported on high- and low-resolution Greenland Pole grids, identical to those used by the POP ocean model.</li>
+								</ul>
+									
+								
+								<p class="center">.....................................</p>
+								<p class="center">[<a href="/cms/fischer/ccsm4.0/section1/">previous section</a>] [<a href="/cms/fischer/ccsm4.0/section2/subsection2.2.html">next subsection</a>] [<a href="/cms/fischer/ccsm4.0/section3/">next section</a>]</p>
+						
+								<!-- end maincontent_subcolumn_full -->
+				    			</div>
+				
+				<!-- end column_pagecontent_feature -->
+				</div>
+
+
+				    
+
+
+		<!-- end wrap_pagecontent -->
+		</div>
+
+
+
+		<!-- begin footer -->
+		<div id="footer">
+		
+		<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsmfooter.html" -->
+
+		<!-- end footer -->
+		</div>
+
+
+		<br class="clearboth"/>
+
+	<!-- end content -->
+	</div>
+
+	<p>&nbsp;  </p>
+	<p>&nbsp;  </p>
+
+
+<!-- end wrap -->
+</div>
+
+
+
+</body>
+
+</html>
+

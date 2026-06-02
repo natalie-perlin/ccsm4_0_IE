@@ -1,0 +1,719 @@
+#!/usr/bin/env perl
+#-----------------------------------------------------------------------------------------------
+#
+# switch_machine
+#
+# This utility allows the CCSM user to specify configuration
+# options via a commandline interface.
+#
+#-----------------------------------------------------------------------------------------------
+
+use strict;
+#use warnings;
+#use diagnostics;
+
+use Cwd;
+use English;
+use Getopt::Long;
+use IO::File;
+use IO::Handle;
+#-----------------------------------------------------------------------------------------------
+
+if ($#ARGV == -1) {
+    print "Invoke switch_machine -help [or -h] for usage\n";
+    exit;
+}
+
+#-----------------------------------------------------------------------------------------------
+
+sub usage {
+    die <<EOF;
+SYNOPSIS
+     switch_machine [options]
+OPTIONS
+     User supplied values are denoted in angle brackets (<>).  Any value that contains
+     white-space must be quoted.  Long option names may be supplied with either single
+     or double leading dashes.  A consequence of this is that single letter options may
+     NOT be bundled. Note that it is recommended that switch_machine be invoked on the
+     machine that is being switched to. If it is not - then newccsmroot and newcaseroot
+     can be eneterd as optinoal arguments.
+
+     -help [or -h]        Print usage to STDOUT.
+     -list                Only list valid values for machines
+     -newmach <name>      New machine name.
+     -pecount <name>      Value of S,M,L,XL (default is M) on new machine. (optional)
+     -silent [or -s]      Turns on silent mode - only fatal messages issued.
+     -verbose [or -v]     Turn on verbose echoing of settings.
+     -unswitch            Assumes that a switch has previous been invoked and reverts back
+                          (-unswitch is CURRENTLY DISABLED, use -newmach to switch back)
+EOF
+}
+
+#-----------------------------------------------------------------------------------------------
+# Setting autoflush (an IO::Handle method) on STDOUT helps in debugging.  It forces the test
+# descriptions to be printed to STDOUT before the error messages start.
+
+*STDOUT->autoflush();                  
+
+#-----------------------------------------------------------------------------------------------
+# Set the directory that contains the CCSM configuration scripts.  If the create_newcase command was
+# issued using a relative or absolute path, that path is in $ProgDir.  Otherwise assume the
+# command was issued from the current working directory.
+
+(my $ProgName = $0) =~ s!(.*)/!!;      # name of this script
+my $ProgDir = $1;                      # name of directory containing this script -- may be a
+                                       # relative or absolute path, or null if the script is in
+                                       # the user's PATH
+my $cwd = getcwd();                    # current working directory
+my $cfgdir;                            # absolute pathname of directory that contains this script
+if ($ProgDir) { 
+    $cfgdir = absolute_path($ProgDir);
+} else {
+    $cfgdir = $cwd;
+}
+
+#-----------------------------------------------------------------------------------------------
+# Parse command-line options.
+my %opts = (
+	    );
+GetOptions(
+    "h|help"     => \$opts{'help'},
+    "list"       => \$opts{'list'},
+    "newmach=s"  => \$opts{'newmach'},
+    "pecount=s"  => \$opts{'pecount'},
+    "s|silent"   => \$opts{'silent'},
+    "v|verbose"  => \$opts{'verbose'},
+    "unswitch"   => \$opts{'unswitch'},
+)  or usage();
+
+# Give usage message.
+usage() if $opts{'help'};
+
+# Check for unparsed argumentss
+if (@ARGV) {
+    print "ERROR: unrecognized arguments: @ARGV\n";
+    usage();
+}
+
+# Check for manditory input
+
+my $newmach;
+my $mach;
+my $pecount;
+my $ccsmroot;
+my $caseroot;
+
+$caseroot = getcwd();
+$ccsmroot = absolute_path("$cfgdir/..");
+    print "cfgdir = $cfgdir\n";
+    print "ccsmroot = $ccsmroot\n";
+    print "caseroot = $caseroot\n";
+(-d "$ccsmroot")  or  die <<"EOF";
+** Cannot find ccsmroot directory \"$ccsmroot\" **
+EOF
+
+
+if (!$opts{'list'}) {
+
+    # Check for new machine input 
+    if ($opts{'newmach'}) {
+	$newmach = $opts{'newmach'};
+        $mach = $newmach;
+    } else {
+	die "Must provide newmach as input argument \n";
+    }
+
+    # Check for pecount setting
+    $pecount = 'M';
+    my $pec;
+    if ($opts{'pecount'}) {
+	$pec = $opts{'pecount'};
+	if ( ($pec == 'S') || ($pec == 'M') || ($pec == 'L') || ($pec =~ 'X*') ) {
+	    $pecount = $pec;
+	} else {
+	    die "$pec is not a valid setting for pecount argument\n";
+	}
+    }
+}
+
+# Define 3 print levels:
+# 0 - only issue fatal error messages
+# 1 - only informs what files are created (default)
+# 2 - verbose
+my $print = 1;
+if ($opts{'silent'})  { $print = 0; }
+if ($opts{'verbose'}) { $print = 2; }
+my $eol = "\n";
+
+my %cfg = ();           # build configuration
+
+#-----------------------------------------------------------------------------------------------
+# Make sure we can find required perl modules and configuration files.
+# Look for them in the directory that contains the create_newcase script.
+
+# Config definition file.
+my $config_def_file = "config_definition.xml";
+(-f "$cfgdir/ccsm_utils/Case.template/$config_def_file")  or  die <<"EOF";
+** Cannot find configuration definition file \"$config_def_file\" in directory 
+    \"$cfgdir/ccsm_utils/Case.template/$config_def_file\" **
+EOF
+
+# Grid definition file.
+my $grid_file = 'config_grid.xml';
+(-f "$cfgdir/ccsm_utils/Case.template/$grid_file")  or  die <<"EOF";
+** Cannot find grid parameters file \"$grid_file\" in directory 
+    \"$cfgdir/ccsm_utils/Case.template\" **
+EOF
+
+# Compset definition file.
+my $compset_file = 'config_compsets.xml';
+(-f "$cfgdir/ccsm_utils/Case.template/$compset_file")  or  die <<"EOF";
+** Cannot find compset parameters file \"$compset_file\" in directory 
+    \"$cfgdir/ccsm_utils/Case.template\" **
+EOF
+
+# Machines definition file.
+my $machine_file = 'config_machines.xml';
+(-f "$cfgdir/ccsm_utils/Machines/$machine_file")  or  die <<"EOF";
+** Cannot find machine parameters file \"$machine_file\" in directory 
+    \"$cfgdir/ccsm_utils/Machines\" **
+EOF
+
+# The XML::Lite module is required to parse the XML configuration files.
+(-f "$cfgdir/ccsm_utils/Tools/perl5lib/XML/Lite.pm")  or  die <<"EOF";
+** Cannot find perl module \"XML/Lite.pm\" in directory 
+    \"$cfgdir/ccsm_utils/Tools/perl5lib\" **
+EOF
+
+# The ConfigCase module provides utilities to store and manipulate the configuration.
+(-f "$cfgdir/ccsm_utils/Case.template/ConfigCase.pm")  or  die <<"EOF";
+** Cannot find perl module \"ConfigCase.pm\" in directory 
+    \"$cfgdir/ccsm_utils/Case.template\" **
+EOF
+
+if ($print>=2) { print "Setting configuration directory to $cfgdir$eol"; }
+
+#-----------------------------------------------------------------------------------------------
+# Add $cfgdir/perl5lib to the list of paths that Perl searches for modules
+my @dirsc = (  $cfgdir, "$cfgdir/ccsm_utils/Case.template", "$cfgdir/ccsm_utils/Tools/perl5lib");
+unshift @INC, @dirsc;
+require XML::Lite;
+require ConfigCase;
+
+#-----------------------------------------------------------------------------------------------
+# If just listing valid values then exit after completion of lists
+if ($opts{'list'}) {
+    print_machines("$cfgdir/ccsm_utils/Machines/config_machines.xml");
+    if ($print>=2) { print "finished listing valid values, now exiting $eol"; }
+    exit;
+}
+
+#-----------------------------------------------------------------------------------------------
+# Create new config object if not just listing valid values
+my $cfg_ref = ConfigCase->new("$cfgdir/ccsm_utils/Case.template/$config_def_file"); 
+if ($print>=2) { print "A new config object was created$eol";}
+
+# Reset the config definition file with all of the values from the current xml files
+# in the $caseroot directory
+$cfg_ref->reset_setup("$caseroot/env_build.xml");
+$cfg_ref->reset_setup("$caseroot/env_case.xml");
+$cfg_ref->reset_setup("$caseroot/env_conf.xml");
+$cfg_ref->reset_setup("$caseroot/env_run.xml");
+if ($print>=2) { print "Reset values of config object with values from current xml files$eol";}
+
+# Reset the values with the machine specific settings for the new mach
+set_machine("$cfgdir/ccsm_utils/Machines/config_machines.xml", $mach, $cfg_ref);
+if ($print>=2) { print "Reset machine specific settings of config object with new machine defaults$eol";}
+
+#-----------------------------------------------------------------------------------------------
+# Set machine specific variables
+
+my @dirs = split "/", $caseroot, -1;   # The -1 prevents split from stripping trailing nulls
+my $num = scalar @dirs;
+my $case = @dirs[$num-1];
+
+$cfg_ref->set('CCSMUSER', "$ENV{'LOGNAME'}");
+$cfg_ref->set('CASEROOT', "$caseroot");
+$cfg_ref->set('CCSMROOT', "$ccsmroot");
+$cfg_ref->set('CASE'    , "$case");
+
+my $scriptsroot = "$ccsmroot/scripts";
+my $sysmod;
+
+# Determine the current (old) machine name 
+my $macros_mach = glob("Macros*");
+my $index = rindex($macros_mach,".");
+my $length = length($macros_mach);
+my $oldmach = substr($macros_mach, $index+1, $length-$index);
+if ($oldmach eq $newmach) { 
+    die "switch_machine error: old and new machine are the same \n";
+}
+if ($print>=2) { print "Current machine is $oldmach \n"};
+if ($print>=2) { print "New machine     is $mach \n"};
+    
+# Move old machine files to MachinesHist
+my $id = `date +%y%m%d-%H%M%S`;
+my $file;
+my @files;
+if ($oldmach ne " ") {
+    my $oldmach_dir = "$caseroot/MachinesHist/$oldmach.$id";
+    $sysmod = "mkdir -p $oldmach_dir";
+    system ($sysmod); if ($? == -1) {print "$sysmod failed: $!\n"; die}
+    print "Creating MachinesHist directory $oldmach.$id";
+    print "Moving following files to $oldmach_dir";
+    @files = glob("Macros* env_* $case*");
+    foreach $file (@files) {
+	if (-f $file) {
+	    my $filei = trim($file);
+	    my $fileo = trim($oldmach_dir) . "/" . $filei;
+	    $sysmod = "mv $filei $fileo"; 
+	    system($sysmod); if ($? == -1) {print "$sysmod failed: $!\n"; die}
+	    print " moved $file\n";
+	}
+    }
+}
+
+#-----------------------------------------------------------------------------------------------
+# Remove current machine files from LockedFiles directory 
+
+@files = glob("LockedFiles/env_case* LockedFiles/env_conf* LockedFiles/env_mach*");
+foreach $file (@files) {
+    if (-f $file) {
+	$sysmod = "chmod +w $file; rm $file";
+	system($sysmod);
+	if ($? == -1) {print "$sysmod failed: $!\n";}
+	print "Removed $file from LockedFiles directory \n";
+    }
+}
+
+#-----------------------------------------------------------------------------------------------
+# Create machine specific Macros file
+$sysmod = "cat $scriptsroot/ccsm_utils/Machines/Macros.cppdefs > $caseroot/Macros.$mach";
+system($sysmod); if ($? == -1) {die "$sysmod failed: $!\n";}
+$sysmod = "cat $scriptsroot/ccsm_utils/Machines/Macros.$mach >> $caseroot/Macros.$mach";
+system($sysmod); if ($? == -1) {die "$sysmod failed: $!\n";}
+
+$sysmod = "cp $scriptsroot/ccsm_utils/Machines/env_machopts.$mach $caseroot/env_mach_specific"; 
+system($sysmod); if ($? == -1) {die "$sysmod failed: $!\n";}
+
+#-----------------------------------------------------------------------------------------------
+# Determine default pe layout  for new machine
+# Always match on the full grid name and input compset name
+
+my $grid_match    = $cfg_ref->get('GRID'); 
+my $compset_match = $cfg_ref->get('CCSM_SCOMPSET'); 
+
+my %pes_match = (grid_match    => $grid_match, 
+		 compset_match => $compset_match,
+		 mach_match    => $mach,
+		 pecount       => $pecount);
+
+my %decomp = (NTASKS_ATM=>0, NTHRDS_ATM=>0, ROOTPE_ATM=>0, 
+	      NTASKS_LND=>0, NTHRDS_LND=>0, ROOTPE_LND=>0, 
+	      NTASKS_ICE=>0, NTHRDS_ICE=>0, ROOTPE_ICE=>0, 
+	      NTASKS_OCN=>0, NTHRDS_OCN=>0, ROOTPE_OCN=>0,
+	      NTASKS_CPL=>0, NTHRDS_CPL=>0, ROOTPE_CPL=>0,
+              NTASKS_GLC=>0, NTHRDS_GLC=>0, ROOTPE_GLC=>0,
+              PES_LEVEL=>0);
+
+set_pes("$cfgdir/ccsm_utils/Machines/config_pes.xml", \%pes_match, \%decomp);
+
+$cfg_ref->set('NTASKS_ATM', $decomp{'NTASKS_ATM'});
+$cfg_ref->set('NTASKS_LND', $decomp{'NTASKS_LND'});
+$cfg_ref->set('NTASKS_ICE', $decomp{'NTASKS_ICE'});
+$cfg_ref->set('NTASKS_OCN', $decomp{'NTASKS_OCN'});
+$cfg_ref->set('NTASKS_CPL', $decomp{'NTASKS_CPL'});
+$cfg_ref->set('NTASKS_GLC', $decomp{'NTASKS_GLC'});
+
+$cfg_ref->set('NTHRDS_ATM', $decomp{'NTHRDS_ATM'});
+$cfg_ref->set('NTHRDS_LND', $decomp{'NTHRDS_LND'});
+$cfg_ref->set('NTHRDS_ICE', $decomp{'NTHRDS_ICE'});
+$cfg_ref->set('NTHRDS_OCN', $decomp{'NTHRDS_OCN'});
+$cfg_ref->set('NTHRDS_CPL', $decomp{'NTHRDS_CPL'});
+$cfg_ref->set('NTHRDS_GLC', $decomp{'NTHRDS_GLC'});
+
+$cfg_ref->set('ROOTPE_ATM', $decomp{'ROOTPE_ATM'});
+$cfg_ref->set('ROOTPE_LND', $decomp{'ROOTPE_LND'});
+$cfg_ref->set('ROOTPE_ICE', $decomp{'ROOTPE_ICE'});
+$cfg_ref->set('ROOTPE_OCN', $decomp{'ROOTPE_OCN'});
+$cfg_ref->set('ROOTPE_CPL', $decomp{'ROOTPE_CPL'});
+$cfg_ref->set('ROOTPE_GLC', $decomp{'ROOTPE_GLC'});
+
+$cfg_ref->set('PES_LEVEL' , $decomp{'PES_LEVEL'});
+
+# resolve the dollar referenced values for the pe stuff
+# allow up to 4 depths then stop
+# so, check the var value, if it starts with dollar, remove
+#     the dollar and check the next value.  continue until a
+#     non dollar value is found up to max depths.
+
+my @xvars = qw(NTASKS_ATM NTHRDS_ATM ROOTPE_ATM NTASKS_LND NTHRDS_LND ROOTPE_LND NTASKS_ICE NTHRDS_ICE ROOTPE_ICE NTASKS_OCN NTHRDS_OCN ROOTPE_OCN NTASKS_GLC NTHRDS_GLC ROOTPE_GLC NTASKS_CPL NTHRDS_CPL ROOTPE_CPL);
+my $xvarf;
+my $xvar1;
+my $xvar2;
+my $xvar3;
+my $xvar4;
+foreach my $xvar ( @xvars ) {
+    $xvar1 = $cfg_ref->get("$xvar");
+    $xvar2 = "";
+    $xvar3 = "";
+    $xvar4 = "";
+    $xvarf = $xvar1;
+    if ($xvarf =~ m/^\$.+$/) {
+        $xvar2 = $xvarf;
+        $xvar2 =~ s/^\$(.+$)/$1/ ;
+        $xvar2 = $cfg_ref->get("$xvar2");
+	$xvarf = $xvar2;
+	if ($xvarf =~ m/^\$.+$/) {
+	    $xvar3 = $xvarf;
+	    $xvar3 =~ s/^\$(.+$)/$1/ ;
+	    $xvar3 = $cfg_ref->get("$xvar3");
+	    $xvarf = $xvar3;
+	    if ($xvarf =~ m/^\$.+$/) {
+		$xvar4 = $xvarf;
+		$xvar4 =~ s/^\$(.+$)/$1/ ;
+		$xvar4 = $cfg_ref->get("$xvar4");
+		$xvarf = $xvar4;
+	        if ($xvar4 =~ m/^\$.+$/) {
+		    die "xvar recursive search failed $xvar $xvar1 $xvar2 $xvar3 $xvar4 \n";
+		}
+	    }
+        }
+    }
+#    print "xvar found $xvar $xvar1 $xvar2 $xvar3 $xvar4 \n";
+    $cfg_ref->set("$xvar", "$xvarf");
+}
+
+#-----------------------------------------------------------------------------------------------
+# Write the xml files 
+print "Creating new xml files \n";
+$cfg_ref->write_file("$caseroot/env_case.xml"    , "xml");
+$cfg_ref->write_file("$caseroot/env_build.xml"   , "xml");
+$cfg_ref->write_file("$caseroot/env_conf.xml"    , "xml");
+$cfg_ref->write_file("$caseroot/env_run.xml"     , "xml");
+$cfg_ref->write_file("$caseroot/env_mach_pes.xml", "xml");  
+
+# Lock env_case.xml and env_conf.xml files 
+print "Locking env_case.xml \n";
+if ($print>=2) { print "create_xml done.$eol"; }
+$sysmod = "cp env_case.xml LockedFiles/env_case.xml.locked";
+system($sysmod); if ($? == -1) {die "$sysmod failed: $!\n";}
+print "Locking env_conf.xml \n";
+if ($print>=2) { print "create_xml done.$eol"; }
+$sysmod = "cp env_conf.xml LockedFiles/env_conf.xml.locked";
+system($sysmod); if ($? == -1) {die "$sysmod failed: $!\n";}
+
+exit;
+
+#-----------------------------------------------------------------------------------------------
+# FINNISHED ####################################################################################
+#-----------------------------------------------------------------------------------------------
+
+sub absolute_path {
+#
+# Convert a pathname into an absolute pathname, expanding any . or .. characters.
+# Assumes pathnames refer to a local filesystem.
+# Assumes the directory separator is "/".
+#
+  my $path = shift;
+  my $cwd = getcwd();  # current working directory
+  my $abspath;         # resulting absolute pathname
+
+# Strip off any leading or trailing whitespace.  (This pattern won't match if
+# there's embedded whitespace.
+  $path =~ s!^\s*(\S*)\s*$!$1!;
+
+# Convert relative to absolute path.
+
+  if ($path =~ m!^\.$!) {          # path is "."
+      return $cwd;
+  } elsif ($path =~ m!^\./!) {     # path starts with "./"
+      $path =~ s!^\.!$cwd!;
+  } elsif ($path =~ m!^\.\.$!) {   # path is ".."
+      $path = "$cwd/..";
+  } elsif ($path =~ m!^\.\./!) {   # path starts with "../"
+      $path = "$cwd/$path";
+  } elsif ($path =~ m!^[^/]!) {    # path starts with non-slash character
+      $path = "$cwd/$path";
+  }
+
+  my ($dir, @dirs2);
+  my @dirs = split "/", $path, -1;   # The -1 prevents split from stripping trailing nulls
+                                     # This enables correct processing of the input "/".
+
+  # Remove any "" that are not leading.
+  for (my $i=0; $i<=$#dirs; ++$i) {
+      if ($i == 0 or $dirs[$i] ne "") {
+	  push @dirs2, $dirs[$i];
+      }
+  }
+  @dirs = ();
+
+  # Remove any "."
+  foreach $dir (@dirs2) {
+      unless ($dir eq ".") {
+	  push @dirs, $dir;
+      }
+  }
+  @dirs2 = ();
+
+  # Remove the "subdir/.." parts.
+  foreach $dir (@dirs) {
+    if ( $dir !~ /^\.\.$/ ) {
+        push @dirs2, $dir;
+    } else {
+        pop @dirs2;   # remove previous dir when current dir is ..
+    }
+  }
+  if ($#dirs2 == 0 and $dirs2[0] eq "") { return "/"; }
+  $abspath = join '/', @dirs2;
+  return( $abspath );
+}
+
+#-------------------------------------------------------------------------------
+
+sub subst_env_path {
+#
+# Substitute for any environment variables contained in a pathname.
+# Assumes the directory separator is "/".
+#
+  my $path = shift;
+  my $newpath;         # resulting pathname
+
+# Strip off any leading or trailing whitespace.  (This pattern won't match if
+# there's embedded whitespace.
+  $path =~ s!^\s*(\S*)\s*$!$1!;
+
+  my ($dir, @dirs2);
+  my @dirs = split "/", $path, -1;   # The -1 prevents split from stripping trailing nulls
+                                     # This enables correct processing of the input "/".
+
+  foreach $dir (@dirs) {
+    if ( $dir =~ /^\$(.+)$/ ) {
+        push @dirs2, $ENV{$1};
+    } else {
+        push @dirs2, $dir;
+    }
+  }
+  $newpath = join '/', @dirs2;
+  return( $newpath );
+}
+
+#-------------------------------------------------------------------------------
+
+sub get_option {
+
+    my ($mes, @expect) = @_;
+    my ($ans, $expect, $max_tries);
+
+    $max_tries = 5;
+    print $mes;
+    while ($max_tries) {
+	$ans = <>; chomp $ans;
+	--$max_tries;
+	$ans =~ s/^\s+//;
+	$ans =~ s/\s+$//;
+	# Check for null response which indicates that default is accepted.
+	unless ($ans) { return ""; }
+	foreach $expect (@expect) {
+	    if ($ans =~ /^$expect$/i) { return $expect; }
+	}
+	if ($max_tries > 1) {
+	    print "$ans does not match any of the expected values: @expect\n";
+	    print "Please try again: ";
+	} elsif ($max_tries == 1) {
+	    print "$ans does not match any of the expected values: @expect\n";
+	    print "Last chance! ";
+	}
+    }
+    die "Failed to get answer to question: $mes\n";
+}
+
+#-------------------------------------------------------------------------------
+
+sub print_hash {
+    my %h = @_;
+    my ($k, $v);
+    while ( ($k,$v) = each %h ) { print "$k => $v\n"; }
+}
+
+#-------------------------------------------------------------------------------
+
+sub set_machine
+{
+    # Set the parameters for the specified machine.  The
+    # parameters are read from an input file, and if no machine matches are
+    # found then issue error message.
+    # This routine uses the configuration defined at the package level ($cfg_ref).
+
+    my ($machine_file, $machine, $cfg_ref) = @_;
+    my $xml = XML::Lite->new( $machine_file );
+    my $root = $xml->root_element();
+
+    # Check for valid root node
+    my $name = $root->get_name();
+    $name eq "config_machines" or die
+	"file $machine_file is not a machine parameters file\n";
+
+    # Read the machine parameters from $machine_file.
+    my @e = $xml->elements_by_name( "machine" );
+    my %a = ();
+
+    # Search for matching compset.
+    my $found = 0;
+  MACHINE:
+    while ( my $e = shift @e ) {
+	%a = $e->get_attributes();
+	if ( ($machine eq $a{'MACH'}) ) {
+	    $found = 1;
+	    last MACHINE;
+	}
+    }
+
+    # Die unless search was successful.
+    unless ($found) { 
+	print "set_machine: no match for machine $machine - possible machine values are \n";
+	my @e_err = $xml->elements_by_name( "machine" );
+	my %a_err = ();
+	while ( my $e_err = shift @e_err ) {
+	    %a_err = $e_err->get_attributes();
+	    if (defined($a_err{'DESC'})) { 
+		print "    $a_err{'MACH'} ($a_err{'DESC'}) \n";
+	    }
+	}
+	die "set_machine: exiting\n"; 
+    }
+
+    # Loop through all entry_ids of the $cfg_ref object and if the corresponding 
+    # attributed is defined in the compset hash, then reset the cfg_ref object to
+    # that value
+
+     my @ids = keys %$cfg_ref;
+     foreach my $id (sort @ids) {
+	 foreach my $attr (keys %a) {
+	     if ($attr eq $id) {
+		 my $value = $a{$attr};
+		 $cfg_ref->set($id, $value);
+	     }
+	 }
+     }
+
+}
+
+#-------------------------------------------------------------------------------
+
+sub print_machines
+{
+    # Print all currently supported machiens
+
+    my ($machine_file) = @_;
+    my $xml = XML::Lite->new( $machine_file );
+    my $root = $xml->root_element();
+
+    # Check for valid root node
+    my $name = $root->get_name();
+    $name eq "config_machines" or die
+	"file $machine_file is not a machine parameters file\n";
+
+    print ("  Supported machines are: \n");
+    print ("  name (description) \n");
+    
+    # Read the grid parameters from $grid_file.
+    my @e = $xml->elements_by_name( "machine" );
+    my %a = ();
+    while ( my $e = shift @e ) {
+	%a = $e->get_attributes();
+	if (defined($a{'DESC'})) { 
+	    print "    $a{'MACH'} ($a{'DESC'}) \n";
+	}
+    }
+}
+
+
+#-------------------------------------------------------------------------------
+sub trim($)
+{
+    my $string = shift;
+    $string =~ s/^\s+//;
+    $string =~ s/\s+$//;
+    return $string;
+}
+
+#-------------------------------------------------------------------------------
+
+sub set_pes
+{
+    # Set the parameters for the pey layout.    
+
+    my $pes_file = shift;
+    my $pes_match_ref = shift;
+    my $decomp_ref = shift;
+
+    # Initialize some local variables
+    my $nm = "set_pes"; 
+    my %pes_match = %{$pes_match_ref};
+    my @matches = keys(%pes_match);
+    if ( ref($decomp_ref) ne "HASH" ) { die "ERROR::($nm) input decomp is not a hash!\n"; }
+
+    # Open and read the xml file
+    my $xml = XML::Lite->new( $pes_file );
+    if ( ! defined($xml) ) {
+	die "ERROR($nm): Trouble opening or reading $file\n";
+    }
+    my $elm  = $xml->root_element( );
+    my $root = "pesinfo";
+    my @children = $xml->elements_by_name( $root );
+    if ( $#children < 0 ) {
+	die "ERROR($nm): could not find the main $root root element in $file\n";
+    }
+    if ( $#children != 0 ) {
+	die "ERROR($nm): $root root element in $file is duplicated, there should only be one\n";
+    }
+    
+    # examine the attributes of each element to determine the "best fit"
+    for (my $i = 0; $i <= $#children; $i++) {
+	#
+	# Name of element, and it's associated attributes
+	my $child = $children[$i];
+	my $name = $child->get_name();
+	my @children_level = $child->get_children();
+	my $num_children = $#children_level+1;
+	
+	if ( $#children_level > -1 ) {
+	    foreach my $child_level ( @children_level ) {
+		
+		# Check all the attributes for this element to determine if we have a complete match
+		my %atts = $child_level->get_attributes;
+		my @keys = keys(%atts);
+		my $num_matches = 0;
+		foreach my $key ( @keys ) {
+		    foreach my $var ( @matches ) {
+			my $match = $atts{$key};
+			if ( ($key eq $var) && ($pes_match{$var} =~ /^$match/ )) {
+			    $num_matches++; 
+			}
+		    }
+		}
+		# Need all the attributes to match in order to read the element pes
+		my $num_keys = $#keys + 1;
+		if ($num_matches eq $num_keys) {
+		    my @decomp_children = $child_level->get_children();
+		    if ( $#decomp_children > -1 ) {
+			foreach my $decomp_child ( @decomp_children ) {
+			    my $name  = $decomp_child->get_name();
+			    my $value = $decomp_child->get_text();
+			    if ( ! defined($$decomp_ref{$name}) ) {
+				die "ERROR($nm): $name is NOT a valid element for the decomp output hash\n";
+			    }
+			    $$decomp_ref{$name} = $value;
+			}
+		    } else {
+			die "ERROR($nm): No sub-elements for $name \n";
+		    }
+		}  
+	    }
+	}
+    }
+
+}
+

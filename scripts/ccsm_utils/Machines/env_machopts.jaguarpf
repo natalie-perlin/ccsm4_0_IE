@@ -1,0 +1,47 @@
+#! /bin/csh -f
+
+#===============================================================================
+# Jaguarpf machine specific settings
+#===============================================================================
+
+#-------------------------------------------------------------------------------
+# Modules
+#-------------------------------------------------------------------------------
+
+if (-e /opt/modules/default/init/csh) then
+  source /opt/modules/default/init/csh
+  module purge
+  module load DefApps
+  module load PrgEnv-pgi Base-opts
+  module load xtpe-quadcore
+# module swap xt-mpt xt-mpt/3.0.0.0 # 3.0.0.0    is default on 2008-sep-03
+  module load torque moab
+  module switch pgi pgi/7.1.6       # 7.1.6      is default on 2008-sep-03
+  module load netcdf/3.6.2          # 3.6.2      is default on 2008-sep-03
+  module load p-netcdf/1.0.2
+# module swap xt-asyncpe xt-asyncpe/1.0c
+# module swap xt-binutils-quadcore xt-binutils-quadcore/2.0.1
+# module list
+endif
+
+#-------------------------------------------------------------------------------
+# Runtime environment variables
+#-------------------------------------------------------------------------------
+
+setenv MPICH_MAX_SHORT_MSG_SIZE  32000 # default is 128000 bytes
+setenv MPICH_PTL_UNEX_EVENTS    960000 # default is  90000 (unexpected recv queue size)
+setenv MPICH_UNEX_BUFFER_SIZE    1000M # default is    60M (unexpected short msgs buff size)
+setenv MPICH_MSGS_PER_PROC      160000 # default is  32768
+setenv MPICH_PTL_SEND_CREDITS       -1
+
+setenv MPICH_ENV_DISPLAY 1
+setenv MPICH_VERSION_DISPLAY 1
+
+# The environment variables below produce corefiles and maybe (?) should be
+# moved to DEBUG mode at some point
+setenv MPICH_DBMASK 0x200
+limit coredumpsize unlimited
+
+# The environment variable below increase the stack size, which is necessary for
+# CICE to run threaded on this machine. 
+setenv MPSTKZ 64M

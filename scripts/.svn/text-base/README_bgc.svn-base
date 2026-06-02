@@ -1,0 +1,44 @@
+    
+   In CAM, two horizontal 2-D fields, co2diag and co2prog,
+   will be generated and passed to the coupler.
+    
+   For co2diag, every grid point is the same constant co2 value.
+   This constant co2 value can be 
+      1. the default value of 355.e-6 (vmr) (constant in time)
+      2. the user value of co2vmr= *, if set in namelist (constant in time)
+      3. the user read in co2 data file (may vary in time)
+         if CAM_CO2_READ set as 'true', it will read from a specific file,
+         but it can be easily changed to any file.
+         Currently, CAM_CO2_READ can be set to 'true', only if
+         CCSM_BGC is not set as 'none'.
+      4. IPCC settings of co2                          
+         (note: IPCC_MODE sets more than just co2)
+    
+   For co2prog, it is the atm "surface" co2 value.
+    
+   CAM_CO2_TYPE setting is essentially for radiation calculation purpose:
+      A. CAM_CO2_TYPE set as 'diagnostic':
+         CAM will use co2diag for radiation calculation,
+         unless, the user set co2vmr_rad= *, in namelist, for radiation.
+         (the value of co2vmr_rad will not be passed to the coupler)
+      B. CAM_CO2_TYPE set as 'prognostic':
+         CAM will use the column-mean co2 for radiation calculation.
+    
+   CLM_CO2_TYPE setting is for CLM to pick co2 values.
+      A. CLM_CO2_TYPE set as 'constant':
+         a default value of 280._r8(ppmv) is used.
+      B. CLM_CO2_TYPE set as 'diagnostic':
+         co2diag from coupler is used.
+      C. CLM_CO2_TYPE set as 'prognostic':
+         co2prog from coupler is used.
+    
+   CAM_CO2FLUX_READ_FUEL and CAM_CO2FLUX_READ_OCN can be set to true, 
+   only if CCSM_BGC is not set as 'none' or 'CO2A'.
+    
+   CAM_CHEM set as 'trop_mozart',
+     CAM will use trop_mozart chemistry,
+     and CCSM_BGC can be set as any listed.
+   CAM_CHEM set as 'waccm_mozart',
+     CAM will use waccm_mozart chemistry,
+     and CCSM_BGC can ONLY be set as 'none'.
+ 

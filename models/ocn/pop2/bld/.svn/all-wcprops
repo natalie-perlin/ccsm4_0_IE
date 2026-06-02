@@ -1,0 +1,41 @@
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld
+END
+check_decomp.csh
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld/check_decomp.csh
+END
+pop_decomp.xml
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld/pop_decomp.xml
+END
+regen_list.csh
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld/regen_list.csh
+END
+generate_pop_decomp.pl
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld/generate_pop_decomp.pl
+END
+pop2.cpl6.template
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld/pop2.cpl6.template
+END
+pop2.cpl7.template
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/bld/pop2.cpl7.template
+END

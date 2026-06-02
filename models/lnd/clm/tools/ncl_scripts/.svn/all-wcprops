@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/ncl_scripts
+END
+convertUrbanOffline2Seq.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 135
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/ncl_scripts/convertUrbanOffline2Seq.ncl
+END
+generate_ascii_avg_urbanparam_file_p7.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 149
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/ncl_scripts/generate_ascii_avg_urbanparam_file_p7.ncl
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 114
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/ncl_scripts/README
+END
+ndepregrid.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 122
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/ncl_scripts/ndepregrid.ncl
+END

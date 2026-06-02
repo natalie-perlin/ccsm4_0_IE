@@ -1,0 +1,76 @@
+<html>
+<!----------------------------------------------------------------------------->
+<!--- CVS $Id$
+<!--- CVS $Source$
+<!--- CVS $Name$
+<!----------------------------------------------------------------------------->
+<head>
+
+<title>CCSM 2.0.1 General documentation home page</title>
+
+<meta name="keywords" content="component models documentation, climate, 
+climate model, csm, ccsm, climate system model, coupled, coupler, flux coupler,
+ncar"> 
+
+<meta name="description" content="CCSM project home page.">
+
+</head>
+
+<!-- #BeginLibraryItem "/Library/header.lbi" -->
+<!--#include virtual="/csm/Include/bodycolor.shtml"-->
+<!--#include virtual="/csm/Include/banner.shtml"-->
+<!-- #EndLibraryItem -->
+<!----------------------------------------------------------------------------->
+<!---------------END OF CCSM HEADER-------------------------------------------->
+<!----------------------------------------------------------------------------->
+
+<!----------------------------------------------------------------------------->
+<center>
+<h3>  CCSM 2.0.1 </h3>
+<h2> CCSM 2.0.1 Documentation </h2>
+</center>
+<!----------------------------------------------------------------------------->
+
+<!----------------------------------------------------------------------------->
+<h3> Introduction </h3>
+<!----------------------------------------------------------------------------->
+
+The CCSM2.0.1 coupled model, released on Aug 30, 2002, provides the
+community with a coupled model framework for carrying out climate
+simulations.    Upgrades from CCSM2.0 release can be found in the Introduction
+section of the Users Guide
+
+<!----------------------------------------------------------------------------->
+<h3> Documentation </h3>
+<!----------------------------------------------------------------------------->
+<ul> 
+
+   <li>User Documents 
+      <ul> 
+         <li> User's Guide          &nbsp; 
+            <a href="UsersGuide/UsersGuide/UsersGuide.html">html</a> &nbsp;
+            <a href="UsersGuide/UsersGuide.pdf">pdf</a> 
+            <a href="UsersGuide/UsersGuide.ps">ps</a> 
+      <br> &nbsp;
+      </ul>
+</ul>
+
+<!----------------------------------------------------------------------------->
+<h3> What is a "coupled model"? </h3>
+<!----------------------------------------------------------------------------->
+
+CCSM coupled model is based on a framework which divides the complete climate 
+system into <b>component models</b> connected by a <b>coupler</b>.  This design
+requires four component models -- atmosphere, land, ocean, and sea-ice -- 
+each connected to the coupler, and each exchanging data with the coupler only.
+
+From a software engineering point of view, the CCSM is not a particular
+climate model, but a framework for building and testing various climate models
+for various applications.  In this sense, more than any particular component
+model, the coupler defines the high-level design of CCSM software.
+<p>
+
+<!----------------------------------------------------------------------------->
+</body>
+</html>
+

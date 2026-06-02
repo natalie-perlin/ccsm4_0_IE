@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cice/branches/hrie/hrpeta15_hr14_newmerge/bld/namelist_files
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-11-11T21:49:23.177434Z
+19352
+dennis
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+namelist_definition.xml
+file
+
+
+
+
+2011-11-03T17:49:01.000000Z
+7328ecee899af098c98541918ca3033a
+2009-11-11T21:49:23.177434Z
+19352
+dennis
+
+namelist_defaults_cice.xml
+file
+
+
+
+
+2011-11-03T17:49:01.000000Z
+f4d5f55e8dc389255ced4cb17c5381cc
+2009-11-11T21:49:23.177434Z
+19352
+dennis
+

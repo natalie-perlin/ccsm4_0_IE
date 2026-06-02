@@ -1,0 +1,193 @@
+#! /bin/csh -f
+
+set mach = yellowstone
+
+#################################################################################
+if ($PHASE == set_batch) then
+#################################################################################
+
+source ./Tools/ccsm_getenv || exit -1
+
+# Determine tasks and threads for batch queue
+
+set max_tasks_per_node = $MAX_TASKS_PER_NODE
+set pes_per_node = $PES_PER_NODE
+
+set maxthrds = 0
+@ n = 0
+foreach model ($MODELS)
+  @ n = $n + 1
+  if ($NTHRDS[$n] > $max_tasks_per_node ) then
+     echo "ERROR, NTHRDS maximum is $max_tasks_per_node"
+     echo "you have set NTHRDS = ( $NTHRDS[$n] ) - must reset"
+     exit 1
+  endif
+  if ($NTHRDS[$n] > $maxthrds) then
+     set maxthrds = $NTHRDS[$n]
+  endif
+end
+
+set ntasks_tot = `${UTILROOT}/Tools/taskmaker.pl -sumonly`
+set task_geo   = `${UTILROOT}/Tools/taskmaker.pl`
+set thrd_geo   = `${UTILROOT}/Tools/taskmaker.pl -thrdgeom`
+
+set ptile = 16
+if (($max_tasks_per_node) > 16) set ptile = 32
+if (($ntasks_tot) <= 16) set ptile = 16
+
+@ nodes = ${ntasks_tot} / ${ptile}
+if ( ${ntasks_tot} % ${ptile} > 0) then
+  @ nodes = $nodes + 1
+endif
+@ batchpes = ${nodes} * ${PES_PER_NODE}
+
+if (-e ~/.ccsm_proj) then
+   set account_name = `head -1 ~/.ccsm_proj`
+   echo "In mkbatch.yellowstone, account_name = ${account_name}"
+endif
+
+if ($?QUEUE) then
+  set queue_name = $QUEUE
+  set queue_x = "-x"
+else
+  if (${ntasks_tot} <= 16) then
+    set queue_name = caldera
+    set queue_x = ""
+  else
+    set queue_x = "-x"
+    if ($CCSM_ESTCOST > 0) set time_limit = "4:00"
+    if ($CCSM_ESTCOST > 1) set time_limit = "8:00"
+    if ( ${ntasks_tot} > 16384 ) then
+      set queue_name = capability
+    else
+      set queue_name = regular
+    endif
+  endif
+endif
+
+set time_limit = "12:00"
+if ($CCSM_ESTCOST > 0) set time_limit = "12:00" #cmin
+if ($CCSM_ESTCOST > 1) set time_limit = "12:00" #cmin
+
+cat >! $CASEROOT/${CASE}.${mach}.run << EOF1
+#! /bin/csh -f
+#==============================================================================
+#  This is a CCSM coupled model Load Leveler batch job script for $mach
+#  #==============================================================================
+#BSUB -n $ntasks_tot
+#BSUB -R "span[ptile=${ptile}]"
+#BSUB -q ${queue_name}
+#BSUB -B
+#BSUB -N
+#BSUB ${queue_x}
+#BSUB -a poe
+#BSUB -o ccsm.stdout.%J
+#BSUB -e ccsm.stderr.%J
+#BSUB -J $CASE
+#BSUB -W ${time_limit}
+#BSUB -P ${account_name}
+##BSUB -R "select[scratch_ok > 0]"
+setenv OMP_NUM_THREADS $maxthrds
+if($maxthrds>1) then
+  setenv MP_TASK_AFFINITY cpu:$maxthrds
+endif
+EOF1
+if ($?task_geo) then
+cat >> $CASEROOT/${CASE}.${mach}.run << EOF2
+setenv LSB_PJL_TASK_GEOMETRY "{$task_geo}"
+EOF2
+endif
+
+
+
+#################################################################################
+else if ($PHASE == set_exe) then
+#################################################################################
+
+cat >> ${CASEROOT}/${CASE}.${MACH}.run << EOF1
+# -------------------------------------------------------------------------
+# Run the model
+# -------------------------------------------------------------------------
+
+cd \$RUNDIR
+echo "\`date\` -- CSM EXECUTION BEGINS HERE" 
+
+setenv MP_LABELIO yes
+sleep 10
+if (\$USE_MPISERIAL == "FALSE") then
+   mpirun.lsf ./ccsm.exe >&! ccsm.log.\$LID
+else
+              ./ccsm.exe >&! ccsm.log.\$LID
+endif
+
+wait
+echo "\`date\` -- CSM EXECUTION HAS FINISHED" 
+
+# -------------------------------------------------------------------------
+# For Postprocessing
+# -------------------------------------------------------------------------
+
+
+EOF1
+
+
+#################################################################################
+else if ($PHASE == set_larch) then
+#################################################################################
+
+if (-e ${CASEROOT}/${CASE}.${mach}.l_archive) then
+   echo ERROR: generate_batch.csh file ${CASE}.${mach}.l_archive already exists in ${CASEROOT}
+   exit -1
+endif
+
+#Create the archive script
+touch ${CASEROOT}/${CASE}.${mach}.l_archive
+chmod 775 ${CASEROOT}/${CASE}.${mach}.l_archive
+
+if (-e ~/.ccsm_proj) then
+   set account_name = `head -1 ~/.ccsm_proj`
+   echo "In mkbatch.yellowstone, account_name = ${account_name}"
+endif
+
+cat >! $CASEROOT/${CASE}.${mach}.l_archive << EOF1
+#! /bin/csh -f
+#===============================================================================
+#  This is a CCSM coupled model batch long term archiving script
+#===============================================================================
+
+#BSUB -n 1
+#BSUB -o poe.harout.%J
+#BSUB -e poe.harerr.%J
+#BSUB -W 3:00
+#BSUB -q caldera
+#BSUB -J $CASE.l_archive
+#BSUB -P ${account_name}
+
+#-----------------------------------------------------------------------
+# Determine necessary environment variables
+#-----------------------------------------------------------------------
+#
+cd $CASEROOT 
+
+source ./Tools/ccsm_getenv || exit -1
+
+#----------------------------------------------
+# run the long term archiver
+#----------------------------------------------
+
+\$CASETOOLS/ccsm_l_archive.csh
+
+EOF1
+
+#################################################################################
+else
+#################################################################################
+
+    echo "mkscripts.$mach"
+    echo "  PHASE setting of $PHASE is not an accepted value"
+    echo "  accepted values are set_batch, set_exe and set_larch"
+    exit 1
+
+#################################################################################
+endif
+#################################################################################

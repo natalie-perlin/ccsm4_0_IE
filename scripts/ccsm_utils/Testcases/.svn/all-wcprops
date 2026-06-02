@@ -1,0 +1,101 @@
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases
+END
+PEM_auto_pes_file
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/PEM_auto_pes_file
+END
+config_tests.xml
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/config_tests.xml
+END
+SMS_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/SMS_script
+END
+SEQ_auto_pes_file
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/SEQ_auto_pes_file
+END
+PET_auto_pes_file
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/PET_auto_pes_file
+END
+ERB_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/ERB_script
+END
+LAR_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/LAR_script
+END
+ERH_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/ERH_script
+END
+PEM_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/PEM_script
+END
+APT_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/APT_script
+END
+ERP_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/ERP_script
+END
+SEQ_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/SEQ_script
+END
+PFS_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/PFS_script
+END
+PET_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/PET_script
+END
+ERS_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/ERS_script
+END
+ERT_script
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Testcases/ERT_script
+END

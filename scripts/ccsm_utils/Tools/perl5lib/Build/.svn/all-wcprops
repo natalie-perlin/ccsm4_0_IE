@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/!svn/ver/17641/perl5lib/trunk_tags/perl5lib_090804/Build
+END
+NamelistDefaults.pm
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/!svn/ver/17641/perl5lib/trunk_tags/perl5lib_090804/Build/NamelistDefaults.pm
+END
+Config.pm
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/!svn/ver/17641/perl5lib/trunk_tags/perl5lib_090804/Build/Config.pm
+END
+NamelistDefinition.pm
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/17641/perl5lib/trunk_tags/perl5lib_090804/Build/NamelistDefinition.pm
+END
+Namelist.pm
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/17641/perl5lib/trunk_tags/perl5lib_090804/Build/Namelist.pm
+END

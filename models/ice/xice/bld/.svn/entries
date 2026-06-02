@@ -1,0 +1,41 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xice/bld
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:41:31.864709Z
+18196
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+xice.template
+file
+
+
+
+
+2011-11-03T17:50:31.000000Z
+34bd1b3868afae39099ec21ea8863b65
+2009-09-07T19:41:31.864709Z
+18196
+tcraig
+has-props
+

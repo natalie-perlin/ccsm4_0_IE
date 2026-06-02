@@ -1,0 +1,727 @@
+\newpage\section {Building, Running and Input/Output Data}
+
+This section presents a general overview of how CCSM3 operates.  A
+full description of how to set up a production run is described in
+section \ref{sec_usecases}.  In what follows we assume that the user
+has already run \textsf{\textbf{create\_newcase}} and
+\textsf{\textbf{configure}} (see section \ref{sec_createcase}).
+
+\subsection{Model input}
+
+CCSM3 input data are provided as part of the release via several input
+data tar files. The tar files are typically broken down by components
+and/or resolutions. These files should be downloaded and untarred into
+a single input data root directory (see section \ref{subsec_inputdata_tree}).  
+Each tar file will place files under a
+common directory named \textsf{inputdata/}.  The \textsf{inputdata/}
+directory contains numerous subdirectories and the CCSM3 assume that
+the directory structure and filenames will be preserved.
+
+The officially released input data root directory name is set in the
+\textsf{env\_mach.\$MACH} file via the environment variable is
+\textsl{\$DIN\_LOC\_ROOT}. A default setting of
+\textsl{\$DIN\_LOC\_ROOT} is provided for each machine in \textsf{env\_mach.\$MACH}. 
+
+The user should edit this value if it does not correspond to their
+\textsf{inputdata/} root. Multiple users can share the same \textsf{inputdata/}
+directory.  The files existing in the various subdirectories of
+\textsf{inputdata/} should not have Unix write permission on them.
+
+An empty input data root directory tree is also provided as a future
+place holder for custom user-generated input datasets. This is set in
+the \textsf{env\_mach.\$MACH} file via the environment variable
+\textsl{\$DIN\_LOC\_ROOT\_USER}.  If the user wishes to use any user-modified
+input datasets in place of the officially released version, these
+should be placed in the appropriate subdirectory of
+\textsf{\$DIN\_LOC\_ROOT\_USER/}.
+
+The appropriate CCSM resolved component scripts (in
+\textsf{\$CASEROOT/Buildnml\_Prestage/}) must then also be modified to use the new
+filenames. Any datasets placed in \textsf{\$DIN\_LOC\_ROOT\_USER/}
+should have unique names that do not correspond to any datasets in
+\textsf{\$DIN\_LOC\_ROOT/}. The contents
+of \textsf{\$DIN\_LOC\_ROOT/} should not be modified.  The user should
+be careful to preserve these changes, since invoking
+\textsf{\textbf{configure -cleanall}} will remove all user made
+changes.
+
+\subsection{Building CCSM3}
+\label{subsec_ccsm_executables}
+
+\subsubsection{Building summary}
+
+CCSM3 can be built by either interactively running
+\textsf{\textbf{\$CASE.\$MACH.build}} or by batch submission of
+\textsf{\textbf{\$CASE.\$MACH.run}} (since
+\textsf{\textbf{\$CASE.\$MACH.build}} is executed automatically from
+\textsf{\textbf{\$CASE.\$MACH.run}}).  We recommend that CCSM3 be
+built interactively. There are several reasons for this. First,
+building interactively allows the user to immediately detect build
+related problems without waiting in the batch queueing system. Second,
+the build process normally occurs on a much smaller set of processors
+than is used to run CCSM. Consequently, an interactive build saves
+computing cycles.
+
+\smallskip
+The \textsf{\textbf{\$CASE.\$MACH.build}} script does the following:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item sources \textsf{env\_conf}, \textsf{env\_run} and \textsf{env\_mach.\$MACH}
+\item creates both the short-term archiving directory (\textsf{\$DOUT\_S\_ROOT/}) and
+      the necessary model executable directory hierarchy {\$EXEROOT}
+\item executes {\bf ccsm\_getrestart}
+\item performs a validity check by examining files in
+      \textsf{.cache/} and comparing them with the requested configuration
+\item checks whether a CCSM build is required 
+\item creates the necessary CCSM libraries 
+\item creates the model executable directories
+\item creates component namelist files and prestages input data
+\item creates component executables
+\item sets up other required input files
+\end{itemize}
+
+Input data prestaging is carried out as part of the build procedure
+via calls to {\bf ccsm\_getinput}, {\bf ccsm\_getfile} and {\bf
+ccsm\_getrestart}. These scripts reside in
+\textsf{\$CCSMROOT/ccsm3/scripts/ccsm\_utils/Tools/}.  The script,
+\textsf{\textbf{\$CASE.\$MACH.build}}, always calls {\bf
+ccsm\_getrestart}, which attempts to copy each component's restart
+files and associated restart pointer file from the directory,
+\textsf{\$DOUT\_S\_ROOT/restart/}, to the component's executable
+directory. If the copy is not successful, a warning message will be
+printed and the \textsf{\textbf{\$CASE.\$MACH.build}} script will
+continue.  We note that successfully obtaining restart files using
+{\bf ccsm\_getrestart} depends on the activation of short-term
+archiving (see section \ref{subsec_archive} in order to populate the short
+term archive restart directory.  We also note that a CCSM3 restart run
+is produced by setting the environment variable
+\textsl{\$CONTINUE\_RUN} to TRUE in \textsf{env\_run}. 
+If \textsl{\$CONTINUE\_RUN} is set to TRUE, 
+each component's restart files and associated restart pointer file must be either in the
+directory \textsf{\$DOUT\_S\_ROOT/restart/}, that component's executable
+directory or available from the long-term archiving area.
+
+If the build has occurred successfully, the user will see the following message:
+
+\smallskip
+\begin{verbatim}
+   -------------------------------------------------------------
+   - CCSM BUILD HAS FINISHED SUCCESSFULLY                                  
+   -------------------------------------------------------------
+\end{verbatim}
+\smallskip
+
+If this message is not seen, a compiler problem has probably occurred.
+The user should carefully review the build output to determine the
+source of the problem
+
+\subsubsection{\textsf{\textbf{Gmake}} details}
+
+Each CCSM component generates its executable by invoking 
+\textsf{\textbf{gmake}}. The makefile and corresponding machine-specific
+makefile macros are found in the directory \textsf{\$CCSMROOT/ccsm3/models/bld/}:
+
+\begin{verbatim}
+               $CCSMROOT/ccsm3/models/bld/
+                          |       
+              +-----------+--------------+
+              |           |               |    
+           makdep.c    Makefile        Macros.* 
+\end{verbatim}
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsf{makdep.c} evaluates the code dependencies for all files
+        in all the directories contained in Filepath. 
+\item \textsf{Makefile} - generic gnumakefile for all the models.
+\item \textsf{Macros.AIX} - build settings specific to AIX (IBM SP2) platforms.
+\item \textsf{Macros.ESOS} - build settings specific to the Earth Simulator platforms
+\item \textsf{Macros.IRIX64} -  build settings specific to IRIX64 (SGI Origin) platforms
+\item \textsf{Macros.Linux} - build settings specific to Linux platforms.
+\item \textsf{Macros.OSF1} - build settings specific to OSF1 (Compaq) platforms
+\item \textsf{Macros.SUPER-UX} - build settings specific to NEC SX6 platform
+\item \textsf{Macros.UNICOS} -  build settings specific to Cray X1 platforms
+\end{itemize}\bigskip
+
+\noindent The Macros.* files contain machine-specific makefile directives. In
+the current release, the Macros have been divided into different
+platform-dependent files each containing site/machine specific
+options. The site and operating system characteristics are set in the
+machine-specific file, \textsf{env\_mach.\$MACH} via the environment
+variables \textsl{\$OS} and \textsl{\$SITE}.  In addition, machine dependent options are
+also included in the Macros files for specific platforms that have
+been tested.  The machine-specific options are set in the Macros files
+by use of the environment variable \textsl{\$MACH}.
+
+If a user needs to modify compiler options for a specific machine,
+only the machine specific Macros files needs to be edited.  Similarly,
+if a user wants to add a new machine to the CCSM3 scripts, they will
+need to add or modify the Macros files appropriately to support that 
+new machine.  More information about porting CCSM3 to a new machine is
+available in section
+\ref{subsec_newmachine}.
+
+For most CCSM components, the specific files used to build each CCSM
+component are defined in a file called``Filepath''. This file is
+generated by the scripts, \textsf{\textbf{\$CASEROOT/Buildexe/*.buildexe.csh}}, and
+contains a list of directories specifying the search path for
+component source code. The directories listed in Filepath appear in
+order of importance, from most important first to least important
+last.  If a piece of code appears in two of the listed directories,
+the code in the directory appearing first will be used and all other
+versions will be ignored.  No error is generated if a directory listed
+in Filepath does not exists or does not contain any code.  
+
+The CCSM3 make system generates file dependencies automatically.  Users
+do not need to maintain these dependencies manually.  The makdep.c code
+is compiled and run by most components prior to building.
+
+The CCSM3 model is built in the directory specified by \textsl{\$EXEROOT} (in
+\textsf{env\_mach.\$MACH}).  \textsf{\$EXEROOT/} contains a set of
+subdirectories where each component executable will be built. 
+
+\begin{verbatim}
+                      $EXEROOT
+                          |       
+                          |                
+       +--------+------+--+---+------+-----+-----+----+----+----+
+       |        |      |      |      |     |     |    |    |    |
+      cpl/     atm/   ocn/  ice/    lnd/  esmf/ mct/ mph/ lib/ all/
+       |        |      |      |      |      
+     +-+-+    +-+-+  +-+-+  +-+-+  +-+-+       
+         |        |      |      |      |
+       obj/     obj/   obj/   obj/    obj/ 
+
+\end{verbatim}
+
+\noindent 
+Each subdirectory in \textsf{\$EXEROOT/} contains the component
+executable, input datasets, and namelist needed to run that specific
+CCSM component.  For each component, the \textsf{\$obj/} directory contains all
+files created during the compilation of that component.  This includes
+the dependency files, cpp products and object files.  Component output data, 
+such as standard out logs, history and restart datasets
+will also be written into that component's \textsf{\$EXEROOT/} subdirectory.
+Some of the components, such as POP and CSIM, have separate
+subdirectories for input, restart and history data, while CAM and CLM
+output all of these into one directory.
+
+\subsubsection{User modified source code}
+
+Each component \textsf{\textbf{*.buildexe.csh}} script has a
+directory, \textsf{\$CASEROOT/SourceMods/src.xxx/} (where xxx is the
+component name, e.g. cam) as the first Filepath directory.  This
+allows user modified code to be easily introduced into the model by
+placing the modified code into the appropriate 
+\textsf{\$CASEROOT/SourceMods/src.xxx/} directory.
+
+\subsection {Running CCSM3}
+
+The CCSM3 run script, \textsf{\textbf{\$CASE.\$MACH.run}}, is
+generated as a result of invoking \textsf{\textbf{configure}} and is
+normally submitted in batch mode after the model executables have been
+built interactively. The specific command required to submit this
+script is machine dependent. Common batch submission commands in the
+scripts are ``llsubmit \textsf{\textbf{\$CASE.\$MACH.run}}" and "qsub
+\textsf{\textbf{\$CASE.\$MACH.run}}".  It is worthwhile to note that
+CCSM can be run interactively {\it if} there are appropriate resources
+available.
+
+Upon submission of the script, \textsf{\textbf{\$CASE.\$MACH.run}},
+the following will occur as part of a CCSM3 run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item 
+  The \textsf{\textbf{\$CASE.\$MACH.run}} script is submitted and this 
+  script in turn executes the \textsf{\textbf{\$CASE.\$MACH.build}} script.
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item 
+     Restart files and restart pointer files located in \newline 
+     \textsf{\$DOUT\_S\_ROOT/restart/}
+     are copied to the appropriate locations in the executable
+     directory structure. If this is an initial run, these restart
+     files will not exist, a warning message will be printed and
+     \textsf{\textbf{\$CASE.\$MACH.build}} will continue. 
+  \item 
+     A check is made to verify that \textsf{env\_conf} has not been
+     changed and that the tasks/threads settings in
+    \textsf{env\_mach.\$MACH} have also not been modified since
+    \textsf{\textbf{configure}} was invoked. 
+  \item 
+     Necessary model input data is prestaged to each component executable
+     directory.
+  \end{itemize}
+\item 
+  The CCSM model is run.
+\item 
+  Component model history, log, diagnostic, and restart files are copied
+  to the short-term archive directory, \textsf{\$DOUT\_S\_ROOT/} (by the  
+  \textsf{\textbf{Tools/ccsm\_s\_archive}} script).
+\item 
+  The \textsf{\$DOUT\_S\_ROOT/restart/} directory is cleaned and populated
+  with the latest restart data files and restart pointer files 
+  (by the \textsf{\textbf{Tools/ccsm\_s\_archive}} script).
+\item 
+  The restart files in \textsf{\$DOUT\_S\_ROOT/restart/} 
+  are tarred up and placed in \textsf{\$DOUT\_S\_ROOT/restart.tars/} \newline
+  with a unique filename. This is done by the \textsf{\textbf{Tools/ccsm\_s\_archive}} script.
+\item 
+  The long-term archiver, \textsf{\textbf{\$CASE.\$MACH.l\_archive}}, 
+  is submitted to the batch queue if appropriate. 
+\item 
+  \textsf{\textbf{\$CASE.\$MACH.run}} is resubmitted if the \textsl{\$RESUBMIT} environment
+  variable in \textsf{env\_run} is greater than 0. The \textsl{\$RESUBMIT}
+  is then decremented by 1 as long as it is greater than 0.
+\end{itemize}
+
+\smallskip
+
+\noindent In particular, the script, \textsf{\textbf{\$CASE.\$MACH.run}}, does the following:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item sources \textsf{env\_conf}, \textsf{env\_run} and \textsf{env\_mach.\$MACH} 
+\item executes \textsf{\textbf{\$CASE.\$MACH.build}}
+\item sets up the local run environment
+\item runs the CCSM model
+\item copies log files back to \textsf{\$LOGDIR/} if \textsl{\$LOGDIR} is not set " "
+\item executes the short-term archive script, \textsf{\textbf{Tools/ccsm\_s\_archive.csh}} 
+      (if \textsl{\$DOUT\_S} is TRUE)
+\item submits the long-term archive script, \textsf{\textbf{\$CASE.\$MACH.l\_archive}}, if:
+    \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item \textsf{\textbf{\$CASE.\$MACH.l\_archive}} exists for \textsl{\$MACH}
+    \item \textsl{\$DOUT\_S} is TRUE 
+    \item \textsl{\$DOUT\_L\_MS} is TRUE 
+    \end{itemize}
+\item resubmits \textsf{\textbf{\$CASE.\$MACH.run}} if \textsl{\$RESUBMIT} (in \textsf{env\_run})is greater than 0 
+\item decrements \textsl{\$RESUBMIT} by 1 if \textsl{\$RESUBMIT} is greater than 0 
+\end{itemize}
+
+\subsection {Initialization types}
+\label{subsec_ccsminit}
+
+The environment variable, \textsl{\$RUN\_TYPE} in \textsf{env\_conf}
+determines the way in which a new CCSM run will be
+initialized. \textsl{\$RUN\_TYPE} can have values of
+\textsl{'startup'},
+\textsl{'hybrid'} or \textsl{'branch'}.
+
+In a startup run, each component's initialization occurs from some
+arbitrary baseline state. In a branch run, each component is
+initialized from restart files. In a hybrid run initialization occurs
+via a combination of existing CCSM restart files for some components
+(e.g. POP and CSIM) and initial files for other components (e.g. for
+CAM and CLM).
+
+The value of \textsl{\$START\_DATE} in \textsf{env\_conf} is ignored for a branch run,
+since each model component will obtain the \textsl{\$START\_DATE} from its own
+restart dataset. The coupler will then validate at run time that all
+the models are coordinated in time and therefore have the same
+\textsl{\$START\_DATE}.  This is the same mechanism that is used for performing a
+restart run (where \textsl{\$CONTINUE\_RUN} set to TRUE).  In a hybrid
+or startup run, \textsl{\$START\_DATE} is obtained from
+\textsf{env\_conf} and not from component restart or initial
+files. Therefore, inconsistent restart and/or initial files may be
+used for hybrid runs, whereas they may not be used for branch runs.
+
+All CCSM components produce "restart" files containing data necessary
+to describe the exact state of the CCSM run when it was halted.
+Restart files allow the CCSM to be continued or branched to produce
+exactly the same answer (bit-for-bit) as if it had never stopped.  A
+restart run is not associated with a new \textsl{\$RUN\_TYPE} setting (as
+was the case in CCSM2), but rather is determined by the setting of the
+environment variable \textsl{\$CONTINUE\_RUN} in \textsf{env\_run}.
+
+In addition to the periodic generation of restart files, some CCSM
+components (e.g. CAM and CLM) also periodically produce netCDF initial
+files.  These files are smaller and more flexible than the component's
+binary restart files and are used in cases where it is not crucial
+for the new run to be bit-for-bit the same as the run which produced the
+initial files.
+
+The following provides a summary of the different initialization
+options for running CCSM.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item startup - arbitrary initialization determined by components 
+                (default)
+\item hybrid  - initialization occurs from the restart/initial files of a 
+                previous reference case,
+                the start date can be changed with respect to reference case
+\item branch  - initialization occurs from restart files of a
+                previous reference case,
+                cannot change start date with respect to reference case
+\end{itemize}
+
+Types of Files Used Under Various Runtype parameters:
+
+\begin{verbatim}
+
+               atm      lnd         ocn         ice         cpl
+              -----    -----       -----       -----       -----
+   startup :    nc    internal  internal+file  binary  internal/delay
+   hybrid  :    nc      nc         binary      binary  internal/delay
+   branch  :  binary   binary      binary      binary      binary
+\end{verbatim}
+
+Delay mode is when the ocean model starts running on the
+second day of the run, not the first.  In delay mode, the
+coupler also starts without a restart file and uses whatever
+fields the other components give it for startup.  It's generally 
+climate continuous but produces initial changes that are much 
+bigger than roundoff.
+
+A detailed summary of each \textsl{\$RUN\_TYPE} setting is provided in the
+following sections.
+
+\subsubsection {Startup runs}
+
+When the environment variable \textsl{\$RUN\_TYPE} is set to \textsl{'startup'},
+a new CCSM run will be initialized using arbitrary baseline states for
+each component.  These baseline states are set independently by each
+component and will include the use of restart files, initial files,
+external observed data files or internal initialization (i.e. a ``cold
+start'').  By default, the CCSM3.0 scripts will produce a startup run.
+
+Under a startup run, the coupler will start-up using "delay"
+capabilities in which the ocean model starts running on the
+second day of the run, not the first. In this mode, the coupler also
+starts without a restart file and uses whatever fields the other
+components give it for startup.
+
+The following environment variables in \textsf{env\_conf} define
+a startup run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsl{\$CASE}       : new case name
+\item \textsl{\$RUN\_TYPE}  : startup
+\item \textsl{\$START\_DATE}: YYYYMMDD (date for starting the run)
+\end{itemize}
+
+The following holds for a startup run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item All models startup from some arbitrary initial conditions set in an 
+      external file or internally.
+\item The coupler sends the start date to the components at
+      initialization.
+\item All models set the case name internally from namelist input.
+\item All models set the start date through namelist input or
+      at initialization from the coupler.
+\item The coupler starts up in "delay" mode.
+\end{itemize}
+
+\subsubsection {Hybrid runs}
+
+A hybrid run indicates that the CCSM is to be initialized using
+datasets from a previous CCSM run. A hybrid run allows the user to
+bring together combinations of initial/restart files from a previous
+CCSM run (specified \textsl{\$RUN\_REFCASE}) at a given model output date (specified by
+\textsl{\$RUN\_REFDATE}) and change the start date (\textsl{\$RUN\_STARTDATE}) of
+the hybrid run relative to that used for the reference run.  In a
+branch run the start date for the run cannot be changed relative to
+that used for the reference case since the start date is obtained from
+each component's restart file.  Therefore, inconsistent restart and/or
+initial files may be used for hybrid runs, whereas they may not be
+used for branch runs.  For a hybrid run using the fully active
+component set (B) (see section \ref{subsec_compsets}), CAM and CLM
+will start from the netCDF initial files of a previous CCSM run,
+whereas POP and CSIM will start from binary restart files of that same
+CCSM run.
+
+Tthe model will not continue in a bit-for-bit fashion with respect to
+the reference case under this scenario. The resulting climate,
+however, should be continuous as long as no namelists or model source
+code are changed in the hybrid run.  The variables {\it
+\$RUN\_REFCASE} and \textsl{\$RUN\_REFDATE} in \textsf{env\_conf} are
+used to specify the previous (reference) case and starting date of the
+initial/restart files to be used.  In a hybrid run, the coupler will
+start-up using the "delay" capabilities.
+
+The following environment variables in \textsf{env\_conf} define
+a hybrid run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item   \textsl{\$CASE}        : new case name 
+\item   \textsl{\$RUN\_TYPE}   : hybrid
+\item   \textsl{\$START\_DATE} : YYYYMMDD (date where to start this run)
+\item   \textsl{\$RUN\_REFCASE}: reference case name (for initial/restart data)
+\item   \textsl{\$RUN\_REFDATE}: YYYYMMDD (date in \textsl{\$RUN\_REFCASE} for initial/restart data)
+\end{itemize}
+
+Note that the combination of \$RUN\_REFCASE and \$RUN\_REFDATE specify
+the initial/restart reference case data needed to initialize the
+hybrid run.  The following holds for a hybrid run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item All models must be able to read a restart file and/or initial
+      condition files from a different case and change both the case
+      name and the start date internally to start a new case.
+\item The coupler must send the start date to the components at initialization.
+\item All models must set the case name internally from namelist input.
+\item All models must set the base date through namelist input or
+      at initialization from the coupler.
+\item The coupler and ocean models start up in "delay" mode.
+\end{itemize}
+
+\subsubsection {Branch runs}
+
+A branch run is initialized using binary restart files from a previous
+run for each model component. The case name is generally changed for a
+branch run, although it does not have to be. 
+
+In the case of a branch run, the setting of \textsl{\$RUN\_STARTDATE} in \textsf{
+env\_conf} is ignored since each model component will obtain the start
+date from its own restart dataset. At run time, the coupler validates
+that all the models are coordinated in time and therefore have the
+same start date.  This is the same mechanism that is used for
+performing a restart run (where \textsl{\$CONTINUE\_RUN} is set to TRUE).
+
+Branch runs are typically used when sensitivity or parameter studies
+are required or when settings for history file output streams need to
+be modified.  Under this scenario, the new case must be able to
+produce bit-for-bit exact restart in the same manner as a continuation
+run if no source code or namelist inputs are modified.  All models
+must use full bit-for-bit restart files to carry out this type of run.
+Only the case name changes.
+
+The following environment variables in \textsf{env\_conf} define
+a branch run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsl{\$CASE}        : new case name 
+\item \textsl{\$RUN\_TYPE}   : branch
+\item \textsl{\$RUN\_REFCASE}: reference case (for restart data)
+\item \textsl{\$RUN\_REFDATE}: YYYYMMDD (date in RUN\_REFCASE for restart data)
+\end{itemize}
+
+The following holds for a branch run:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item All models must be able to restart exactly from a branch run
+      when compared to the equivalent continuation run given the 
+      same source code and namelist inputs.
+\item The base date set in the components must be read from a restart file.
+\end{itemize}
+
+\subsubsection {Prestaging input datasets for hybrid or branch runs}
+
+To start up a branch or hybrid run, restart and/or initial data from a
+previous run must be made available to each model component. As is
+discussed below, restart tar files of the form
+
+\begin{verbatim}
+     $CASE.ccsm.r.yyyy-mm-dd-sssss.id.tar
+\end{verbatim}
+
+\noindent 
+where \textsf{id} corresponds to a unique creation time stamp, are
+periodically generated. The restart tar files contain data that is
+required to start up either a hybrid or branch run.
+
+The simplest way to make this data available to the hybrid or branch
+run at initialization is to untar appropriate reference case
+restart.tar file in the \textsf{\$DOUT\_S\_ROOT/restart/} short-term
+archiving directory of the branch or hybrid run case.  For example,
+assume that a new hybrid case, Test2, is to be run on machine
+blackforest, using restart and initial data from case Test1, at date
+yyyy-mm-dd-sssss. Also assume that the short-term archiving directory
+(\textsl{\$DOUT\_S\_ROOT} (in \textsf{ env\_mach.blackforest}) is set
+to \textsf{/ptmp/\$LOGNAME/archive/Test2}. Then the restart tar file
+
+\begin{verbatim}
+   Test1.ccsm.r.yyyy-mm-dd-sssss.id.tar
+\end{verbatim}
+
+should be untarred in 
+
+\begin{verbatim}
+    /ptmp/$LOGNAME/archive/Test2/restart/
+\end{verbatim}
+
+The script,
+\textbf{\textsf{\$CCSMROOT/scripts/ccsm\_utils/Tools/ccsm\_getrestart}},
+will then prestage this data to the Test2 component executable
+directories at run time.
+
+\subsection {Model output}
+\label{subsec_archive}
+
+CCSM3 is comprised of a collection of distinct models optimized for a
+very high-speed, parallel multi-processor computing environment. Each
+component produces its own output stream consisting of history,
+restart and output log files. Component history files are in netCDF
+format whereas component restart files are in binary format and are
+used to either exactly restart the model or to serve as initial
+conditions for other model cases.
+
+Standard output generated from each CCSM component is saved in a "log
+file" located in each component's subdirectory under \textsf{\$EXEROOOT/}.
+Each time the CCSM is run, a single coordinated timestamp
+is incorporated in the filenames of all output log files associated
+with that run.  This common timestamp is generated by the run script
+and is of the form YYMMDD-hhmmss, where YYMMDD are the Year, Month,
+Day and hhmmss are the hour, minute and second that the run began
+(e.g. ocn.log.040526-082714). Log files can also be copied to a user
+specified directory using the variable \textsl{\$LOGDIR} in
+\textsf{env\_run}.  The default is ``'', so no extra copy of the log
+file occurs.
+
+By default, each component writes monthly averaged history files in
+netCDF format and also writes binary restart files.  The history and
+log files are controlled independently by each component.  Restart
+files, on the other hand, are written by each component at regular
+intervals dictated by the flux coupler via the setting of
+\textsl{\$REST\_OPTION} and \textsl{\$REST\_N} in \textsf{env\_run}.
+Restart files are also known as "checkpoint" files.  They allow the
+model to stop and then start again with bit-for-bit exact capability
+(i.e. the model output is exactly the same as if it had never been
+stopped).  The coupler coordinates the writing of restart files as
+well as the model execution time. All components receive information
+from the coupler and write restarts or stop as specified by the
+coupler. Coupler namelist input in \textsf{env\_run} sets the run
+length and restart frequency via the settings of the environment
+variables \textsl{\$STOP\_OPTION}, \textsl{\$STOP\_N},
+\textsl{\$RESTART\_OPTION} and \textsl{\$RESTART\_N}. Each component's
+log, diagnostic, history, and restart files can be saved to the local
+mass store system using the CCSM3 long-term archiver.
+
+The raw history data does not lend itself well to easy time-series
+analysis.  For example, CAM writes one large netCDF history file (with
+all the requested variables) at each requested output period.  While
+this allows for very fast model execution, it makes it difficult to
+analyze time series of individual variables without having to access
+the entire data volume.  Thus, the raw data from major CCSM
+integrations is usually postprocessed into more user-friendly
+configurations, such as single files containing long time-series of
+each output fields, and made available to the community (see section
+\ref{sec_postprocess}.
+
+Archiving is a phase of the CCSM production process where model output
+is moved from each component's executable directory to a local disk
+area (short-term archiving) and subsequently to a long-term storage
+system (long-term archiving). It has no impact on the production run
+except to clean up disk space and help manage user quotas.
+
+Short and long-term archiving environment variables are set in the
+\textsf{env\_mach.\$MACH } file. Although short-term and long-term
+archiving are implemented independently in the scripts, there is a
+dependence between the two since the short-term archiver must be be
+turned on in order for the long-term archiver to be activated.
+
+By default, short-term archiving is enabled and long-term archiving is
+disabled. Several important points need to be made about archiving:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item
+   All output data is initially written to each component's executable
+   directory (e.g. \textsf{\$EXEROOT/atm/}, etc.).
+\item 
+   Unless a user explicitly turns off short-term archiving, files
+   will be moved to the short-term archive area by default at the end of 
+   a model run.
+\item
+   Users should generally turn off short term-archiving when developing
+   new CCSM code.
+\item
+   If long-term archiving is not enabled, users should monitor quotas and
+   usage in the \textsf{\$DOUT\_S\_ROOT/} directory and should manually clean up
+   these areas on a regular basis.
+\end{itemize}
+
+\subsubsection {Short-term archiving}
+\label{subsec_short_term_arch}
+
+Short-term archiving is executed as part of running the
+\textsf{\textbf{\$CASE.\$MACH.run}} script.  The short-term archiving script, {\bf
+ccsm\_s\_archive}, resides in the ccsm\_utils/Tools (\$UTILROOT/Tools)
+directory.  Short-term archiving is executed after the CCSM run is
+completed if \textsl{\$DOUT\_S} is set to TRUE in \textsf{env\_mach.\$MACH}.
+The short-term archiving area is determined by the setting of
+\textsl{\$DOUT\_S\_ROOT} in \textsf{env\_mach.\$MACH}.
+
+The short-term archiver does the following:
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item 
+  copies complete sets of generated restart/initial files and restart
+  pointer files from each component's executable directory to
+  \textsf{\$DOUT\_S\_ROOT/restart/}.
+\item 
+  moves all history, log, diagnostic, restart and initial files from
+  each component's executable directory to that component's specific
+  directory under \textsf{\$DOUT\_S\_ROOT/}
+\item 
+  tars up the contents of the directory \newline
+  \textsf{\$DOUT\_S\_ROOT/restart/} \newline
+  and places the tarred set in the directory \newline
+  \textsf{\$DOUT\_S\_ROOT/restart.tar}/ \newline
+  with an appended unique date string
+\end{itemize}
+
+The \textsf{\textbf{ccsm\_s\_archive}} script is written quite generally.
+However, there may be certain user cases where it needs to be modified
+for a production run because different sets of files need to be
+stored.  If this is the case, \textsf{\textbf{ccsm\_s\_archive}} should be copied
+to the user's \textsf{\$CASEROOT/} directory and modified there since in general
+this file is shared among different production runs.  In addition, the
+path to \textsf{\textbf{ccsm\_s\_archive}} in the \textsf{\textbf{\$CASE.\$MACH.run}} file also must
+be modified.
+
+\subsubsection {Long-term archiving}
+\label{subsec_long_term_arch}
+
+Long-term archiving is done via a separate CCSM script that can be run
+interactively or submitted in batch mode.  Long-term archiving saves
+files onto the local mass store system.  It also can copy data files
+to another machine via \textsf{\textbf{scp}}. Normally, the long-term
+archiver is submitted via batch automatically at the end of every CCSM
+production run.  The long-term archive script is generated by
+\textsf{\textbf{configure}} and since is a machine-dependent batch
+script called \textsf{\textbf{\$CASE.\$MACH.l\_archive}}.
+
+The environment variables which control the behavior of long-term
+archiving are set in the file, \textsf{env\_mach.\$MACH} (see section
+\ref{subsec_msout}) and correspond to:
+
+\smallskip
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsl{\$DOUT\_L\_MS}
+\item \textsl{\$DOUT\_L\_MSROOT}
+\item \textsl{\$DOUT\_L\_MSNAME} (optional, generally used at NCAR only)
+\item \textsl{\$DOUT\_L\_MSPWD} (optional, generally used at NCAR only)
+\item \textsl{\$DOUT\_L\_MSRPD} (optional, generally used at NCAR only)
+\item \textsl{\$DOUT\_L\_MSPRJ} (optional, generally used at NCAR only)
+\end{itemize}
+\smallskip
+
+Not all of these parameters are used for all mass store systems.  The
+long-term archiver calls \textsf{\textbf{ccsm\_l\_archive}} which in turns calls
+\textsf{\textbf{ccsm\_mswrite}} to actually execute the mass store writes.  The
+script \textsf{\textbf{ccsm\_mswrite}} is configured to test the local mass store
+and execute the appropriate command to move data onto the local mass
+store.  Both \textsf{\textbf{ccsm\_l\_archive}} and \textsf{\textbf{ccsm\_mswrite}} script
+reside in the \textsf{ccsm\_utils/Tools} (\textsf{\$UTILROOT/Tools/}) directory.
+
+The long-term archiver is also capable of copying files to another
+machine or site via \textsf{\textbf{scp}}.  This requires that
+\textsf{\textbf{scp}} passwords be set up transparently between the
+two machines and will also likely require modification to the
+\textsf{\textbf{ccsm\_l\_archive}} script to specify which files
+should be moved.  The parameters in \textsf{env\_mach.\$MACH} that
+turn this on are:
+
+\smallskip
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsl{\$DOUT\_L\_RCP}
+\item \textsl{\$DOUT\_L\_RCP\_ROOT}  
+\end{itemize}
+\smallskip
+
+\noindent
+The above feature is not currently supported.
+
+Although the \textsf{\textbf{ccsm\_l\_archive}} script is written
+quite generally, there may be cases where it needs to be modified for
+a given production run because different sets of files need to be
+stored.  If this is the case, \textsf{\textbf{ccsm\_l\_archive}}
+should be copied to the user's \textsf{\$CASEROOT/} directory,
+modified and the path to \textsf{\textbf{ccsm\_l\_archive}} in
+\textsf{\textbf{\$CASE.\$MACH.run}} also must be changed accordingly.

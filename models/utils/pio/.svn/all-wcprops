@@ -1,0 +1,281 @@
+K 25
+svn:wc:ra_dav:version-url
+V 42
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio
+END
+configure
+K 25
+svn:wc:ra_dav:version-url
+V 52
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/configure
+END
+pionfwrite_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfwrite_mod.F90
+END
+alloc_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/alloc_mod.F90
+END
+pio_nf_utils.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_nf_utils.F90
+END
+pionfwrite_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfwrite_mod.F90.in
+END
+piodarray.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/piodarray.F90
+END
+alloc_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/alloc_mod.F90.in
+END
+pio_spmd_utils.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_spmd_utils.F90.in
+END
+pionfput_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfput_mod.F90
+END
+README.config
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/README.config
+END
+pionfread_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfread_mod.F90
+END
+rearrange.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/rearrange.F90
+END
+configure.ac
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/configure.ac
+END
+pio_utils.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_utils.F90
+END
+pionfput_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfput_mod.F90.in
+END
+pio_types.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_types.F90
+END
+fdepends.awk
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/fdepends.awk
+END
+iompi_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/iompi_mod.F90
+END
+pio_mpi_utils.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_mpi_utils.F90
+END
+pnetcdfversion.c
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pnetcdfversion.c
+END
+piolib_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/piolib_mod.F90
+END
+pionfget_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfget_mod.F90.in
+END
+pio_kinds.F90
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_kinds.F90
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 51
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/Makefile
+END
+box_rearrange.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/box_rearrange.F90.in
+END
+pio_support.F90
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_support.F90
+END
+pionfatt_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfatt_mod.F90
+END
+pio.F90
+K 25
+svn:wc:ra_dav:version-url
+V 50
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio.F90
+END
+pio_support.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_support.F90.in
+END
+pionfatt_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfatt_mod.F90.in
+END
+ionf_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/ionf_mod.F90
+END
+pio_spmd_utils.F90
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_spmd_utils.F90
+END
+pio_quicksort.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pio_quicksort.F90
+END
+piodarray.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/piodarray.F90.in
+END
+topology.c
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/topology.c
+END
+nf_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/nf_mod.F90
+END
+genf90.pl
+K 25
+svn:wc:ra_dav:version-url
+V 52
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/genf90.pl
+END
+mct_rearrange.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/mct_rearrange.F90
+END
+Makefile.conf.in
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/Makefile.conf.in
+END
+pionfget_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfget_mod.F90
+END
+rearrange.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/rearrange.F90.in
+END
+pionfread_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/pionfread_mod.F90.in
+END
+box_rearrange.F90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/box_rearrange.F90
+END
+mct_rearrange.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/mct_rearrange.F90.in
+END
+aclocal.m4
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/aclocal.m4
+END
+iompi_mod.F90.in
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/!svn/ver/102/trunk_tags/pio1_0_15/pio/iompi_mod.F90.in
+END

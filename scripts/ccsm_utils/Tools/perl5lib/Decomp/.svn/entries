@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/perl5lib/trunk_tags/perl5lib_090804/Decomp
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2008-12-18T16:50:48.525558Z
+13566
+dennis
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+Config.pm
+file
+
+
+
+
+2011-11-03T17:45:13.000000Z
+830bc7dd2f9d8e9310b0edddee7058b5
+2007-12-04T21:59:22.162754Z
+7816
+dennis
+
+OverallConfig.pm
+file
+
+
+
+
+2011-11-03T17:45:13.000000Z
+46bc695391aed25d05792d7135b9a301
+2008-12-18T16:50:48.525558Z
+13566
+dennis
+

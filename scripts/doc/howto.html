@@ -1,0 +1,1659 @@
+
+<html>
+
+<head>
+<style type="text/css">
+  dt {
+  font-weight: bold; 
+  }
+  dd {
+  margin: 5px 0 30px;
+  }
+</style>
+
+</head>
+
+<body>
+
+  <!-- Table of Contents  -->
+
+ <center><h1> D R A F T</h1></center>
+
+
+ <ol>
+   <li><a href="#definitions">Definitions</a></li>
+   <li><a href="#basics">Basics</a></li>
+   <ul>
+     <li><a href="#config_ccsmdirtree">What is the ccsm directory tree?</a></li>
+     <li><a href="config_grid.xml">What are supported grids?</a></li>
+     <li><a href="config_machines.xml">What are supported machines?</a></li>
+     <li><a href="#ccsmcomponents">What are the supported ccsm components?</a></li>
+     <li><a href="config_compsets.xml">What are the component set?</a></li>
+     <li><a href="#climatevalidations">What about climate validations for given "out of box" configurations?</a></li>
+   </ul>
+   <li><a href="#createcase">Creating a Case</a></li>
+   <ul>
+     <li><a href="#create_newcase_options">How do I obtain options for creating a case?</a></li>
+     <li><a href="#create_newcase_command">How do I create a case?(4.4 and 4.4.1)</a></li>
+     <li> <a href="#create_newcase_templates">What are the template scripts?</a></li>
+     <li> <a href="#create_newcase_env">How are the xml files translated into environment variables?</a></li>
+     <li> <a href="#create_newcase_xmlvars">What are the possible lists of xml variables?</a></li>
+     <li> <a href="#change_env_conf.xml">How can I change the env_conf.xml file or env_mach_pes file once configure has been invoked? (4.2)</a></li>
+   </ul>
+   <li><a href="#buildcase">Building the executable for a case (5.2)</a></li>
+   <ul>
+     <li><a href="#build_exec">How do I create the executable for a case?</a></li>
+     <li><a href="#build_macro">What is the machine specific Macro file in the case directory?</a></li>
+     <li><a href="#build_gmake">How does gmake work?</a></li>
+     <li><a href="#user_modified_source_code">What if I want to use user-modified source code - where do I place it (5.23) </a></li>
+     <li><a href="#build_exeroot">What is the structure of the executable directory (<i>$EXEROOT</i>)?</a></li>
+     <li><a href="#build_compilers">How do I modify the default compiler settings for a case??</a></li>
+     <li><a href="#build_rebuild">When do I need to rebuild a case?</a></li>
+   </ul>
+   <li><a href="#runcase">Running a Case</a></li>
+   <ul>
+     <li><a href="#run_invoke">How do I run a case?</a></li>
+     <ul>
+       <li><a href="#run_script">What happens when I submit the run script to batch queueing system? (5.3)</a></li>
+     </ul>
+     <li><a href="#run_runtype">What are the different ways to initialize a run?(5.4)</a></li>
+     <ul>
+       <li><a href="#startup_run"> What is a startup run (5.4.1)?</a></li>
+       <li><a href="#hybrid_run"> What is a hybrid run (5.4.2)?</a></li>
+       <li><a href="#branch_run"> What is a branch run (5.4.3)?</a></li>
+     </ul>
+     <li><a href="#run_restart">What is a restart?</a></li>
+     <li><a href="#run_modelinputdata"> Model input data </a></li>
+     <ul>
+       <li><a href="#model_input_data">Overview of model input data (5.1) </a></li>
+       <li><a href="#run_prestage">What does it mean to prestage input data?</a></li>
+       <li> <a href="#run_input_database">How do I interact with the input database?</a></li>
+       <li><a href="#hybridbranch">How do I perform a hybrid/branch runs and prestaging restart data?</a></li>
+     </ul>
+     <li> <a href="#loadbalance">What does it mean to load balance a run?</a></li>
+     <li> <a href="#optimal_loadbalance">How do I determine the optimal load balance for a run?</a>Needs updated</li>
+     <li> <a href="#run_switchmach">How do I switch machines during a run?</a></li>
+     <li> <a href="#run_resubmit">What is the RESUBMIT flag and how is it used?</a></li>
+   </ul>
+   <li><a href="#archiving">Output Data(5.5)</a></li>
+   <ul>
+     <li> <a href="#st_archiving">What is short-term archiving?</a></li>
+     <li> <a href="#lt_archiving">What is long-term archiving?</a></li>
+   </ul>
+   <li><a href="#addnondefault">Adding Non-default behavior to scripts</a></li>
+   <ul>
+     <li><a href="#script_basics">basics (4.9) </a></li>
+     <li><a href="#newcompsets">Adding a New Component Set</a></li>
+     <li><a href="#newmachine">Adding a New Machine</a> need write up</li>
+     <li><a href="#newgrid">Adding a New Grid</a>need write up</li>
+     <li><a href="#overview_script"> Overview of script tools </a><4.10 and 4.11 - low priority)</li>
+   </ul>
+   
+     <li><a href="#other">Other</a></li>
+   <ul>
+     <li><a href="#env_run">How do I create a new ccsm startup case which initializes the ocean model with a spun-up initial condition?</a></li>
+     <li><a href="#other_takeover">How do I take over a production run from another user?</a></li>
+   </ul>
+
+ </ol>
+
+
+  
+  <hr color="#CC2277" size="5">
+  <a name="definitions"><h2> Definitions </h2></a>
+
+  <ul>
+    <li><tt> Computer input is written in a fixed point font</tt></li>
+    <li><i> xml and csh environment variables are in italics </i></li>
+    <li><tt> > is a unix prompt </tt> </li> 
+    <li><a name=ccsmroot><i>$CCSMROOT</i></a> is the full pathname of the root directory of your ccsm source code</li>
+    <li><a name=case><i>$CASE</i></a> is both the case name and case directory name containing build and run scripts </li>
+    <li><a name=caseroot><i>$CASEROOT</i></a> is the full pathname of the root directory for case scripts (e.g. /user/$CASE) </li>
+    <li><a name=exeroot><i>$EXEROOT</i></a> is the case executable directory root </li>
+    <li><a name=mach><i>$MACH</i></a> is the supported machine name </li>
+  </ul>
+
+
+  <hr color="#CC2277" size="5">
+	  <a name="basics"><h2> Basics </h2></a>
+     <a name="config_ccsmdirtree"><dt>What is the ccsm directory tree?</dt></a>
+     <dd><ul>
+     </ul></dd>
+
+	  <a name="climatevalidations"><dt> Climate Validation</dt></a>
+        <ul>
+	Although CCSM4.0 can be run "out of the box" for a variety of
+	resolutions and component sets, it must be stressed that not all
+	combinations of component sets, resolution and machines have been
+	tested or have undergone full climate validations.
+
+	<br><br>
+	Long control runs are being carried out and will be documented in future
+        versions of this FAQ. 
+
+	<br><br>
+	Model output from these long control runs will accompany the release.
+	Users should be able to duplicate the climate of the released control
+	runs using the CCSM4.0 source code on the NCAR IBM systems.
+	Bit-for-bit duplication cannot be ensured due to post-release compiler
+	changes that may occur. Users should carry out their own validations
+	on any platform prior to doing scientific runs or scientific analysis
+	and documentation.
+
+        </ul>
+	<br><br>
+	<a name="ccsmcomponents"><dt> CCSM Model components</dt></a>
+        <ul>
+
+	The CCSM consists of four dynamical geophysical models (and a
+	land ice model) linked by a central coupler. Each model
+	contains ``active'', ``data'', ``dead'' or "stub" component
+	versions allowing for a variety of ``plug and play''
+	combinations.  The active dynamical models consume substantial
+	amounts of memory and CPU time and produce large volumes of
+	output data.  The data-cycling models (data models), on the
+	other hand, are small, simple models which simply read
+	existing datasets that were previously written by the
+	dynamical models and pass the resulting data to the
+	coupler. These data-cycling components are very inexpensive to
+	run and produce no output data.  For these reasons they are
+	used for both test runs and certain types of model simulation
+	runs.  The dead models are simple codes that facilitate system
+	testing.  They generate unrealistic forcing data internally,
+	require no input data and can be run on multiple processors to
+	simulate the software behavior of the fully active system.
+
+	<br><br>
+	The CCSM components can be summarized as follows:
+
+	<br><br>
+	<center>
+	<table border="1">
+	<tr>
+	<td><b>Model</b> </td><td> <b>Model Name</b> </td><td> <b>Component name</b>  </td><td> <b>Type</b>    </td>
+	</tr>
+	<tr>
+	<td>atmosphere </td><td> atm </td><td> cam  </td><td> active    </td> 
+	<tr>
+	</tr>
+	<td>atmosphere </td<td> atm </td><td> datm </td><td> data   </td>     
+	<tr>
+	</tr>
+	<td>atmosphere </td<td> atm </td><td> xatm </td><td> dead       </td>
+	<tr>
+	</tr>
+	<td>atmosphere </td<td> atm </td><td> satm </td><td> stub       </td> 
+	<tr>
+	</tr>
+	<td>land       </td><td> lnd </td><td> clm  </td><td> active     </td>
+	<tr>
+	</tr>
+	<td>land       </td><td> lnd </td><td> dlnd </td><td> data        </td>
+	<tr>
+	</tr>
+	<td>land       </td><td> lnd </td><td> xlnd </td><td> dead       </td>
+	<tr>
+	</tr>
+	<td>land       </td><td> lnd </td><td> slnd </td><td> stub       </td>
+	<tr>
+	</tr>
+	<td>ocean      </td><td> ocn </td><td> pop  </td><td> active      </td>
+	<tr>
+	</tr>
+	<td>ocean      </td><td> ocn </td><td> docn </td><td> data       </td>
+	<tr>
+	</tr>
+	<td>ocean      </td><td> ocn </td><td> xocn </td><td> dead        </td>
+	<tr>
+	</tr>
+	<td>ocean      </td><td> ocn </td><td> socn </td><td> stub        </td>
+	<tr>
+	</tr>
+	<td>sea-ice    </td><td> ice </td><td> csim </td><td> active     </td>
+	<tr>
+	</tr>
+	<td>sea-ice    </td><td> ice </td><td> dice </td><td> data        </td>
+	<tr>
+	</tr>
+	<td>sea-ice    </td><td> ice </td><td> xice </td><td> dead       </td> 
+	<tr>
+	</tr>
+	<td>sea-ice    </td><td> ice </td><td> sice </td><td> stub       </td> 
+	<tr>
+	</tr>
+	<td>coupler    </td><td> cpl </td><td> cpl  </td><td> active </td>      
+	</tr>
+	</table>
+	</center>
+	<br><br>
+
+	During the course of a CCSM run, the four non-coupler
+	components integrate forward in time and periodically stopping
+	to exchange information with the coupler. The coupler
+	meanwhile receives fields from the component models, computes,
+	maps and merges this information and sends the fields back to
+	the component models. The coupler brokers this sequence of
+	communication interchanges and manages the overall time
+	progression of the coupled system.  Currently, the ice-sheet
+	model only has an active component and a stub component. A
+	CCSM component set is comprised of six model components - one
+	component from each model (including the ice-sheet model) and
+	the coupler. All model components are written primarily in
+	FORTRAN 90.
+
+	<ul>
+	<li>
+	<dt>Active atmospheric component </dt>
+
+	The dynamical atmosphere model is the Community Atmosphere Model (CAM), a
+	global atmospheric general circulation model developed from the NCAR
+	CCM3.  
+	</li>
+	<li>
+
+	<dt>Active land component</dt>
+
+	The Community Land Model, CLM, is the result of a
+	collaborative project between scientists in the Terrestrial
+	Sciences Section of the Climate and Global Dynamics Division
+	(CGD) at NCAR and the CCSM Land Model Working Group. Other
+	principal working groups that also contribute to the CLM are
+	Biogeochemistry, Paleoclimate, and Climate Change and
+	Assessment. In general, the land model grid is identical to
+	the atmosphere model grid, but the system has the capability
+	to run the land and atmosphere components on different grids.
+	</li> <li>
+
+	<dt>Active ocean component</dt>
+
+	The ocean model is an extension of the Parallel Ocean Program (POP)
+	Version 2 from Los Alamos National Laboratory (LANL).  POP grids
+	in CCSM are displaced-pole grids (centered at Greenland) at
+	approximately 1-degree (gx1v6) and 3.6-degree (gx3v5) horizontal
+	resolutions with 60 vertical levels.
+	</li>
+	<li>
+
+	<dt>Active sea-ice component</dt>
+
+	The sea-ice component of CCSM is the Community Sea-Ice Model
+	(CICE). The sea-ice component includes the elastic-viscous-plastic
+	(EVP) dynamics scheme, an ice thickness distribution,
+	energy-conserving thermodynamics, a slab ocean mixed layer model, and
+	the ability to run using prescribed ice concentrations. It is
+	supported on high- and low-resolution Greenland Pole grids, identical
+	to those used by the POP ocean model.
+	</li>
+	</ul>
+
+         </ul>
+	  <dl> 
+
+	    <!-- Creating a case  -->
+
+	    <hr color="#CC2277" size="5">
+	    <a name="createcase"><h2> Creating a Case </h2></a>
+	    <a name="create_newcase_options"><dt>How do I obtain the options for creating a case?</dt></a>
+	      <dd>
+               <ul>
+		<tt> > $CCSMROOT/scripts/create_newcase -help </tt> <br/>
+		will provide a list of create_newcase options <br/> <br/>
+		<tt> > $CCSMROOT/scripts/create_newcase -list </tt> <br/>
+		will list the available grids, component sets, and machines <br/>
+               </ul>
+	      </dd>    
+	      
+	      <a name="create_newcase_command"><dt>How do I create and configure a case? </dt></a>
+	      <dd> 
+		<ol>
+		  <li> 
+		    <tt> >  cd /user </tt> <br/> 
+		  </li> 
+		  <li>
+		    <tt> > $CCSMROOT/scripts/create_newcase -case Test1 -mach bluefire -res f19_g16 -compset B -skip_rundb </tt> <br/>
+		    will create a case root directory, /user/Test1/, for machine bluefire at a resolution of 1.9x2.5_gx1v6 for component set "B", while skipping any prompts regarding the run database. <br/> 
+		    The contents of /user/Test1/ will be as follows: <br/>
+		    <ul>
+		      <li>LockedFiles/ </li>
+		      <li>Macros.bluefire </li>
+		      <li>README/ </li>
+		      <li>README.case </li>
+		      <li>SourceMods/ </li>
+		      <li>Tools/ </li>
+		      <li>archive_metadata.sh</li>
+		      <li>check-input-data</li>
+		      <li>configure* </li>
+		      <li>create_production_test</li>
+		      <li><a href="#env_build">env_build.xml</a> </li>
+		      <li><a href="#env_case">env_case.xml</a> </li>
+		      <li><a href="#env_conf">env_conf.xml</a> </li>
+		      <li><a href="#env_mach_pes">env_mach_pes.xml</a> </li>
+		      <li><a href="#env_mach_specific">env_mach_specific</a></li>
+		      <li><a href="#env_run">env_run.xml</a></li>
+		      <li>xmlchange</li>
+		    </ul>
+		  </li>
+
+		  <li> 
+		    <tt> > cd /user/Test1</tt> 
+		  </li>
+
+		  <li> 
+                    customize environment settings prior to issuing configure command - 
+                    the files env_conf.xml and env_mach_pes.xml contain the settings used at configure time - 
+                    see ~README/readme_env for a description of the environment variables used 
+                    './xmlchange -help' will give information on how to modify any of these settings
+		  </li> 
+
+		  <li>
+		    <tt> > configure -case </tt> <br/>
+		    creates a new directory in /user/Test1
+		    <ul>
+		      <li>Buildconf/</li>
+		    </ul>
+		    and produces some additional files, including these important scripts:  
+		    <ul>
+		      <li> $CASE.$MACH.build (builds the ccsm executable and creates the component namelists)</li>
+		      <li> $CASE.$MACH.run (runs the CCSM system)</li>
+		      <li> $CASE.$MACH.l_archive (performs long-term archiving on output model data if appropriate for the machine) </li>
+                      <li> $CASE.$MACH.$MACH.clean_build (removes executables and object files from previous build attempt) </li>
+		    </ul>
+		  </li>
+		</ol>
+	      </dd>
+
+	      <a name="create_newcase_templates"><dt>What are the template scripts?</dt></a>
+	      <dd>
+              <ul>
+
+                The <tt>$CASE/Tools/Templates/</tt> directory contains
+                template files for each model component for your case 
+                (as set in <tt>env_conf.xml</tt>) that create the component 
+                scripts in the <tt>$CASEROOT/Buildconf/</tt> directory.  These
+                include component namelist and library generation as
+                well as scripts for building internal libraries and
+                CCSM4 component executables.  The filename convention
+                is <tt>$component.template</tt> (e.g. cam.template).  Template
+                scripts are executed when <tt><b>configure</b></tt> is called. 
+                Generally, these files do not require customization, but users 
+                should be aware of their existence for the rare occassion when 
+                a modification is needed.
+              </ul>
+
+	      </dd>
+
+	      <a name="create_newcase_env"><dt>How are the xml files translated into environment variables?</dt></a>
+	      <dd>
+	      </dd>
+
+               <a name="create_newcase_xmlvars"><dt>What are the possible lists of xml variables?</dt></a>
+               <dd><ul>
+               </dd></ul>
+
+	      <a name="change_env_conf.xml"><dt>How can I change the env_conf.xml file or env_mach_pes file once configure has been invoked? </dt></a>
+
+	      <dd><ul>
+		The <b>configure</b> script generates <i>"resolved"</i>
+		CCSM4 scripts in the <tt>Buildconf/</tt> directory.  These will
+		function to create component namelists, 
+		and build and run the CCSM model on a target
+		machine. <b>configure must be run
+		from the <tt>$CASE directory</tt></b>.
+
+		<br>
+		<br>
+		The variables listed in <tt>env_conf.xml</tt> determine what
+		is "<i>resolved</i>" when <b>configure</b> is invoked and
+		consequently what may not be modified once the resolved scripts
+		exist. In particular, the contents of the scripts generated by
+		<b>configure</b> (in </tt>Buildconf/</tt>) depend on
+		the values of the environment variables in
+		<tt>env_conf.xml</tt>.  In general, <tt>
+		env_conf.xml</tt> resolves model initialization type
+		(e.g. startup, branch or hybrid) and specific model
+		configuration settings.  Consequently,
+		<tt>env_conf.xml</tt> must be modified before
+		<b>configure</b> is run.  Once
+		<b>configure</b> is invoked <tt>env_conf.xml</tt> may be
+		modified only by running <b>configure -cleanall</b>
+		(see below) first.
+
+		<br>
+		<br>
+		In addition, running <b>configure</b> for a given machine
+		also generates batch queue commands for the given machine that depend
+		on the task/thread settings in </tt>env_mach_pes.xml</tt>. Consequently,
+		if values other than the default values listed are desired, these should be
+		changed before running <b>configure</b>. In this case, the following values
+		in <tt>env_mach_pes.xml</tt> must be modified before running
+		<b>configure</b>):
+
+		<br>
+		<br>
+		<ul>
+                "NTASKS_ATM"   value=""
+		  <br>
+                "NTHRDS_ATM"   value=""
+		  <br>
+                "ROOTPE_ATM"   value=""
+		  <br>
+		  <br>
+                "NTASKS_LND"   value=""
+		  <br>
+		"NTHRDS_LND"   value=""
+		  <br>
+		"ROOTPE_LND"   value=""
+		  <br>
+		  <br>
+		"NTASKS_ICE"   value=""
+		  <br>
+		"NTHRDS_ICE"   value=""
+		  <br>
+		"ROOTPE_ICE"   value=""
+		  <br>
+		  <br>
+		"NTASKS_OCN"   value=""
+		  <br>
+		"NTHRDS_OCN"   value=""
+		  <br>
+		"ROOTPE_OCN"   value=""
+		  <br>
+		  <br>
+		"NTASKS_CPL"   value=""
+		  <br>
+		"NTHRDS_CPL"   value=""
+		  <br>
+		"ROOTPE_CPL"   value=""
+		  <br>
+		  <br>
+		"NTASKS_GLC"   value=""
+		  <br>
+		"NTHRDS_GLC"   value=""
+		  <br>
+		"ROOTPE_GLC"   value=""
+		  <br>
+		  <br>
+		  The usage for <b>configure</b> is as follows. 
+		</ul>
+
+		<br>
+
+		To obtain a concise summary of the usage type:
+
+		<ul>
+		  <br>
+		  >  configure
+		  <br>
+		  <br>
+		</ul>
+
+		To obtain extensive documentation of the usage type:
+
+		<ul>
+		  <br>
+		  >  configure -help
+		  <br>
+		  <br>
+		</ul>
+
+		To invoke the various configure options type:
+
+		<ul>
+		  <br>
+		  >  configure [-case] [cleanmach] [-cleanall] [cleannamelist]
+		  <br>
+		  <br>
+		</ul>
+
+		A full summary of each option is provided below.
+
+		<br>
+		<br>
+		<b>configure -case</b>
+		<br>
+		<br>
+
+		Running <b>configure -case</b> creates the following
+		sub-directories and files in the
+		<tt>$CASEROOT/</tt> directory:
+
+		<ul>
+		  <li>
+		    <tt>Buidconf/</tt><br>
+		    Contains "<i>resolved</i>" scripts to generate
+		    model executables for each model component in the requested CCSM4
+		    component set.
+		    Contains scripts to generate required built-in CCSM4 libraries (e.g. ESMF, MCT, etc.).
+		    Contains "<i>resolved</i>" scripts to generate component namelists and prestage
+		    component input data.
+		  </li>
+		  <li>
+		    <b>$CASE.$MACH.build</b><br>
+		    Creates the executables necessary to run CCSM4 (see section \ref{subsec_ccsm_executables})
+		  </li>
+		  <li>
+		    <b>$CASE.$MACH.run</b><br>
+		    Runs the CCSM4 model and performs short term archiving
+		    (see section \ref{subsec_short_term_arch}).
+		  </li>
+		  <li>
+		    <b>$CASE.$MACH.l_archive</b><br>
+		    Performs long-term archiving (see section \ref{subsec_long_term_arch}).
+		  </li>
+		  <li>
+		    <b>$CASE.$MACH.clean_build</b><br>
+		    Recreates all the executables necessary to run CCSM4 (see section \ref{subsec_ccsm_executables})
+		  </li>
+		  <li>
+		    <b>LockedFiles</b><br>
+		  </li>
+		  <li>
+		    <b>env_derived</b><br>
+                      This file should NOT be modified by users
+		  </li>
+		</ul>
+
+		<br>
+		<b>configure -cleanmach and configure -cleanall -cleannamelist</b>
+		<br>
+
+		The <b>configure</b> options <b>-cleanmach</b>
+		and <b>-cleanall</b> provide the user with the ability to
+		make changes to <tt>env_conf.xml</tt> or <tt>env_mach_pes.xml</tt> after
+		<b>configure -case</b> has been invoked.
+		The <b>configure</b> script will stop with an error message
+		if a user attempts to recreate scripts that already exist.  The build
+		and run scripts will also recognize changes in <tt>env_conf.xml</tt> or
+		<tt> env_mach_pes.xml</tt> that require <b>configure</b>
+		to be rerun.  Note that the options <b>-cleanall</b> and
+		<b>-cleanmach</b> are fundamentally different.
+
+		<br>
+		<br>
+		Running <b>configure -cleanmach $MACH</b>
+		renames the build, run, and l_archive scripts for the particular
+		machine and allows the user to reset the machine tasks and threads and
+		rerun <b>configure</b>. It is important to note that the
+		<tt>Build*/</tt> directories will NOT be updated in this process.  As
+		a result, local changes to namelist, input data, or the environment
+		variable files will be preserved.
+
+		<br>
+		<br>
+		Running <b>configure -cleanall</b>
+		removes all files associated with all previous invocations of the
+		<b>configure</b> script. The <tt>$CASEROOT/</tt> directory
+		will now appear as if <b>create_newcase</b> had just been
+		run with the exception that local modifications to the <tt>env_*</tt>
+		files are preserved.  All <tt>Build*/</tt> directories will be
+		removed, however. As a result, any changes to the namelist generation
+		scripts in <tt>Buildnml_prestage/</tt> will NOT be preserved. Before
+		invoking this command, users should make backup copies of their
+		"<i>resolved</i>" component namelists in the <tt>Buildnml_Prestage/</tt>
+		directory if modifications to the generated scripts were made.
+		<br>
+		<br>
+		Running <b>configure -cleannamelist</b>
+
+	      </ul></dd>
+
+	      <!-- Building a case  -->
+
+	      <hr color="#CC2277" size="5">
+	      <a name="buildcase"><h2> Building the executable for a case </h2></a>
+	      <a name="build_exec"><dt>How do I create the executable for a case?</dt></a>
+	      <dd> <ul>
+ 		Once you have configured a case, there will be a script in 
+                your case directory ($CASEROOT) with a name like: <br><br>
+                <tt> $CASE.$MACH.build </tt><br><br>
+                For example on bluefire this would be something like:<br><br>
+                <tt> b40.002.bluefire.build </tt><br><br>
+                To build the CCSM executable, you need to issue the 
+                following commands interactively: <br><br>
+		<tt> > cd </tt> <i>$CASEROOT</i> <br><br>
+		<tt> > $CASE.$MACH.build </tt> <br><br>
+		<b><font color=red>The executable must be built interactively</font></b> before a run is submitted.
+	      </dd></ul>
+	      <a name="build_macro"><dt>What is the machine specific Macro file in the case directory?</dt></a>
+	      <dd><ul> 
+              The <tt>Macros.*</tt> files contain machine-specific makefile 
+              directives. In the current release, the Macros have been divided 
+              into <br> different machine-dependent files each containing 
+              site/machine specific options.
+	      </dd></ul> 
+
+              <a name="build_gmake"><dt>How does gmake work?</dt></a>
+              <dd><ul>
+              Gmake is a tool which controls the generation of executables 
+              and other non-source files of a program from the program's 
+              source files. <br> For more on gmake see: <br><br>
+
+              <a href="http://www.gnu.org/software/make/">http://www.gnu.org/software/make/</a>
+
+              </dd></ul>
+
+	      <a name="user_modified_source_code"><dt>What if I want to use user-modified source code - where do I place it?</dt></a>
+	      <dd><ul>
+		Each component <b>*.buildexe.csh</b> script has an associated
+		directory, <tt>$CASEROOT/SourceMods/src.*/</tt> 
+                (where * is the <br> component name, e.g. cam) as the first 
+                Filepath directory.  This allows user modified code to be 
+                easily introduced <br> into the model by placing the modified 
+                code into the appropriate
+		<tt>$CASEROOT/SourceMods/src.*/</tt> directory.
+
+	      </ul></dd>
+
+	      <a name="build_exeroot"><dt>What is the structure of the executable directory (<i>$EXEROOT</i>)?<dt></a>
+	      <dd><ul>
+		Invoking <tt>$CASE.$MACH.build</tt> results in the creation of <i>$EXEROOT</i>, the case executable directory.<br/>
+		The contents of this directory are as follows:
+		<ul>
+		  <li>atm</li>
+		  <li>ccsm</li>
+		  <li>cpl</li>
+		  <li>csm_share</li>
+		  <li>glc</li>
+		  <li>ice</li>
+		  <li>lib</li>
+		  <li>lnd</li>
+		  <li>mct</li>
+		  <li>ocn</li>
+		  <li>pio</li>
+		  <li>run</li>
+		</ul>
+                The atm, ccsm, cpl, glc, ice, lnd, and ocn subdirectories 
+                contain a single subdirectory 'obj'. This is where the 
+                compiled <br> object files go for each of the model 
+                components, the driver, and the coupler. These object files 
+                are collected into libraries <br> which go in 'lib' along with 
+                the mct/mpeu, pio, and csm_share libraries. Special include 
+                modules go in lib/include. <br>
+                The main execution directory is 'run'. Here is where the 
+                'ccsm.exe' exectuable goes, all of the namelists, input files, 
+                <br> logs, history, and restart files.
+
+	      </ul></dd>
+
+	      <a name="build_compilers"><dt>How do I modify the default compiler settings for a case?</dt></a>
+	      <dd><ul>
+               This depends on the nature of the setting. For compiler 
+               related environment variable changes, these generally go <br>
+               in env_build.xml. To compile the code with floating point 
+               trapping on, i.e. DEBUG mode, set the flag, <br> DEBUG
+               to TRUE in the env_run.xml file. Otherwise default compiler 
+               settings can be modified by editing <br> the <tt>Macros.*</tt> 
+               file in the case directory.
+	      </dd></ul>
+
+	      <a name="build_rebuild"><dt>When do I need to rebuild a case?</dt></a>
+	    <dd><ul>
+             If you change the pe layout and reconfigure,
+             if you change the env_build.xml file,
+             if you add code to SourceMods/src.*/, or if you make changes to 
+             namelists and/or datasets in any of the scripts in Buildconf 
+             you will need to rebuild.  There are a few checks in the CCSM
+             scripts, but generally, <b><font color=red>the user is responsible for
+             rebuilding the model when needed.</b></font>  If there is any doubt,
+             just rebuild.  If there is nothing to do, it should be fast.
+             In some cases, the clean_build script should be executed before
+             rebuilding.  This should be done if the Macros file or threading
+             usage has been changed, and generally, there are checks in the
+             CCSM scripts to detect these cases.
+	    </dd></ul>
+	      
+	    <!-- Running a case  -->
+
+	    <hr color="#CC2277" size="5">
+	    <a name="runcase"><h2> Running a  case </h2></a>
+	    <a name="run_invoke"><dt>How do I run a case?</dt></a>
+	    <dd>
+	      <ul>
+		<li> Edit env_run.xml to set run control variables (such as run length) approriately </li>
+		<li> Edit env_run.xml if you want to perform short term/long term archiving (<i>DOUT_S</i> and <i>DOUT_L_MS</i>) <br/>
+		  By default short term archiving is turned on and long term archiving is turned off. </li>
+		<li> Perform a batch submission of the script $CASE.$MACH.run  <br/>
+		  e.g. on jaguar <br/>
+		  <tt> > qsub $CASE.$MACH.run</tt> 
+		</li>
+	      </ul>
+	    </dd>
+	</dd>
+	    <a name="run_script"><dt>What happens when I submit the run script to batch queueing system?</dt></a>
+	    <dd><ul>
+	    Upon submission of the script, <b>$CASE.$MACH.run</b>, the following will occur as part of a CCSM4 run: 
+
+	    <ul>
+	       <li>
+                NOTE: This script does NOT execute the <b>$CASE.$MACH.build</b> script.  Building CCSM
+                is now done only via an interactive call to the build script.
+	       </li>
+               <li>
+	         A check is made to verify that the env file are consistent with
+                 the configure and build.
+	       </li>
+	       <li>
+	         The buildnml script is run so each component has the lastest input.
+	       </li>
+	       <li>
+	         The inputdata is checked for existance of proper data.
+ 	       </li>
+	       <li>
+		 The CCSM model is run.
+	       </li>
+	       <li>
+		 Log files are copied back to <tt>$LOGDIR</tt> if <i>$LOGDIR</i> is set
+	       </li>
+	       <li>
+		 The timing summary tool is run
+	       </li>
+	       <li>
+		 Component model history, log, diagnostic, and restart files are copied
+		 to the short-term archive directory, <tt>$DOUT_S_ROOT/</tt> (by the
+		 <b>Tools/st_archive.sh</b> script) if <i>DOUT_S</i> is TRUE.
+	       </li>
+	       <li>
+		 The long-term archiver, <b>$CASE.$MACH.l_archive</b>,
+		 is submitted to the batch queue if <i>DOUT_L</i> is TRUE.
+	       </li>
+	       <li>
+		 <b>$CASE.$MACH.run</b> is resubmitted if the <i>$RESUBMIT</i> environment
+		 variable in <tt>env_run</tt> is greater than 0.
+	       </li>
+
+	     </ul>
+	     </ul>
+            </dd>
+
+
+	    <a name="run_runtype"><dt>What are the different ways to initialize a run?</dt></a>
+            <dd>
+            <ul>
+The environment variable, <i>$RUN_TYPE</i> in <tt>env_conf</tt>
+determines the way in which a new CCSM run will be
+initialized. <br>
+<i>$RUN_TYPE</i> can have values of <i>'startup'</i>, <i>'hybrid'</i> or <i>'branch'</i>. <br>
+<br>
+
+In a startup run, each component's initialization occurs from some
+arbitrary baseline state. In a branch run, each component is<br>
+initialized from restart files. In a hybrid run initialization occurs
+via a combination of existing CCSM restart files for some components<br>
+(e.g. POP and CSIM) and initial files for other components (e.g. for
+CAM and CLM).<br>
+<br>
+The value of <i>$START_DATE</i> in <tt>env_conf</tt> is ignored for a branch run,
+since each model component will obtain the <i>$START_DATE</i> from its own<br>
+restart dataset. The coupler will then validate at run time that all
+the models are coordinated in time and therefore have the same<br>
+<i>$START_DATE</i>.  This is the same mechanism that is used for performing a
+restart run (where <i>$CONTINUE_RUN</i> set to TRUE).  In a hybrid<br>
+or startup run, <i>$START_DATE</i> is obtained from
+<tt>env_conf</tt> and not from component restart or initial<br>
+files. Therefore, inconsistent restart and/or initial files may be
+used for hybrid runs, whereas they may not be used for branch runs.<br>
+<br>
+All CCSM components produce "restart" files containing data necessary
+to describe the exact state of the CCSM run when it was halted.<br>
+Restart files allow the CCSM to be continued or branched to produce
+exactly the same answer (bit-for-bit) as if it had never stopped.  A<br>
+restart run is not associated with a new <i>$RUN_TYPE</i> setting (as
+was the case in CCSM2), but rather is determined by the setting of the<br>
+environment variable <i>$CONTINUE_RUN</i> in <tt>env_run</tt>.<br>
+<br>
+In addition to the periodic generation of restart files, some CCSM
+components (e.g. CAM and CLM) also periodically produce netCDF initial<br>
+files.  These files are smaller and more flexible than the component's
+binary restart files and are used in cases where it is not crucial<br>
+for the new run to be bit-for-bit the same as the run which produced the
+initial files.<br>
+<br>
+The following provides a summary of the different initialization
+options for running CCSM.<br>
+<br>
+<ul>
+<li> startup - arbitrary initialization determined by components
+                (default)
+</li>
+<li>
+hybrid  - initialization occurs from the restart/initial files of a
+                previous reference case,
+                the start date can be changed with respect to reference case
+</li>
+<li>
+branch  - initialization occurs from restart files of a
+                previous reference case,
+                cannot change start date with respect to reference case.
+          this should produce a bit-for-bit continuation from the restart set.
+</li>
+</ul>
+<br>
+Types of Files Used Under Various Runtype parameters for the active components:
+<br>
+
+<ul>
+<table border="1">
+<tr>
+          <td></td>    <td> cam </td> <td>    clm  </td><td>       pop  </td><td>       cice  </td><td>       cpl</td>
+</tr>
+<tr>
+<td>   startup : </td><td>   nc </td><td>   internal </td><td> internal+file </td><td> binary </td><td> internal/delay</td>
+</tr>
+<tr>
+<td>   hybrid  : </td><td>   nc  </td><td>     nc    </td><td>      binary    </td><td>   binary   </td><td> internal/delay </td>
+</tr>
+<tr>
+<td>   branch  :</td><td>  binary </td><td>  binary  </td><td>    binary  </td><td>    binary  </td><td>    binary</td>
+</tr>
+
+</table>
+</ul>
+<br>
+Delay mode is when the ocean model starts running on the
+second day of the run, not the first.  In delay mode, the<br>
+coupler also starts without a restart file and uses whatever
+fields the other components give it for startup.  It's generally<br>
+climate continuous but produces initial changes that are much
+bigger than roundoff.<br>
+
+<br>
+A detailed summary of each <i>$RUN_TYPE</i> setting is provided in the
+following sections.
+            </ul>
+	    <dd>
+
+
+	     </dd>
+	    <a name="startup_run"><dt>What is a Startup run?</dt></a>
+	    <dd>
+            <ul>
+	      When the environment variable <i>$RUN_TYPE</i> is set to <i>'startup'</i>,
+	      a new CCSM run will be initialized using arbitrary baseline states for<br>
+	      each component.  These baseline states are set independently by each
+	      component and will include the use of restart files, initial files,<br>
+	      external observed data files or internal initialization (i.e. a ``cold
+	      start'').  By default, the CCSM4.0 scripts will produce a startup run.<br>
+	<br>
+	      Under a startup run, the coupler will start-up using "delay"
+	      capabilities in which the ocean model starts running on the<br>
+	      second day of the run, not the first. In this mode, the coupler also
+	      starts without a restart file and uses whatever fields the other<br>
+	      components give it for startup.<br>
+
+	      <br>
+	      The following environment variables in <tt>env_conf</tt> define
+	      a startup run:
+
+	      <br>
+	      <ul>
+	      <li><i>$CASE</i>       : new case names</li>
+	      <li><i>$RUN_TYPE</i>  : startup</li>
+	      <li><i>$START_DATE</i>: YYYYMMDD (date for starting the run)</li>
+	      </ul>
+	      <br>
+	      The following holds for a startup run:
+	      <br>
+
+	      <ul>
+		<li> All models startup from some arbitrary initial conditions set in an
+		    external file or internally.</li>
+		<li> The coupler sends the start date to the components at
+		    initialization.</li>
+		<li> All models set the case name internally from namelist input.</li>
+		<li> All models set the start date through namelist input or
+		    at initialization from the coupler.</li>
+		<li> The coupler starts up in "delay" mode.</li>
+	      </ul>
+             </ul>
+	    </dd>
+	    <a name="hybrid_run"><dt>What is a hybrid run?</dt></a>
+	    <dd>
+              <ul>
+	      A hybrid run indicates that the CCSM is to be initialized using
+	      datasets from a previous CCSM run. A hybrid run allows the user to<br>
+	      bring together combinations of initial/restart files from a previous
+	      CCSM run (specified <i>$RUN_REFCASE</i>) at a given model output date (specified by<br>
+	      <i>$RUN_REFDATE</i>) and change the start date (<i>$RUN_STARTDATE</i>) of
+	      the hybrid run relative to that used for the reference run.  In a<br>
+	      branch run the start date for the run cannot be changed relative to
+	      that used for the reference case since the start date is obtained from<br>
+	      each component's restart file.  Therefore, inconsistent restart and/or
+	      initial files may be used for hybrid runs, whereas they may not be<br>
+	      used for branch runs.  For a hybrid run using the fully active
+	      component set (B) (see section \ref{subsec_compsets}), CAM and CLM<br>
+	      will start from the netCDF initial files of a previous CCSM run,
+	      whereas POP and CSIM will start from binary restart files of that same<br>
+	      CCSM run.<br>
+	      <br>
+	      The model will not continue in a bit-for-bit fashion with respect to
+	      the reference case under this scenario. The resulting climate,<br>
+	      however, should be continuous as long as no namelists or model source
+	      code are changed in the hybrid run.  The variables <i><br>
+	      $RUN_REFCASE</i> and <i>$RUN_REFDATE</i> in <tt>env_conf</tt> are
+	      used to specify the previous (reference) case and starting date of the<br>
+	      initial/restart files to be used.  In a hybrid run, the coupler will
+	      start-up using the "delay" capabilities.<br>
+
+	      <br>
+	      The following environment variables in <tt>env_conf</tt> define
+	      a hybrid run:
+	      <br>
+
+	      <ul>
+		<li><i>$CASE</i>        : new case name</li>
+		<li><i>$RUN_TYPE</i>   : hybrid</li>
+		<li><i>$START_DATE</i> : YYYYMMDD (date where to start this run)</li>
+		<li><i>$RUN_REFCASE</i>: reference case name (for initial/restart data)</li>
+		<li><i>$RUN_REFDATE</i>: YYYYMMDD (date in <i>$RUN_REFCASE</i> for initial/restart data)</li>
+	      </ul>
+
+	      <br>
+	      Note that the combination of <i>$RUN_REFCASE</i> and <i>$RUN_REFDATE</i> specify
+	      the initial/restart reference case data needed to initialize the
+	      hybrid run.  The following holds for a hybrid run:
+
+	      <ul>
+		<li> All models must be able to read a restart file and/or initial
+		 condition files from a different case and change both the case
+		 name and the start date internally to start a new case.</li>
+		<li> The coupler must send the start date to the components at initialization.</li>
+		<li> All models must set the case name internally from namelist input.</li>
+		<li> All models must set the base date through namelist input or
+		 at initialization from the coupler.</li>
+		<li> The coupler and ocean models start up in "delay" mode.</li>
+	      </ul>
+            </ul>
+
+	    </dd>
+
+            <a name="branch_run"><dt>What is a branch run?</dt></a>
+            <dd>
+              <ul>
+              A branch run is initialized using binary restart files from a previous
+              run for each model component. The case name is generally changed for a<br>
+              branch run, although it does not have to be.<br>
+              <br>
+              In the case of a branch run, the setting of <i>$RUN_STARTDATE</i> in
+              <tt>env_conf</tt> is ignored since each model component will obtain the start<br>
+              date from its own restart dataset. At run time, the coupler validates
+              that all the models are coordinated in time and therefore have the<br>
+              same start date.  This is the same mechanism that is used for
+              performing a restart run (where <i>$CONTINUE_RUN</i> is set to TRUE).<br>
+              <br>
+              Branch runs are typically used when sensitivity or parameter studies
+              are required or when settings for history file output streams need to<br>
+              be modified.  Under this scenario, the new case must be able to
+              produce bit-for-bit exact restart in the same manner as a continuation<br>
+              run if no source code or namelist inputs are modified.  All models
+              must use full bit-for-bit restart files to carry out this type of run.<br>
+              Only the case name changes.<br>
+
+              <br>
+              The following environment variables in <tt>env_conf</tt> define
+              a branch run:<br>
+
+              <ul>
+                <li><i>$CASE</i>        : new case name
+                </li>
+                <li><i>$RUN_TYPE</i>   : branch
+                </li>
+                <li><i>$RUN_REFCASE</i>: reference case (for restart data)
+                </li>
+                <li><i>$RUN_REFDATE</i>: YYYYMMDD (date in RUN\_REFCASE for restart data)
+                </li>
+              </ul>
+              <br>
+              The following holds for a branch run:
+              <br>
+              <ul>
+                <li> All models must be able to restart exactly from a branch run
+                  when compared to the equivalent continuation run given the
+                  same source code and namelist inputs.
+                </li>
+                <li>The base date set in the components must be read from a restart file.
+                </li>
+              </ul>
+             </ul>
+            </dd>
+
+     <a name="run_restart"><dt>What is a restart?</dt></a>
+     <dd><ul>
+A restart generally refers to the ability of the model to stop itself
+cleanly, save it's state, and then restart exactly from where it left off.
+A restart should produce identical results compared to a continuous run.
+Some people call this checkpointing.
+     </ul></dd>
+
+     <a name="run_modelinputdata"><dt> Model input data </dt></a></li>
+     <dd><ul>
+     Model inputdata refers to static input data for the model.  There is an
+     entire dataset, directory setup, and tools to address this aspect of
+     CCSM.
+     </ul></dd>
+
+
+
+	    <a name="model_input_data"><dt>Overview of model input data.</dt></a>
+	    <dd>
+             <ul>
+	      CCSM4 input data are provided as part of the release via an inputdata area
+              or data from a server.  A local inputdata area will need to be populated
+              in order to run CCSM4.  There is a tool, check_input_data that provides
+              the ability to check whether needed inputdata exists and then to assist
+              in downloading it to the local <i>DIN_LOC_ROOT</i> area.
+	      The officially released input data root directory name is set in the
+	      <tt>env_run.xml</tt> file via the environment variable is<br>
+	      <i>DIN_LOC_ROOT</i>. 
+	      The user should edit this value if it does not correspond to their
+	      <tt>inputdata/</tt> root. Multiple users can share the same <tt>inputdata/</tt><br>
+	      directory.  The files existing in the various subdirectories of
+	      <tt>inputdata/</tt> should not have Unix write permission on them to prevent
+              files from accidently being deleted.<br>
+             </ul>
+	    </dd>
+
+
+	    <a name="run_prestage"><dt>What does it mean to prestage input data?</dt></a>
+	    <dd>
+            <ul>
+               Prestaging input data is coping the needed input data into $DIN_LOC_ROOT_CSMDATA.
+               This is normally not done.  In general, the inputdata is not prestaged for CCSM runs.
+            </ul>
+            </dd>
+
+	    <a name="run_input_database"><dt>How do I interact with the input database?</dt></a>
+	    <dd>
+            <ul>
+            Run "<tt>check_input_data -help</tt>" in a case directory.
+            </ul>
+            </dd>
+
+	    <a name="hybridbranch"><dt>How do I perform a hybrid/branch runs and prestaging restart data?</dt></a>
+	    <dd>
+            <ul>
+
+To start up a branch or hybrid run, restart and/or initial data from a<br>
+previous run must be made available to each model component. In general, the
+user is responsible for copying the restart set into the new run directory.
+The best procedure overall is to build the new case which will generate the
+full executable area.  Then copy the restart/initial set into the <i>RUNDIR</i>
+directory.  In CCSM, an effort it made to tar up complete restart sets and
+those tar files generally have the filename convention,
+<br><br>
+
+<tt>     $CASE.ccsm.r.yyyy-mm-dd-sssss.id.tar</tt>
+
+<br><br>
+where <tt>id</tt> corresponds to a unique creation time stamp, are
+periodically generated. The restart tar files contain data that is<br>
+required to start up either a hybrid or branch run.<br>
+<br>
+The simplest way to make this data available to the hybrid or branch
+run at initialization is to untar appropriate reference case <br>
+restart.tar file, or copy all files in the <tt>$DOUT_S_ROOT/restart/</tt> short-term
+archiving directory of the branch or hybrid run case.  <br>
+For example, assume that a new hybrid case, Test2, is to be run on machine
+bluefire, using restart and initial data from case Test1, <br>
+at date yyyy-mm-dd-sssss. Also assume that the short-term archiving directory
+(<tt>$DOUT_S_ROOT</tt> in <tt>env_mach.bluefire</tt>) is set <br>
+to <tt>/ptmp/$LOGNAME/archive/Test2</tt>. Then the restart tar file
+ <br> <br>
+<tt>   Test1.ccsm.r.yyyy-mm-dd-sssss.id.tar</tt>
+
+<br>
+<br>
+should be untarred in
+
+<br><br>
+<tt>    /ptmp/$LOGNAME/archive/Test2/restart/</tt>
+
+<br>
+<br>
+            </ul>
+            </dd>
+
+	    <a name="loadbalance"><dt>What does it mean to load balance a run?</dt></a>
+	    <dd>
+	      <ul> 
+                   CCSM load balance refers to the allocation of processors to different
+                   components such that efficient resource utilization occurs for a given
+                   model case and the resulting throughput is in some sense optimized.
+                   Because of the constraints in how processors can be allocated
+                   efficiently to different components, this usually results in a handful
+                   of ``sweet spots'' for processor usage for any given component set,
+                   resolution, and machine.
+	      </ul>
+	    </dd>
+	    <a name="optimal_loadbalance"><dt>How do I determine the optimal load balance for a run?</dt></a>
+	    <dd>
+	      <ul> 
+              Review the timing summary information providing in the <i>$CASEROOT/timing</i>
+              directory.  The individual component and coupling times will be summarized there
+              as well as cost and throughput information.  Identify the slow or idle components
+              given the sequential and concurrent layout of the model and then adjust the
+              pe layout and rerun by editing <b>env_mach_pes.xml</b>, typing "<tt>configure -cleanmach</tt>", 
+              "<tt>configure -case</tt>", rebuilding, and resubmitting.
+	      </ul>
+	    </dd>
+
+	    <a name="run_switchmach"><dt>How do I switch machines during a run?</dt></a>
+	    <dd>
+	      <ul> 
+		<li> If you want to switch to another machine during a model run, you <b>MUST</b>
+		  first be on the machine that is being switched to and copy the <i>$CASE</i> directory
+		  over to the new machine. </li>
+		<li> While in the <i>$CASE</i> directory on the new machine, you should issue the command <br/>
+		  <tt> > $CCSMROOT/scripts/switch_machine -newmach name-of-new-machine </tt> 
+		</li>
+	      </ul>
+	    </dd>
+    <a name="run_resubmit"><dt>What is the RESUBMIT flag and how is it used?</dt></a>
+    <dd>
+      <ul> 
+     The RESUBMIT flag is a Variable set in env_run.xml to determine if the model should resubmit 
+     itself at the end of a run.  If <i>$RESUBMIT</i> is 0, then the run <br>
+     script will not resubmit itself. If  <i>$RESUBMIT</i> is greater 
+     than 0, then the case run script will decrement <br>
+     <i>$RESUBMIT</i> by 1, set the value of <i>$CONTINUE_RUN</i> to TRUE,
+     and resubmit.  If manually continuing after the first run, the user will
+     have to manually change the <i>CONTINUE_RUN</i> variable to TRUE.
+     <br>
+<br>
+
+
+      </ul>
+    </dd>
+
+  <hr color="#CC2277" size="5">
+    <a name="archiving"><h2>Output Data</h2></a>
+    <dd>
+      <ul> 
+CCSM4 is comprised of a collection of distinct models optimized for a
+very high-speed, parallel multi-processor computing environment. Each<br>
+component produces its own output stream consisting of history,
+restart and output log files. Component history files are in netCDF<br>
+format whereas component restart files may be in netCDF or binary format and are
+used to either exactly restart the model or to serve as initial<br>
+conditions for other model cases.<br>
+<br>
+Standard output generated from each CCSM component is saved in a "log
+file" for each component under <i>$EXEROOOT/run</i>.<br>
+Each time the CCSM is run, a single coordinated timestamp
+is incorporated in the filenames of all output log files associated<br>
+with that run.  This common timestamp is generated by the run script
+and is of the form YYMMDD-hhmmss, where YYMMDD are the Year, Month,<br>
+Day and hhmmss are the hour, minute and second that the run began
+(e.g. ocn.log.040526-082714). Log files are also copied to a user<br>
+specified directory using the variable <i>$LOGDIR</i> in
+<tt>env_run.xml</tt>.  The default is a 'logs' subdirectory beneath 
+the case directory.<br>
+<br>
+By default, each component writes monthly averaged history files in
+netCDF format and also writes netCDF or binary restart files.  The history and<br>
+log files are controlled independently by each component.  Restart
+files, on the other hand, are written by each component at regular<br>
+intervals dictated by the flux coupler via the setting of
+<i>$REST_OPTION</i> and <i>$REST_N</i> in env_run.xml</i>.<br>
+Restart files are also known as "checkpoint" files.  They allow the
+model to stop and then start again with bit-for-bit exact capability<br>
+(i.e. the model output is exactly the same as if it had never been
+stopped).  The coupler coordinates the writing of restart files as<br>
+well as the model execution time. All components receive information
+from the coupler and write restarts or stop as specified by the<br>
+coupler. Coupler namelist input in <tt>env_run.xml</tt> sets the run
+length and restart frequency via the settings of the environment<br>
+variables <i>$STOP_OPTION</i>, <i>$STOP_N</i>,
+<i>$REST_OPTION</i> and <i>$REST_N</i>. Each component's<br>
+log, diagnostic, history, and restart files can be saved to the local
+mass store system using the CCSM4 long-term archiver.<br>
+The raw history data does not lend itself well to easy time-series
+analysis.  For example, CAM writes one large netCDF history file (with<br>
+all the requested variables) at each requested output period.  While
+this allows for very fast model execution, it makes it difficult to<br>
+analyze time series of individual variables without having to access
+the entire data volume.  Thus, the raw data from major CCSM<br>
+integrations is usually postprocessed into more user-friendly
+configurations, such as single files containing long time-series of<br>
+each output fields, and made available to the community (see section
+\ref{sec_postprocess}.<br>
+<br>
+Archiving is a phase of the CCSM production process where model output
+is moved from the executable directory to a local disk<br>
+area (short-term archiving) and subsequently to a long-term storage
+system (long-term archiving). It has no impact on the production run<br>
+except to clean up disk space and help manage user quotas.<br>
+<br>
+Short and long-term archiving environment variables are set in the
+<tt>env_mach_specific</tt> file. Although short-term and long-term<br>
+archiving are implemented independently in the scripts, there is a
+dependence between the two since the short-term archiver must be be<br>
+turned on in order for the long-term archiver to be activated.<br>
+<br>
+By default, short-term archiving is enabled and long-term archiving is
+disabled. Several important points need to be made about archiving:<br>
+<br>
+<ul>
+  <li>
+   All output data is initially written to <i>$EXEROOT</i><tt>/run/</tt>.
+  </li>
+  <li>
+   Unless a user explicitly turns off short-term archiving, files
+   will be moved to the short-term archive area by default at the end of
+   a model run.
+  </li>
+  <li>
+   Users should generally turn off short term-archiving when developing
+   new CCSM code.
+  </li>
+  <li>
+   If long-term archiving is not enabled, users should monitor quotas and
+   usage in the <i>$DOUT_S_ROOT/</i> directory and should manually clean up
+   these areas on a regular basis.
+  </li>
+
+      </ul>
+      </ul>
+    </dd>
+    <a name="st_archiving"><dt>What is short-term archiving?</dt></a>
+    <dd>
+      <ul> 
+Short-term archiving is executed as part of running the
+<tt><b>$CASE.$MACH.run</b></tt> script.  The short-term archiving script, <br><tt><b>
+st_archive.sh</b></tt>, resides in the ccsm_utils/Tools ($UTILROOT/Tools)
+directory, and a copy is made to the Tools subdirectory of the case directory, 
+should it require any customization.  
+Short-term archiving is executed after the CCSM run is<br> completed if 
+<i>$DOUT_S</i> is set to TRUE (the default) in <tt>env_run.xml</tt>.  
+The short-term archiving area is determined by the setting of<br>
+<i>$DOUT_S_ROOT</i> also in <tt>env_run.xml</tt>. The basic function of 
+this script is to clear out the executable directory for subsequent 
+invocations of the model run and stage the output data for long-term 
+storage.  Note that it is the long-term archiving that will free up 
+disc space that may be critical for long model runs.<br>
+<br>
+The short-term archiver does the following:<br>
+<ul>
+<li>
+  moves log and history files generated by each component from the 
+  executable run subdirectory to the short-term archiving area
+</li>
+<li>
+  copies the most recent version of all restart, restart pointer, 
+  initial and history files to the short-term archiving area - these 
+  are all the files required to restart the model from the end of the 
+  run just completed - they will reside in a subdirectory of the 
+  short-term archiving area named with a timestamp indicating the 
+  model date to which they correspond<br>
+</li>
+<li>
+  by default, all interim restart files (those not corresponding to 
+  the end of the model run) are deleted - this behavior can be modified 
+  by setting the environment variable STA_SAVE_INTERIM_RFILES to TRUE 
+  in which case these files will be moved to a subdirectory call 'rest' 
+  for each model component<br>
+</li>
+</ul>
+<br>
+
+      </ul>
+    </dd>
+    <a name="lt_archiving"><dt>What is long-term archiving?</dt></a>
+    <dd>
+      <ul> 
+Long-term archiving is done via a separate CCSM script that can be run
+interactively or submitted in batch mode.  Long-term archiving saves<br>
+files onto the local mass store system and deletes the local copy (if 
+successful) to free up local disc space.  It also can copy data files
+to another machine via <tt><b>scp</b></tt>. Normally, the long-term<br>
+archiver is submitted via batch automatically at the end of every CCSM
+production run.  The long-term archive script is generated by<br>
+<tt><b>configure</b></tt> and since it is a machine-dependent batch
+script, it's called <tt><b>$CASE.$MACH.l_archive</b></tt>.  By default, 
+the long-term archiving is turned off, but may be enabled by setting 
+the environment variable DOUT_L_MS is set to TRUE in env_run.xml.<br>
+<br>
+The environment variables which control the behavior of long-term
+archiving are set in the file, <tt>env_mach_specific</tt> and 
+<tt>env_run.xml</tt><br>
+<br>
+<br>
+<ul>
+<li>
+<i>$DOUT_L_MS</i>     (long-term archiving enabled, TRUE or FALSE)
+</li>
+<li>
+<i>$DOUT_L_MSROOT</i> (directory path on mass storage system)
+</li>
+<li>
+<i>$DOUT_L_HTAR</i> (bundle monthly history output into yearly tar files)
+</li>
+<li>
+<i>$DOUT_L_MSNAME</i> (username - optional, generally used at NCAR only)
+</li>
+<li>
+<i>$DOUT_L_MSPWD</i> (password - optional, generally used at NCAR only)
+</li>
+<li>
+<i>$DOUT_L_MSRPD</i> (period - optional, generally used at NCAR only)
+</li>
+<li>
+<i>$DOUT_L_MSPRJ</i> (project - optional, generally used at NCAR only)
+</li>
+</ul>
+<br>
+
+Not all of these parameters are used for all mass store systems.  The
+long-term archiver calls <tt><b>ccsm_l_archive</b></tt> which in turns calls<br>
+<tt><b>ccsm_mswrite</b></tt> to actually execute the mass store writes.  The
+script <tt><b>ccsm_mswrite</b></tt> is configured to test the local mass store<br>
+and execute the appropriate command to move data onto the local mass
+store.  Both <tt><b>ccsm_l_archive</b></tt> and <tt><b>ccsm_mswrite</b></tt> script<br>
+reside in the </tt>ccsm_utils/Tools</tt> (<tt>$UTILROOT/Tools/</tt>) directory 
+and a copy of <tt>ccsm_l_archive</tt> is placed in the Tools subdirectory of 
+your case directory.<br>
+<br>
+The long-term archiver is also capable of copying files to another
+machine or site via <tt><b>scp</b></tt>.  This requires that<br>
+<tt><b>scp</b></tt> passwords be set up transparently between the
+two machines and will also likely require modification to the<br>
+<tt><b>ccsm_l_archive</b></tt> script to specify which files
+should be moved.  The parameters in <tt>env_run.xml</tt> that<br>
+turn this on are:<br>
+<br>
+<ul>
+<li>
+<i>$DOUT_L_RCP</i>
+</li>
+<li>
+<tt>$DOUT_L_RCP_ROOT</tt>
+</li>
+<br>
+The above feature is not currently supported.
+<br>
+
+
+      </ul>
+      </ul>
+    </dd>
+
+  <hr color="#CC2277" size="5">
+    <a name="addnondefault"><h2>Adding Non-default behavior to scripts</h2></a>
+<br>
+    <a name="script_basics"><dt>Script basics</dt></a>
+    <dd>    
+<ul>
+      This section provides a brief overview of the design of the scripts
+      and can be used by CCSM developers to help understand how the <br>
+      scripts are implemented and how they operate. <br>
+ <br>
+      The highest level scripts, <tt><b>create_newcase</b></tt> and
+      <tt><b>create_test</b></tt>, are in the <tt>$CCSMROOT/ccsm4/scripts</tt> directory. <br>
+      All supporting utilities are contained in the
+      <tt>$CCSMROOT/ccsm4/scripts/ccsm_utils/</tt> directory. <br>
+ <br>
+      <tt><b>create_newcase</b></tt> copies the <tt>Case.template/</tt> directory recursively
+      to any a new <tt>$CASEROOT/</tt> directory and subsequently modifies these files with <br>
+      the appropriate <tt><b>sed</b></tt> commands. The files and directories in <tt>Case.template</tt>
+      form the baseline set of files for every new case. <br>
+ <br>
+      The <tt>Components/</tt> directory contains a unique script for every CCSM4
+      component. The template files set up the component scripts in the <br>
+      <tt>$CASEROOT/Build*/</tt> directories.  These include namelist generation and
+      data prestaging scripts for the CCSM4 components as well as scripts <br>
+      for building internal libraries and CCSM4 component executables.  The
+      filename convention is component.template (e.g. cam.template). <br>
+      Template scripts for each component selected in the <tt>env_conf</tt>
+      file are executed when <tt><b>configure</b></tt> is called.  There are also <br>
+      templates for each CCSM4 internal library that needs to be built. <br>
+ <br>
+      The <tt>ccsm_utiles/Machines/</tt> directory contains all machine specific information. The
+      only other directory where machine-specific information exists is <br>
+      </tt>$CCSMROOT/ccsm4/models/bld/</tt>, where machine specific compiler flags are
+      placed. In the <tt>Machines/</tt> directory, each machine may contain <br>
+      up to five files. For each supported machine there are always three
+      files: </tt>env*.$MACH</tt>, <tt>batch*.$MACH</tt>, and <tt>run*.$MACH</tt>. <br>
+      If long-term archiving
+      exists for that machine, </tt>l_archive*.$MACH</tt> will also exist.  In <br>
+      addition, some machines may also have modules.<tt>*.$MACH</tt>, if modules are
+      used on that machine. The <tt>env*.$MACH</tt> file is copied directly to the <br>
+      <tt>$CASEROOT/</tt> directory and renamed env_mach.$MACH by the script
+      <tt><b>create_newcase</b></tt>. The <tt>batch*.$MACH</tt>, </tt>run*.$MACH</tt> and <br>
+      <tt>l_archive*.$MACH</tt> scripts are used by <tt><b>configure</b></tt> (in conjunction
+      with other tools) to generate the machine-dependent build, run, and <br>
+      long-term archiving scripts in the <tt>$CASEROOT/</tt> directory.<br>
+<br>
+      The <tt>ccsm_utils/Testcases/</tt> directory contains scripts which automatically generate <br>
+      CCSM test cases. For each test case, there are two scripts.  Each
+      test case is designated by a unique six character name, e.g. ER.01a, and has <br>
+      its own setup script.  These scripts are used by <tt><b> create_test</b></tt> to
+      generate a wide variety of CCSM tests (see section \ref{sec_testing}). <br>
+ <br>
+      Finally, the <tt>Tools/</tt> directory contains a large suite of scripts. Some
+      of these scripts are used by <tt><b>create_newcase</b></tt> and <br>
+      <tt><b>configure</b></tt>. Others are simply used as utilities by the ``<i>{resolved</i>''
+      scripts in the </tt>Buildnml_Prestage/</tt> directory and the ``<i>resolved</i>'' run and <br>
+      build scripts in the <tt>$CASEROOT/</tt> directory. <br>
+ <br>
+      Users will generally not need to modify any of the scripts under
+      <tt>ccsm_utils/</tt>. Exceptions where such modifications may be needed would <br>
+      be porting to a new machine, modifying the default archiving behavior,
+      adding new resolutions, or adding new test cases. Such issues are <br>
+      described in more detail later (see section \ref{sec_usecases}).  Users should
+      feel free to modify files in <tt>ccsm_utils/</tt> as needed.  If modifications <br>
+      to <tt>ccsm_utils/</tt> files are needed, they must be done by
+      users in their personal workarea and not in code directories that <br>
+      are shared among more than one user. <br>
+ <br>
+</ul>
+    </dd>
+
+
+    <a name="newcompsets"><dt>Adding a New Component Set</dt></a></li>
+    <dd><ul>
+     A new component set can be created by adding a new compset in file
+<tt>$CCSMROOT/scripts/ccsm_utils/Case.template/config_compsets.xml</tt>
+    </dd></ul>
+<br>
+    <a name="newmachine"><dt>Adding a New Machine</dt></a></li>
+    <dd><ul>
+<tt>$CCSMROOT/scripts/ccsm_utils/Machines/</tt>
+    </dd></ul>
+
+    <a name="newgrid"><dt>Adding a New Grid</dt></a></li>
+    <dd><ul>
+     A new grid can be created by adding a new horiz_grid in file
+<tt>$CCSMROOT/scripts/ccsm_utils/Case.template/config_grid.xml</tt>
+    </dd></ul>
+<br>
+
+
+
+
+    <!-- xml definitions  -->
+									      
+    <hr color="#CC2277" size="5">
+    <h2> Description of env_xxx files in <i>$CASEROOT</i> </h2>
+
+    <a name="env_case"><h4>env_case.xml</h4></a>
+    <ul> 
+      <li> Non user modifialbe xml file that determines grid and model components </li>
+      <li> Is cached in LockedFiles/ at <tt>create_newcase</tt> time and cannot be edited after the <tt>create_newcase</tt>
+        command is invoked </li>
+    </ul>
+    
+    <a name="env_conf"><h4>env_conf.xml</h4></a>
+    <ul> 
+      <li> User modifiable non-machine specific xml file that sets environment variables that are used by template scripts in <br/>
+	<i>$CASEROOT</i>/Tools/Templates <br/> to generate resolved namelists in the directories <br/>
+	<i>$CASEROOT</i>/Buildnml_prestage/ and <i>$CASEROOT</i>/Buildexe/ 
+      </li>
+      <li> Once <tt> configure -case</tt> is invoked, this file is cached in LockedFiles/ and cannot be modified
+        <i>unless</i> you invoke <br/>
+	<tt>
+	  > configure -cleannamelist <br/>
+          > configure -case <br/> 
+	</tt>
+      </li>
+    </ul>
+    
+    <a name="env_build"><h4>env_build.xml</h4></a>
+    <ul> 
+      <li> User modifialbe non-machine specific xml file that sets build options</li>
+      <li> <b>IMPORTANT</b> Although this file is not cached in LockedFiles, it should not be modified after the <i>$CASE.$MACH</i>.build script is run </li>  
+    </ul>
+    
+    
+    <a name="env_mach_pes"><h4>env_mach_pes.xml</h4></a>
+    <ul> 
+      <li> User modifiable machine specific xml file that sets task and thread counts for model components. </li>
+      <li> This file is cached in LockedFiles and cannot be modified once <tt> configure -case</tt> is invoked <i>unless</i> you first invoke <br/>
+        <tt> 
+	  > ./configure -cleanmach <br/>
+          > ./configure -case <br/>  
+	</tt>
+	<b>IMPORTANT</b> If this file is changed, then the file, env_decomp, is also modified and the model needs to be rebuilt, if it already has been built.
+      </li>
+    </ul>
+    
+    
+    <a name="env_run"><h4>env_run.xml</h4></a>
+    <ul> 
+      
+      <li> User modifiable machine specific xml file that sets run-control variables
+        which may be modified during the course of a model run. </li>
+      <li> These variables comprise, among others, driver namelist
+        settings for the stop time, restart frequency, energy and
+        water budget frequencies, history frequency and a flag to
+        determine if the run should be flagged as a continuation
+        run. </li>
+      <li> In general, the user needs to only set the
+        variables <i>$STOP_OPTION</i> and <i>$STOP_N</i> in
+        env_run.xml. The other drivr namelist settings will then be
+        given consistent and reasonable default values. These
+        default settings will always guarantee that restart files
+        are produced at the end of the model run.
+    </ul>
+
+    <a name="overview_script"> <dt>Overview of script tools </dt></a>
+    <dd><ul>
+    </ul></dd>
+
+    
+    <hr color="#CC2277" size="5">
+    <a name="other"><h2>Other</h2></a>
+    <a name="env_run"><dt>How do I create a new ccsm startup case which initializes the ocean model with a spun-up initial condition?</dt></a>
+     <dd><ul>
+
+The recommended method of initializing the CCSM active ocean model in a CCSM startup case is to use the default settings, which initialize the ocean model from a state of rest. Occasionally, however, researchers are interested in initializing the ocean model from a "spun up" ocean condition which was generated from an existing CCSM run. To accomodate their request, a nonstandard method of initializing the model was developed, called the startup_spunup option.
+
+<p>
+  <b><i>The startup_spunup initialization is a research option that is designed for use by expert users only. </i></b>
+
+<p>
+Because of the complex interactions between the ocean-model parameterizations used to generate the spun-up case,$CASE_SP, and those used in the new startup case, it is impossible to provide a single recommended spun-up ocean initial condition for all cases.  Instead, researchers must carefully select an existing solution whose case conditions closely match those in the new case. A mis-match of options between the spun-up case and the new case can result in  scientifically invalid solutions.
+<p>
+ 
+When a startup_spunup case is necessary, the user should take the following steps:
+
+<br>
+<ol>
+<li> Create a new case, $CASE. By default, $CASE will be a "startup run." <br> 
+        <tt> > create_newcase -case $CASE -mach $MACH -res $RES -compset $COMPSET</tt> 
+<br> <br>
+</li>
+
+<li> Configure the new case. <p>
+        <tt> > cd $CASE </tt><br>
+        <tt> > configure -case</tt>
+<br>
+</li>
+<li> Specify the startup_spunup option in a customized copy of the pop2 namelist script. To do this, you must do the following:<br><br>
+<ul>
+<li> Copy the standard pop2_in_build.csh script to your "SourceMods" directory <br><br>
+<tt> > cd $CASE/SourceMods/src.pop2 </tt> <br>
+<tt> > cp $CCSMROOT/models/ocn/pop2/input_templates/pop2_in_build.csh . </tt>
+</li> <br>
+<li> Edit $CASE/SourceMods/src.pop2/pop2_in_build.csh. Find namelist <tt>init_ts_nml</tt> and change <br>
+         <tt>set init_ts_suboption = 'null'  </tt>  to
+         <tt>set init_ts_suboption = 'spunup'</tt> 
+<br><br>
+</li>
+</ul>
+<li> Copy the spun-up ocean restart file(s) to a data directory, $DATADIR, which can be any location accessible to your execution directory, $EXEROOT/run. 
+<p>
+ The ocean restart filename is of the form ${CASE_SP}.pop.r.$date, where $date is a date string.  If the ocean restart files were written in binary format, a companion ascii-formatted restart "header" file will also exist. You must copy both the binary restart file and the header file to your data directory. If the header file exists, it is critically important to copy it and the binary restart file to the same $DATADIR, because the ocean code will automatically look for the  "*.hdr" file in the same location as the ocean restart file.<br><br>
+
+    <tt> > cp ${CASE_SP}.pop.r.$date       $DATADIR </tt> <br>
+    <tt> > cp ${CASE_SP}.pop.r.${date}.hdr $DATADIR </tt> 
+
+<br>
+</li>
+<li> Redefine the ocean-model initial-condition dataset by replacing the standard filename with the the spun-up ocean filename.   Do this by editing
+      <tt>$CASE/Buildconf/pop2.buildnml.csh</tt>.
+Go to the section marked<br><br>
+            <tt>1.2.3 put any nonstandard user-modifications to inputdata filenames here</tt><br><br>
+ and <b><i>add</i></b> the following line, which specifies the full path and filename of your spun-up ocean dataset: <br><br>
+             <tt> set init_ts_data = $DATADIR/${CASE_SP}.pop.r.$date </tt>
+<br><br>
+</li> <br>
+<li>
+     Build and run as usual
+</li>
+</ol>
+</dd></ul>
+
+     <a name="other_takeover"><dt>How do I take over a production run from another user?</dt>
+     <dd><ul>
+     If there is ever a need to take over a production run from another user, these are the steps
+     you'll need to follow.
+     <br>
+     <br>
+     <ol>
+       <li> Create a clone of the production case.  The case name needs to be the same, but the new filepath needs to be different.<br><br>
+           <tt>> $CCSMROOT/scripts/create_clone -clone $CASEROOT -case $NEWCASEROOT </tt></li>
+           <br>
+       <li> Configure the case for the new user. <br><br>
+            <tt>> cd $NEWCASEROOT <br>
+             > configure -case </tt><br></li>
+            <br>
+       <li> Rebuild for the new user. <br> <br>
+           <tt>> ./$CASE.$MACH.build </tt></li>
+            <br>
+       <li> The restart and rpointer files need to be copied from the run directory.<br><br>
+            <tt>> cp $CASEROOT/run/$CASE* $NEWCASEROOT/run/. <br>
+               > cp $CASEROOT/run/rpointer* $NEWCASEROOT/run/. </tt></li>
+            <br>
+       <li> The archive needs to be copied. </li><br>
+            <tt> > cp $ORIGDIR/archive/$CASE $NEWDIR/archive/$CASE </tt></li><br>
+            <br>
+       <li> You can now submit the run. <br><br>
+         <tt>> bsub &lt $CASE.$MACH.run</tt></li><br>
+     </ol>
+     Here is an example.<br><br>
+     <tt>
+     <ol>
+     > $CCSMROOT/scripts/create_clone -clone /user/b40.1850 -case /newuser/b40.1850 <br>
+     > cd /newuser/b40.1850 <br>
+     > configure -case <br>
+     > ./b40.1850.bluefire.build <br>
+     > cp /user/b40.1850/run/b40.1850* /newuser/b40.1850/run/. <br>
+     > cp /user/b40.1850/run/rpointer* /newuser/b40.1850/run/. <br>
+     > cp -r /ptmp/user/archive/b40.1850/* /ptmp/newuser/archive/b40.1850/. <br>
+     > bsub &lt b40.1850.bluefire.run<br>
+     </ol>
+   
+     </tt>
+     </ul></dd>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+

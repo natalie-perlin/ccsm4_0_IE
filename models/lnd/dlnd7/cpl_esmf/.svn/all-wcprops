@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 54
+/!svn/ver/18290/dlnd7/trunk_tags/dlnd7_090915/cpl_esmf
+END
+lnd_comp_esmf.F90
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/!svn/ver/18290/dlnd7/trunk_tags/dlnd7_090915/cpl_esmf/lnd_comp_esmf.F90
+END
+lnd_comp_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/18290/dlnd7/trunk_tags/dlnd7_090915/cpl_esmf/lnd_comp_mct.F90
+END

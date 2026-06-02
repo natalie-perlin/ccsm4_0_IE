@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definehires
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definehires/Makefile
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definehires/README
+END
+shr_kind_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definehires/shr_kind_mod.F90
+END
+gtopo30_to_10min.F90
+K 25
+svn:wc:ra_dav:version-url
+V 117
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/definehires/gtopo30_to_10min.F90
+END

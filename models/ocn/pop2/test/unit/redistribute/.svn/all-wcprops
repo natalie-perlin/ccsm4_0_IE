@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/test/unit/redistribute
+END
+redistTestMPI
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/test/unit/redistribute/redistTestMPI
+END
+redistTestSerial
+K 25
+svn:wc:ra_dav:version-url
+V 99
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/test/unit/redistribute/redistTestSerial
+END
+POP.F90
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/test/unit/redistribute/POP.F90
+END
+POP_DomainSizeMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/test/unit/redistribute/POP_DomainSizeMod.F90
+END

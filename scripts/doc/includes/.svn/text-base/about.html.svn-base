@@ -1,0 +1,25 @@
+	<!-- begin nav_main_wrap -->
+	<div id="nav_main_wrap">	
+		
+		<!-- begin nav_main --> 
+		<div id="nav_main"> 
+		
+			<ul id="navlist">
+
+				<li><a href="http://www.ccsm.ucar.edu" > CCSM </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/about/" class='current'  > about </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/management/"  > administration </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/working_groups/"  > working groups </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/tools/"  > research tools </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/events/"  > events </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/news/"  > news </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/publications/"  > publications </a></li>
+				<li><a href="http://www.ccsm.ucar.edu/support/"  > support </a></li>
+	
+			</ul>
+			
+		<!-- end nav_main -->	
+		</div>
+		
+	<!-- end nav_main_wrap -->	
+  	</div>

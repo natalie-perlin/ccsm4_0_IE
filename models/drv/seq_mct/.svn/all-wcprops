@@ -1,0 +1,101 @@
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/31995/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge
+END
+mrg_base_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/31151/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/mrg_base_mct.F90
+END
+map_atmatm_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/30445/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/map_atmatm_mct.F90
+END
+seq_frac_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/31663/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/seq_frac_mct.F90
+END
+seq_random_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/31995/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/seq_random_mod.F90
+END
+map_rofrof_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/30449/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/map_rofrof_mct.F90
+END
+seq_drydep_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/30960/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/seq_drydep_mod.F90
+END
+seq_multiinst_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/!svn/ver/31994/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/seq_multiinst_mod.F90
+END
+mrg_x2a_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/30951/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/mrg_x2a_mct.F90
+END
+seq_comm_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/30614/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/seq_comm_mct.F90
+END
+map_base_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/30446/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/map_base_mct.F90
+END
+mrg_x2i_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/30988/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/mrg_x2i_mct.F90
+END
+map_lndlnd_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/30445/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/map_lndlnd_mct.F90
+END
+mrg_x2l_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/30989/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/mrg_x2l_mct.F90
+END
+map_ocnocn_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/30445/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/map_ocnocn_mct.F90
+END
+mrg_x2o_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/30951/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/mrg_x2o_mct.F90
+END
+map_iceice_mct.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/30450/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/map_iceice_mct.F90
+END

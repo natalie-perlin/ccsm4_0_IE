@@ -1,0 +1,170 @@
+#! /bin/csh -f
+
+if ( ! ( -d ${CASEBUILD} ) ) mkdir ${CASEBUILD}
+if ( ! ( -d ${CASEBUILD}/ciceconf ) ) mkdir ${CASEBUILD}/ciceconf
+
+## Set output filenames
+
+set ccsm_namelist_file =  ${CASEBUILD}/ciceconf/ccsm_namelist
+
+set cice_input_data_file = ${CASEBUILD}/cice.input_data_list
+set cice_buildnml_file = ${CASEBUILD}/cice.buildnml.csh
+set cice_buildexe_file = ${CASEBUILD}/cice.buildexe.csh
+
+set refdate_suffix = ${RUN_REFDATE}-00000
+
+#--------------------------------------------------------------------
+# Invoke cice configure
+#--------------------------------------------------------------------
+
+set hgrid = "-hgrid ${ICE_GRID}"
+if ( ${ICE_GRID} =~ *T* ) set hgrid = "-hgrid ${ICE_NX}x${ICE_NY}"
+
+set mode = "-cice_mode ${CICE_MODE}"
+
+cd ${CASEBUILD}/ciceconf || exit -1
+${CODEROOT}/ice/cice/bld/configure -ntasks ${NTASKS_ICE} -nthreads ${NTHRDS_ICE} ${hgrid} ${mode} ${CICE_CONFIG_OPTS} || exit -1
+
+#----------------------------
+# Create ccsm_namelist file
+#----------------------------
+
+set ice_ic = 'default'
+if ( ${RUN_TYPE} == "startup" ) then
+    if ( ( ${ICE_GRID} =~ *gx* ) && ( ${CICE_MODE} != "prescribed" ) ) then
+	set ice_ic \
+	    = "${DIN_LOC_ROOT}/ice/cice/iced.0001-01-01.${ICE_GRID}_20080212"
+    endif
+else if ( ( ${RUN_TYPE} == "branch" ) || ( ${RUN_TYPE} == "hybrid" ) ) then
+    if ( ( ${NINST_ICE} > 1 ) && ( ${RESTART_SINGLE_INST} != "TRUE" ) ) then
+	set ice_ic = ${RUN_REFCASE}.cice.\$\{ice_inst_counter\}.r.${refdate_suffix}.nc
+    else
+	set ice_ic = "${RUN_REFCASE}.cice.r.${refdate_suffix}.nc"
+    endif
+endif
+
+cat >> ${ccsm_namelist_file} << EOF1
+ &ice_nml
+ ice_ic = '${ice_ic}'
+ /
+ &domain_nml
+ distribution_type = 'DECOMPTYPE'
+ / 
+EOF1
+
+#----------------------------
+# Invoke build-namelist
+#----------------------------
+
+set cice_prestype = " "
+if ( ${CICE_MODE} == 'prescribed' ) set cice_prestype = "-cice_prestype ${CICE_PRESTYPE} "
+
+set presaero_type = "-presaero_type ${CICE_PRESAERO_TYPE} "
+
+if ( ${ICE_CDF64} == "TRUE" ) then
+    setenv CICE_NAMELIST_OPTS "${CICE_NAMELIST_OPTS} lcdf64=.true."
+endif
+
+${CODEROOT}/ice/cice/bld/build-namelist -config config_cache.xml ${cice_prestype} ${presaero_type} -csmdata \$\{DIN_LOC_ROOT\} -infile ccsm_namelist \
+                                      -inputdata ${cice_input_data_file} \
+                                      -namelist "&ice_nml ${CICE_NAMELIST_OPTS} /" || exit -1
+
+sed -e 's#DECOMPTYPE#\$\{CICE_DECOMPTYPE\}#' ice_in >! ice_in.tmp || exit 3
+
+if (${NINST_ICE} > 1) then
+    sed -e 's#rpointer.ice#rpointer.ice.\$\{ice_inst_counter\}#' ice_in.tmp >! ice_in || exit 3
+else
+    mv ice_in.tmp ice_in
+endif
+
+#----------------------------
+# Append ice_ic to cice.input_data_list
+#----------------------------
+
+if ( ( ${RUN_TYPE} != 'branch' ) && ( ${RUN_TYPE} != 'hybrid' ) && ( ${ice_ic} != 'default' ) ) then
+cat >> ${cice_input_data_file} << EOF1
+ice_ic = ${ice_ic}
+EOF1
+endif
+
+#----------------------------
+# Create cice.buildnml.csh
+#----------------------------
+
+cat >! ${cice_buildnml_file} << EOF1
+#! /bin/csh -f 
+
+set exedir = \${RUNDIR}; cd \${exedir}
+
+set default_ice_in_filename = "ice_in"
+
+set multi_ice_nml_prefix = "ice."
+set multi_ice_nml_suffix = "_in"
+
+set ice_inst_counter = 1
+
+while ( \${ice_inst_counter} <= \${NINST_ICE} )
+    set ice_in_filename = \${default_ice_in_filename}
+
+    if ( \${NINST_ICE} > 1 ) then
+	set ice_in_filename = "\${multi_ice_nml_prefix}\${ice_inst_counter}\${multi_ice_nml_suffix}"
+    endif
+
+    cat >! \${ice_in_filename} << EOF
+EOF1
+
+cat ice_in >> ${cice_buildnml_file} || exit -1
+cat >> ${cice_buildnml_file} << EOF1
+EOF
+    @ ice_inst_counter = \${ice_inst_counter} + 1
+end
+
+EOF1
+
+#--------------------------------------------------------------------
+# Create cice.buildexe.csh
+#--------------------------------------------------------------------
+
+cat >! ${cice_buildexe_file} << EOF2
+#! /bin/csh -f 
+
+set objdir = "\${OBJROOT}/ice/obj"; cd "\${objdir}"
+
+set comp = "unknown"
+if ( ${COMP_INTERFACE} == 'MCT' ) set comp = mct
+if ( ${COMP_INTERFACE} == 'ESMF' ) set comp = esmf
+
+\cat >! .tmp << EOF; cmp -s .tmp Filepath || mv -f .tmp Filepath 
+EOF2
+
+cat ${CASEBUILD}/ciceconf/Filepath >> ${cice_buildexe_file}
+
+cat >> ${cice_buildexe_file} << EOF2
+EOF
+
+# Check for recompile if BLCKX, BLCKY or MXBLCKS changes
+#-------------------------------------------------------
+set recompile = FALSE
+echo \${CICE_BLCKX} \${CICE_BLCKY} \${CICE_MXBLCKS} > \${objdir}/iceres.new
+cmp -s \${objdir}/iceres.new \${objdir}/iceres.old || set recompile = TRUE
+if ( \${recompile} == 'TRUE' ) then
+  cat \${objdir}/iceres.old
+  cat \${objdir}/iceres.new
+  echo "blckx,blcky,mxblcks has changed, removing objdir and cice, preparing for new compile"
+  rm -f \${objdir}/*.o
+  rm -f \${objdir}/*.f
+  rm -f \${objdir}/*.f90
+endif
+
+# Build the library
+#-------------------------------------------------------
+set cicedefs = "`cat \${CASEBUILD}/ciceconf/CICE_cppdefs`"
+set cicedefs = "\${cicedefs} -DBLCKX=\${CICE_BLCKX} -DBLCKY=\${CICE_BLCKY} -DMXBLCKS=\${CICE_MXBLCKS}"        
+gmake complib -j \${GMAKE_J} MODEL=cice COMPLIB=\${LIBROOT}/libice.a MACFILE=\${CASEROOT}/Macros.\${MACH} USER_CPPDEFS="\${cicedefs}" -f \${BLDROOT}/Makefile || exit 2
+
+mv \${objdir}/iceres.new \${objdir}/iceres.old
+
+wait 
+exit 0
+EOF2
+

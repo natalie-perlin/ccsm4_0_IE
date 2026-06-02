@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/clm2/branches/hrie/a38hr07_hr14_newmerge/doc/Dev
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2008-03-06T17:07:01.366947Z
+9114
+erik
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+time-manager.tex
+file
+
+
+
+
+2011-11-03T17:48:44.000000Z
+01f95d4d41c0fc2e11c568ba543c9c6f
+2008-03-06T17:07:01.366947Z
+9114
+erik
+
+Makefile
+file
+
+
+
+
+2011-11-03T17:48:44.000000Z
+f50cb3057c84d04b953b0d50909e051b
+2008-03-06T17:07:01.366947Z
+9114
+erik
+

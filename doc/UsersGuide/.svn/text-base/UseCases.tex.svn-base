@@ -1,0 +1,563 @@
+\newpage\section {CCSM3 Use Cases}
+\label{sec_usecases}
+
+This section contains specific examples for creating and running
+various CCSM3 runs. We have selected examples that deal with issues
+that have most commonly effected CCSM3 users.  Note that all examples
+in this section assume that short-term archiving is enabled (this will
+occur as a default setting in the \textsf{mach\_env.\$MACH}
+script). It is also assumed that the user will build the case
+directory in \textsf{/user/}.
+
+\subsection {Setting up a startup run}
+\label{subsec_usecase_startup}
+
+The following describes the steps necessary to set up a T42\_gx1v3 run
+with fully active model components. The case name for this run will be
+TestB. We will subsequently use this run as a reference case for setting up branch
+and hybrid runs in sections \ref{subsec_usecase_branch} and
+\ref{subsec_usecase_hybrid}. TestB will start from 1989-01-01 and run
+for one year.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item cd \textsf{\$CCSMROOT/ccsm3/scripts/}
+  \item invoke \newline 
+       \textsf{\textbf{create\_newcase -case /user/TestB -mach \$MACH -compset B}} \newline
+       This will create the TestBcase directory in the ccsm3/scripts/ 
+       directory.
+  \item edit \textsf{env\_conf}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set \textsl{\$CASESTR} to description of case
+    \item set \textsl{\$RUN\_TYPE} to startup
+    \item set \textsl{\$RUN\_STARTDATE} to 1989-01-01
+    \item set \textsl{\$CSIM\_MODE} to desired value (see section \ref{subsec_envconf})
+    \item set \textsl{\$IPCC\_MODE} and \textsl{\$RAMP\_CO2\_START\_YMD} (if necessary) to desired value
+        (see section \ref{subsec_envconf})
+  \end{itemize}
+  \item edit \textsf{env\_run}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set \textsl{\$STOP\_OPTION} to yearly
+    \item set \textsl{\$RESUBMIT} to 0 
+  \end{itemize}
+  \item run \textsf{\textbf{./configure -mach \$MACH}}
+  \item run \textsf{\textbf{./TestB.\$MACH.build}} interactively
+  \item submit the \textsf{\textbf{TestB.\$MACH.run}} run
+\end{itemize}
+
+CCSM3 contains the ability to automatically resubmit itself via the
+setting of the environment variable \textsl{\$RESUBMIT} (see section
+\ref{subsec_envrun}).  By setting \textsl{\$RESUBMIT} to a value
+greater than 0, the \textsf{\textbf{TestB.\$MACH.run}} will resumit
+itself and decrement \textsl{\$RESUBMIT} by 1. Setting
+\textsl{\$RESUBMIT} to 0 (as is done above), will result in a year run
+that will not resubmit itself.
+
+\subsection {Setting up a branch run}
+\label{subsec_usecase_branch}
+
+The following describes the steps necessary to set up a branch
+(TestB\_branch) run starting from reference case TestB at year
+1990-01-01 (see section \ref{subsec_usecase_startup}). The resulting
+branch run will run for a month and resubmit itself at the end of that
+run for another month.
+
+In branch runs all model components start from binary restart files.
+Consequently, certain constraints apply to the reference cases that
+are used for starting branch runs.  In general, the restart files used
+to start a branch run have to be consistent with the model version and
+model settings used in the branch run.  In particular, restart files
+produced by older versions of the CCSM (e.g. CCSM2.0) will not be compatible
+with current versions of the model. Only restart files generated with the
+released CCSM3.0 code should be used in doing branch and hybrid runs.
+
+Other restart issues to watch out for are the \textsl{\$CSIM\_MODE}
+setting (see below), the \textsl{\$IPCC\_MODE} setting (see below),
+and the number of CAM constituents.  In setting up a branch run, if
+the atmospheric component is CAM, the number of atm CAM constituents
+(see the User's Guide to the NCAR Community Atmosphere Model 3.0 (CAM 3.0)) 
+must be kept the same between the reference case and the branch
+case.  In particular, if \textsl{\$IPCC\_MODE} is set to OFF or
+RAMP\_CO2\_ONLY, then CAM will use 3 constituents. Otherwise, for all
+other values of \textsl{\$IPCC\_MODE}, CAM will use 11
+constituents. Any run containing 3 CAM constituents may be branched
+from any other run containing 3 CAM constituents. Similarly, any run
+containing 11 CAM constituents may be branched from any other run
+containing 11 CAM constituents. As an example, a run with
+\textsl{\$IPCC\_MODE} set to 1870\_CONTROL may not be branched from a
+reference case where \textsl{\$IPCC\_MODE} is set to RAMP\_CO2\_ONLY.
+
+Finally, when doing a branch run, the run start date is set by the
+each component's restart (i.e. \textsl{\$RUN\_STARTDATE} in \textsf{env\_conf} 
+is ignored).
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item cd \textsf{\$CCSMROOT/ccsm3/scripts/}
+  \item run \textsf{\textbf{./create\_newcase -case /user/TestB\_branch -mach \$MACH -compset B}} 
+  \item edit \textsf{env\_conf}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set \textsl{\$CASESTR} to description of case
+    \item set \textsl{\$RUN\_TYPE} to branch
+    \item set \textsl{\$RUN\_REFCASE} to TestB
+    \item set \textsl{\$RUN\_REFDATE} to 1990-01-01
+    \item set \textsl{\$COMP\_ATM, \$COMP\_LND, \$COMP\_ICE} and \textsl{\$COMP\_OCN} 
+    \item set \textsl{\$IPCC\_MODE}
+    \item set \textsl{\$CSIM\_MODE} (see below)
+    \item set \textsl{\$RAMP\_CO2\_START\_YMD} (see below)
+  \end{itemize}
+  \item edit \textsf{env\_run}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set STOP\_OPTION to nmonths 
+    \item set STOP\_N to 1 
+    \item set RESUBMIT to 1 \\
+     (this will result in an  1 month initial run followed by a 1 month restart run)
+  \end{itemize}
+  \item run \textsf{\textbf{./configure -mach \$MACH}}
+  \item place restart files in the short term archiving restart
+     directory.  For this case, untar the TestB restart tar
+     file, \textsf{TestB.ccsm.r.1990-01-01-00000.id.tar}, into the 
+     \textsf{\$DOUT\_S\_ROOT/restart/} directory.
+     Note that {\bf id} corresponds to a unique creation time stamp.
+  \item run \textsf{\textbf{./TestB\_branch.\$MACH.build}} interactively
+  \item submit the \textsf{\textbf{TestB\_branch.\$MACH.run}} run
+\end{itemize}
+
+\textsl{\$CSIM\_MODE} has two options; prognostic and oceanmixed\_ice. 
+Restart files produced in oceanmixed\_ice mode cannot be used to
+restart CSIM in any other mode. On the other hand, oceanmixed\_ice
+mode can be initiated using other ice restart files if the CSIM
+oml\_ice\_sst\_init namelist parameter is set to true.
+
+\textsl{\$RAMP\_CO2\_START\_YMD} sets the start of the CO2 ramping and should
+be set if \textsl{\$IPCC\_MODE} is set to RAMP\_CO2\_ONLY.  If the
+branch run is from a RAMP\_CO2\_ONLY run, the start YMD should be set
+the same as in the baseline run.  There are no tests in CCSM to verify
+continuity, and users can actually set the start
+\textsl{\$RAMP\_CO2\_START\_YMD} to anything they want.
+
+\subsection {Setting up a hybrid run}
+\label{subsec_usecase_hybrid}
+
+The following describes the steps necessary to set up a hybrid
+(TestB\_hybrid) run starting from initial/restart data from reference
+case TestB at year 1990-01-01 where the starting date is
+1995-01-01. The hybrid branch run will run for a month and resubmit
+itself at the end of that run for another month.
+
+Note that for hybrid runs, unlike branch runs, the run startdate
+in \textsf{env\_conf} is used.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item cd \textsf{\$CCSMROOT/ccsm3/scripts/}
+  \item run \textsf{\textbf{./create\_newcase -case /user/TestB\_hybrid -mach \$MACH -compset B}} 
+  \item edit \textsf{env\_conf}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set \textsl{\$CASESTR} to description of case
+    \item set \textsl{\$RUN\_TYPE} to hybrid
+    \item set \textsl{\$RUN\_STARTDATE} to 1995-01-01
+    \item set \textsl{\$RUN\_REFCASE} to TestB
+    \item set \textsl{\$RUN\_REFDATE} to 1990-01-01
+    \item set \textsl{\$COMP\_ATM, COMP\_LND, COMP\_ICE} and \textsl{\$COMP\_OCN}
+    \item set \textsl{\$IPCC\_MODE}
+    \item set \textsl{\$CSIM\_MODE} (see section \ref{subsec_usecase_branch})
+    \item set \textsl{\$RAMP\_CO2\_START\_YMD} (see below)
+  \end{itemize}
+  \item edit \textsf{env\_run}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set \textsl{\$STOP\_OPTION} to nmonths 
+    \item set \textsl{\$STOP\_N} to 1 
+    \item set \textsl{\$RESUBMIT} to 1 \\
+     (this will result in an 1 month initial run followed by a 1 month restart run)
+  \end{itemize}
+  \item run \textsf{\textbf{./configure -mach \$MACH}}
+  \item place necessary restart files in the short term archiving restart
+     directory by untarring the TestB restart tar
+     file, \textsf{TestB.ccsm.r.1990-01-01-00000.id.tar}, into the 
+     \textsf{\$DOUT\_S\_ROOT/restart/} directory.
+     Note that {\bf id} corresponds to a unique creation time stamp.
+  \item run \textsf{\textbf{./TestB\_hybrid.\$MACH.build}} interactively
+  \item submit the \textsf{\textbf{TestB\_hybrid.\$MACH.run}} run
+\end{itemize}
+
+\noindent
+\textsl{\$RAMP\_CO2\_START\_YMD} sets the start date of the CO2 ramping and should be
+set if \textsl{\$IPCC\_MODE} is set to \textsl{\$RAMP\_CO2\_ONLY}.  If
+the reference case for the hybrid run is a \textsl{\$RAMP\_CO2\_ONLY}
+run, the \textsl{\$RAMP\_CO2\_START\_YMD} should be set to the same
+value as in the reference case run.  There are no tests in CCSM3.0 to
+verify continuity, and users can actually set the start
+\textsl{\$RAMP\_CO2\_START\_YMD} to anything they want.
+
+\subsection {Setting up a production run}
+
+To set up a production run, the user must run \textsf{\textbf{create\_newcase}},
+modify the \textsf{\$CASEROOT/env\_*} files as needed, run \textsf{\textbf{configure}}, 
+interactively build the executables and submit the run
+script. We provide a recommended process below for doing this.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item cd \textsf{\$CCSMROOT/ccsm3/scripts/}
+\item run \textsf{\textbf{./create\_newcase}} 
+\item cd \textsf{\$CASEROOT/}
+\item edit \textsf{env\_conf}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item set \textsl{\$COMP\_ATM, COMP\_LND, COMP\_ICE, COMP\_OCN} and \textsl{\$COMP\_CPL}
+  \item set \textsl{\$CSIM\_MODE}
+  \item set \textsl{\$GRID}
+  \item set \textsl{\$RUN\_TYPE} and \textsl{\$RUN\_STARTDATE}
+  \item set \textsl{\$RUN\_REFCASE} and \textsl{\$RUN\_REFDATE} if \textsl{\$RUN\_TYPE} is set to {\it branch} or {\it hybrid}
+  \item set \textsl{\$IPCC\_MODE} (and possibly \textsl{\$RAMP\_CO2\_START\_YMD})
+  \end{itemize}
+\item edit \textsf{env\_mach.\$MACH}:
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item set \textsl{\$DOUT\_S to TRUE}
+  \item set \textsl{\$DOUT\_L\_MS} to FALSE (recommended)
+  \item set \textsl{\$component NTASKS\_XXX} and \textsl{\$NTASKS\_XXX} to non-default settings if needed
+  \end{itemize}
+\item edit \textsf{env\_run}: 
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item set \textsl{\$STOP\_OPTION} to nmonths  (recommended)
+    \item set \textsl{\$STOP\_N} to the number of months you want to run
+    \item set \textsl{\$RESUBMIT} to 0 \\
+     (this will result in an nmonth initial run)
+  \end{itemize}
+\item run \textsf{\textbf{./configure -mach \$MACH}}
+\item run \textsf{\textbf{./\$CASE.\$MACH.build}} interactively
+\item submit the \textsf{\textbf{\$CASE.\$MACH.run}} run
+\item after the run is complete, 
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item edit \textsf{env\_run}
+    \begin{itemize}\setlength{\parskip}{-0.1cm}
+       \item set \textsl{\$CONTINUE\_RUN} to TRUE
+       \item set \textsl{\$RESUBMIT} to a number greater than 1 (this will 
+        result in multiple automatic resubmissions)
+    \end{itemize}   
+    \item edit \textsf{env\_mach.\$MACH}
+    \begin{itemize}\setlength{\parskip}{-0.1cm}
+       \item set \textsl{\$DOUT\_L\_MS} to TRUE (this will start long term archiving)
+       \item set \textsl{\$DOUT\_L\_MSNAME} (currently only for NCAR MSS)
+       \item set \textsl{\$DOUT\_L\_MSPWD} (currently only for NCAR MSS)
+       \item set \textsl{\$DOUT\_L\_MSRPD} (currently only for NCAR MSS)
+       \item set \textsl{\$DOUT\_L\_MSPRJ} (currently only for NCAR MSS)
+     \end{itemize}   
+  \end{itemize}
+\item submit the \textsf{\textbf{\$CASE.\$MACH.run}} run again
+\end{itemize}
+
+\subsection {Monitoring a production run}
+
+Once a production run has started, there are several things
+that need to be monitored.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item 
+   Keep the \textsl{\$RESUBMIT} flag in \textsf{env\_run} to some integer
+   value greater than 1.  This flag is decremented each time the run
+   is resubmitted and the run will automatically resubmit when
+   \textsl{\$RESUBMIT} is greater than 0.  A number between 5 and 20 is
+   typical.
+\item 
+  Verify that the long-term archiver is working properly by periodically 
+  reviewing the  files in \textsf{\$DOUT\_S\_ROOT/} and on the mass store.
+\item 
+  If \textsl{\$LOGDIR} is not "" (see section \ref{subsec_envrun}), 
+  clean up the logs directory periodically.
+\item 
+  Monitor quotas in the scripts area and the short-term archive area.
+  If a user goes over quota, the run will fail.  Disk space usage will
+  increase rapidly if the long-term archiver is not working properly.
+\end{itemize}
+
+\subsection {Diagnosing a production run failure}
+
+A production run can fail for several reasons.  A model component
+could "blow up", there could be a machine hardware or software
+failure, or something in the user's environment might cause the failure.
+
+If a run fails, the following process can be used to clean up and
+diagnose the failure.  When a run fails, it normally shuts down the
+run automatically.  However, there are cases where it can continues to
+resubmit itself until the RESUBMIT flag is zero, then the run stops
+completely.  This means that several run may run after the failure.
+These will inevitably fail as well.  The user will need to clean up
+extra runs, diagnose the problem, fix the problem, and restart the
+run.
+
+First, identify the run that originally failed and remove all files
+created in subsequent run submissions if there are any.  Files may
+need to be removed in \textsf{\$LOGDIR/},
+\textsf{\$DOUT\_S\_ROOT/restart.tars} and the stdout and stderr files
+in \textsf{\$CASEROOT/}.  Next, look through the logs, stdout, and
+stderr files in the original run that failed.  Search for the error
+strings in those files.  See section \ref{subsec_errors} for more
+information about the log files.  If an error can't be found, restart
+the run from the last good restart tar file (see section
+\ref{subsec_restprod} for details). Set the 
+\textsl{\$RESUBMIT} value to zero to prevent
+run-away run.  Run the single case and check whether the model failed
+at the same time, and diagnose the problem.  Once diagnosed, restart
+the model and continue running as desired.
+
+\subsection {Restarting a production run}
+\label{subsec_restprod}
+
+This case summarizes the steps to restart a production run.  This might
+occur if a run fails, if restarts are corrupt, if a user needs to 
+continue a run from a previous restart dataset, if files are scrubbed,
+or if a run is restarted after a period where it's been stopped.
+This step assumes the source code and scripts are available and addresses
+primarily the restaging of restart files.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item 
+  Identify the case to run and the restart date required.  Verify
+  scripts and source code exist.
+\item 
+  Delete all files in \textsf{\$DOUT\_S\_ROOT/restart/}
+\item 
+  Untar the desired restart tar file into \textsf{\$DOUT\_S\_ROOT/restart/} from 
+  the \textsf{restart.tars/} directory or another source.  If the tar file
+  is not available for the case or date desired, users will need
+  to stage each required file individually from a mass store or
+  disk.  This also requires manual generation of each component's \textsf{rpointer} files.
+\item 
+  Set \textsl{\$RESUBMIT} value in \textsf{env\_run} to 0.
+\item 
+  Submit the run.
+\end{itemize}
+
+\subsection {Handing off a production run to another person}
+
+The new CCSM3 scripts make if very simple to have more than one person
+run a production run.  The following describes how to do this.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item tar or ``cp -r'' the original \textsf{\$CASE/} directory to a new location.
+    We will use \textsf{/home/user/\$CASE/} for this new location in what follows.
+\item cd \textsf{/home/user/\$CASE/}
+\item run \textsf{\textbf{./configure -cleanmach \$MACH}} 
+\item edit \textsf{env\_run}
+    \begin{itemize}
+      \item modify \textsl{\$CCSMROOT} 
+      \item modify \textsl{\$CASEROOT} 
+      \item make sure \textsl{\$SETBLD} is TRUE
+      \item make sure \textsl{\$RESUBMIT} is greater than 1
+    \end{itemize}
+\item run \textsf{\textbf{./configure -mach \$MACH}}
+\item verify that the original and new scripts produce the same run scripts
+      by doing a review (use diff -r, etc)  
+\item create the new \textsf{\$DOUT\_S\_ROOT/restart/} directory (see section \textsf{env\_mach.\$MACH}) 
+\item populate the new \textsf{\$DOUT\_S\_ROOT/restart/} directory with the current set
+      of restart files generated by the old user
+\item interactively run \textsf{\textbf{./\$CASE.\$MACH.build}}
+\item submit \textsf{\textbf{./\$CASE.\$MACH.run}}
+\end{itemize}
+
+\subsection {Generating IPCC configuration runs}
+
+To generate an IPCC configuration, modify the \textsl{\$IPCC\_MODE} setting in
+\textsf{env\_conf} before running \textsf{\textbf{configure}}.  The supported \textsl{\$IPCC\_MODE} options
+are
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item  OFF
+\item  RAMP\_CO2\_ONLY
+\item  1870\_CONTROL
+\end{itemize}
+
+OFF is the default. The RAMP\_CO2\_ONLY option will be described
+below.  It is not an IPCC configuration.  All other options turn on
+IPCC features in the active components.  These features include
+sulfates, volcanics, and greenhouse gas forcing.  The 1870\_CONTROL is
+a constant 1870 spin-up.  Changes to namelist, build, and scripts in
+general are resolved automatically when \textsf{\textbf{configure}} is run.  The CAM
+\textsf{\textbf{cam.buildnml\_prestage.csh}} script is modified significantly when
+setting the \textsl{\$IPCC\_MODE} to an IPCC scenario.
+
+To generate a ``ramp\_co2'' case, set the \textsl{\$IPCC\_MODE} value in
+\textsf{env\_conf} to RAMP\_CO2\_ONLY and set the \textsl{\$RAMP\_CO2\_START\_YMD} value to
+an 8 digit yyyymmdd start date.  This is the date that the ramping
+will begin.   When running \textsf{\textbf{configure}}, ramp\_co2 namelists will
+be included in the \textsf{\textbf{Buildnml\_Prestage/cam.buldnml\_prestage.csh}}.
+
+There are additional CAM specific namelists that can be used to set
+the CO2 ramp slopes and caps.  See the (see the User's Guide to the
+NCAR Community Atmosphere Model 3.0 (CAM 3.0)) for more information.
+CAM namelist changes should be added manually to the
+\textbf{cam.buildnml\_prestage.csh} script as needed.
+
+\subsection {Adding a new machine to \textsf{\$CCSMROOT/}}
+\label {subsec_newmachine}
+
+Adding support into CCSM3 for a new machine is generally
+simple and straight forward. There is one file that must be modified,
+at most five new files that may need to be generated,
+and a seventh file that might be to be modified. In most
+all cases, existing files for a supported machine can be used as a starting
+point for the new machine.
+
+The first file is a script used to verify that a machine name is valid.
+It is located at \textsf{\$CCSMROOT/scripts/ccsm\_utils/Tools/check\_machine}.
+
+The next 5 files are new scripts to be located in the directory
+\textsf{\$CCSMROOT/scripts/ccsm\_utils/Machines/}.  These set up a number of the
+path names, batch commands, and archive commands needed.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+   \item \textsf{\textbf{\$CCSMROOT/scripts/ccsm\_utils/Machines/batch.*} (REQUIRED) contains the machine
+	specific commands needed to execute a batch or interactive job}
+   \item \textsf{\textbf{\$CCSMROOT/scripts/ccsm\_utils/Machines/env.*} (REQUIRED) declares the number of
+	processors for each component, a number of the default path names,
+	and a number of default run time flags}
+   \item \textsf{\textbf{\$CCSMROOT/scripts/ccsm\_utils/Machines/l\_archive.*} (OPTIONAL) contains the
+	machine specific commands to support long term archiving}
+   \item \textsf{\textbf{\$CCSMROOT/scripts/ccsm\_utils/Machines/modules.*} (OPTIONAL) contains the
+	machine specific commands needed to declare modules}
+   \item \textsf{\textbf{\$CCSMROOT/scripts/ccsm\_utils/Machines/run.*} (REQUIRED) contains the commands
+	necessary to execute CCSM3 in the batch or interactive job}
+\end{itemize}
+
+\noindent There is a naming convention associated with these files.  The
+file suffixes contain the type of machine (ibm, sgi, linux, etc) and
+then the machine name. For example, the files for the machine bluesky are
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+   \item \textsf{\textbf{batch.ibm.bluesky}}
+   \item \textsf{\textbf{env.ibm.bluesky}}
+   \item \textsf{\textbf{l\_archive.ibm.bluesky}}
+   \item \textsf{\textbf{run.ibm.bluesky}}
+\end{itemize}
+
+\noindent Note there is no modules.ibm.bluesky file. It is not needed for
+bluesky.
+
+The seventh file that might need to be modified is in the \textsf{\$CCSMROOT/models/bld}
+directory. For each machine type there is a Macros files containing the architecture
+and machine
+specific build information including special compiler options, include pathnames,
+etc. For name of the file used for bluesky is Macros.AIX. Machine name specific
+information may be ifdef'd in this file. These files eliminate the need to modify any of the
+Makefile's used by CCSM3.
+
+The following process is recommended for
+creating scripts for a new machine.  For demonstration, a concrete
+example is presented below where the new machine is an IBM power4
+named mypower4.
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item 
+   edit \textsf{\$CCSMROOT/ccsm\_utils/Tools/check\_machine} and add 
+   the new machine name to the list named ``resok''.  \newline
+   For example, add mypower4 to the list.
+\item 
+   cd \textsf{\$CCSMROOT/scripts/ccsm\_utils/Machines/} and copy a set of machine specific
+   files from a supported machine (whatever machine is ``closest'') to
+   files for the new machine. Use ``ls *\$MACH*'' to list machine
+   specific files.  For example,
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+    \item cd \textsf{\$CCSMROOT/scripts/ccsm\_utils/Machines/}
+    \item ls *bluesky*
+    \item cp \textsf{env.ibm.bluesky} \textsf{env.ibm.mypower4}
+    \item cp \textsf{run.ibm.bluesky} \textsf{run.ibm.mypower4}
+    \item cp \textsf{batch.ibm.bluesky} \textsf{batch.ibm.mypower4}
+    \item cp \textsf{l\_archive.ibm.bluesky} \textsf{l\_archive.ibm.mypower4 (if needed)}
+  \end{itemize}
+\item {\bf START ITERATION} 
+  \begin{itemize}\setlength{\parskip}{-0.1cm}
+     \item 
+      edit the appropriate \textsf{Macros.*} file in \textsf{\$CCSMROOT/models/bld} to modify default 
+      compilation settings
+     \item 
+      edit the three or four new *mypower4 files as needed.  At the very least, 
+     \begin{itemize}\setlength{\parskip}{-0.1cm}
+        \item 
+         edit the ``set mach = `` parameter in 
+         \textsf{batch.ibm.mypower4} and \textsf{l\_archive.ibm.mypower4}  
+         \item
+         edit \textsl{\$EXEROOT}, \textsl{\$DIN\_LOC\_ROOT}, \textsl{\$DOUT\_S\_ROOT}, 
+         \textsl{\$ARCH}, \textsl{\$OS}, \textsl{\$SITE}, and \textsl{\$BATCH} in 
+         \textsf{env.ibm.mypower4}
+         \item
+         edit the queue parameters in the \textsf{l\_archive.ibm.mypower4} and
+         \textsf{batch.ibm.mypower4}. 
+         \item
+         edit the \verb="run the model"= section of \textsf{run.ibm.mypower4} if needed
+     \end{itemize}
+     \item cd \textsf{\$CCSMROOT/scripts}
+     \item
+      run \textsf{\textbf{./create\_newcase -case \$CASEROOT -mach mypower4}} 
+     \item
+      cd \textsf{\$CASEROOT/}
+     \item
+      run \textsf{\textbf{./configure -mach mypower4}}
+     \item 
+      review the generated scripts and 
+      try building and running the model on the new machine
+     \item
+      if further modifications are required, type \textsf{\textbf{./configure -cleanmach mypower4}}
+  \end{itemize}
+\item return to {\bf START ITERATION} above as needed.
+\item run appropriate pre-configure tests (see \ref{sec_testing}) to validate that
+   CCSM3 behaves as expected on the new machine
+\end{itemize}
+
+The \textsf{*.l\_archive} file is not absolutely required.  Automated
+long-term archiving of data will simply not be accomplished without
+it.  It's likely that for an initial port, the l\_archive is not
+needed. However, it is recommended for production runs.
+
+\subsection {Modifying CCSM source code}
+\label{subsec_modify_source}
+
+There are a number of ways CCSM3 source code can be modified.  Source
+code can be modified directly in in the appropriate
+\textsf{\$CCSMROOT/ccsm3/models/} component subdirectory.
+Alternatively, user-modified code can be placed in the appropriate
+\textsf{\$CASEROOT/SourceMods/} component sub-directory.
+
+The CCSM build process uses a search path to find files and then
+builds dependencies automatically.  The \textsf{\$CASEROOT/SourceMods/src.*}
+directories are always searched first for source files. These
+directories are provided as empty directories in \textsf{\$CASEROOT/SourceMods/} by default.
+By using the \textsf{SourceMods/src.*} directories for user-modified code, the
+user has the ability to use a shared source code area (for the
+untarred CCSM3 source distribution) but have locally modified code.
+
+To use the \textsf{\$CASEROOT/SourceMods/src.*} directory, the user should copy
+over the relevant files into the \textsf{SourceMods/src.*/} directory for the
+required component(s) before the build script is invoked, make sure
+\textsl{\$SETBLD} is TRUE in \textsf{env\_run}, then build and run the case.
+
+\subsection {Modifying input datasets}
+\label{subsec_user_created_data}
+
+If the user wishes to use a subset of their own input datasets rather
+than those provided in \textsf{\$DIN\_LOC\_ROOT/inputdata/}, they
+should do the following (as an example we assume that the user would
+like to replace the cam dataset 
+
+\begin{verbatim}
+       AerosolMass_V_64x128_clim_c031022.nc  with  mydataset_64x128_clim_c040909.nc
+\end{verbatim}
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+  \item untar \textsf{ccsm3.0.inputdata\_user.tar} in a directory parallel to 
+        where the \textsf{\$DIN\_LOC\_ROOT/inputdata/} directory is located
+  \item place \textsf{mydataset\_64x128\_clim\_c040909.nc} in \newline
+        \textsf{\$DIN\_LOC\_ROOT\_USER/inputdata\_user/atm/cam2/rad/mydataset\_64x128\_clim\_c040909.nc}
+  \item cd \textsf{\$CCSMROOT/ccsm3/scripts/}
+  \item run \textsf{\textbf{./create\_newcase}} 
+  \item cd \textsf{\$CASEROOT/}
+  \item run \textsf{\textbf{./configure}} 
+  \item edit \textsf{env\_mach.\$MACH} and set \textsl{\$DIN\_LOC\_ROOT\_USER}
+        to point to the root directory containing \textsf{inputdata\_user/}.
+  \item edit \textsf{\textbf{Builnml\_Prestage/cam.buildnml\_prestage.csh}} and
+        replace \newline
+        set aeroptics = AerosolMass\_V\_64x128\_clim\_c031022.nc \newline
+        with \newline
+        set aeroptics = mydataset\_64x128\_clim\_c040909.nc 
+  \item interactively execute \textsf{\textbf{./\$CASE.\$MACH.build}}     
+  \item submit \textsf{\textbf{./\$CASE.\$MACH.run}}
+\end{itemize}
+
+
+

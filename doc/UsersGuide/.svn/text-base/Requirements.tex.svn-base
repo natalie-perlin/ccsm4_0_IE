@@ -1,0 +1,125 @@
+\newpage \section{Requirements}
+
+\subsection {Software Requirements}
+
+The following tools and libraries are required in order to
+build and run the CCSM3.0 model:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item Compilers: Fortran 90, C 
+\item Tools: gunzip, gmake, Perl5 or higher
+\item Libraries: MPI, netCDF 
+\end{itemize}
+
+The above compilers, libraries and tools do not accompany this
+release. It is the user's responsibility to download them, install
+them, and if necessary modify their search path to include them.
+
+\subsection{Supported Machines}
+
+The following machines and corresponding platforms are supported at
+one of three different support levels in CCSM3.0 (denoted by
+RL). 
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item RL=1 corresponds to machines where climate
+validations have been performed. 
+\item RL=2 corresponds to machines that have passed the
+CCSM restart test for the fully active component set (see
+\ref{sec_testing}).
+\item RL=3 corresponds to machines where the CCSM has been
+built successfully but where the resulting model may or may not have
+been run successfully, and where if the model ran, restart validation
+may or may not have been successful.
+\item
+RL=4 implies that this machine may be supported sometime in
+the future.
+\end{itemize}
+
+\smallskip
+
+\begin{longtable}{|l|l|l|l|l|l|l|} 
+\caption{\label{table_machines} CCSM3 Supported Machines/Platforms} \\
+\hline
+\endhead
+\hline
+{\bf Machine}& {\bf Description}   & {\bf OS}  & {\bf Compiler} & {\bf Network} & {\bf Queue Software} & {\bf RL} \\ \hline
+bluesky      &  IBM Pow4  8-way  & AIX       & IBM XL     & IBM           & Load Leveler   & 1 \\ \hline
+bluesky32    &  IBM Pow4 32-way  & AIX       & IBM XL     & IBM           & Load Leveler   & 1 \\ \hline
+blackforest  &  IBM Pow3  4-way  & AIX       & IBM XL     & IBM           & Load Leveler   & 1 \\ \hline
+cheetah      &  IBM Pow4  8-way  & AIX       & IBM XL     & IBM           & Load Leveler   & 1 \\ \hline
+cheetah32    &  IBM Pow4 32-way  & AIX       & IBM XL     & IBM           & Load Leveler   & 1 \\ \hline
+seaborg      &  IBM Pow3 16-way  & AIX       & IBM XL     & IBM           & Load Leveler   & 1 \\ \hline
+chinook      &  SGI              & IRIX64    & MIPS       & NumaLink      & NQS            & 2 \\ \hline
+jazz         &  Intel Xeon       & Linux     & PGI        & Myrinet       & PBS            & 2 \\ \hline
+anchorage    &  Intel Xeon       & Linux     & PGI        & Gbit Ethernet & SPBS           & 3 \\ \hline
+bangkok      &  Intel Xeon       & Linux     & PGI        & Gbit Ethernet & SPBS           & 3 \\ \hline
+lemieux      &  Alpha            & OSF1      & Compaq     & Myrinet       & PBS            & 3 \\ \hline
+moon         &  NEC Earth Sim    & NEC       & NEC        & NEC           & PBS            & 3 \\ \hline
+phoenix      &  Cray X1          & Unicos/mp & Cray       & CrayLink      & PBS            & 4 \\ \hline
+calgory      &  Intel Xeon       & Linux     & PGI        & InfiniBand    & SPBS           & 4 \\ \hline
+rex          &  AMD Opteron      & Linux     & PGI        & Myrinet       & PBS            & 4 \\ \hline
+lightning    &  AMD Opteron      & Linux     & PGI        & Myrinet       & LSF            & 4 \\ \hline
+\end{longtable}
+
+\subsection{Memory, disk space and simulation time limitations}
+
+Users have numerous options for customizing the CCSM3.0 to suit
+their own research interests: various combinations of active, data, and dead components,
+seven possible resolutions, and multiple combinations of platforms,
+compilers, and operating systems.  This flexibility provides obvious
+benefits to researchers, but also presents a challenge when trying
+to quantify requirements such as memory, disk space, and simulation
+times.
+ 
+For this reason, detailed documentation of such requirements is
+beyond the scope of this document.  In the future, we plan to provide
+detailed requirements information from the CCSM web page.  Until then,
+the following summary of the requirements from a typical T42\_gx1v3 CCSM3.0
+model run at NCAR on the IBM machine "bluesky"
+may provide the user with a general idea of model requirements:
+ 
+ 
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item Run Length: one model year
+\item Resolution: T42\_gx1v3
+\item History-File Volume: 6.5 Gbytes/model year
+\item Restart-File Volume: 0.9 Gbytes/model year
+\item Total CPUs: 104 
+\item Simulation Years/Day: 7.5
+\item GAUs/Simulation Year: 85, regular queue
+\end{itemize}
+ 
+
+\subsection{NCAR specific considerations}
+\noindent
+Supercomputing at NCAR has undergone significant changes since the last 
+release of the CCSM. This section will summarize some of those changes. For
+the most up-to-date information, visit the following web site (gatekeeper
+password required):
+
+\smallskip
+\indent \textbf {\htmladdnormallink{www.scd.ucar.edu/docs/access/internal/security.html}
+{http://ww.scd.ucar.edu/docs/access/internal/security.html}}
+\smallskip
+
+\subsubsection{Roy and the firewall}
+\noindent
+NCAR's supercomputers are now located behind a firewall. To login, it is
+necessary to first logon to roy.scd.ucar.edu using the gatekeeper password,
+and a one-time password generated by the user's CRYPTOCard. After logging in,
+a prompt will appear. The user must then enter the name of the machine
+to transfer to (e.g. dave) and enter the unique password for that machine. 
+Passwords on the individual supercomputers will expire every 90 days. 
+
+\subsubsection{Fileserver}
+\noindent
+The NFS mounted fileserver /fs not longer exists inside the firewall. A new
+fileserver /fis has been created for use inside the firewall. Please see
+the web site above for recent changes to this configuration.
+
+\subsubsection{{\textsf \bf sftp,scp,ssh}}
+\noindent
+Only the secure versions of {\textsf \bf ftp}, {\textsf \bf cp} and secure 
+shell are allowed. All other commands have been disabled. 
+

@@ -1,0 +1,64 @@
+#! /bin/tcsh
+
+# -------------------------------------------------------------------------
+# Environment variables for longer term output storage - edit anytime during run
+# -------------------------------------------------------------------------
+
+ setenv DOUT_L_MSNAME       `echo $CCSMUSER | tr '[a-z]' '[A-Z]'`
+ setenv DOUT_L_MSPWD        $DOUT_L_MSNAME
+ setenv DOUT_L_MSRPD        3650
+ setenv DOUT_L_MSPRJ        00000000
+
+# -------------------------------------------------------------------------
+# Build and runtime environment variables - edit before the initial build
+# -------------------------------------------------------------------------
+ limit stacksize unlimited
+ limit datasize  unlimited
+
+ setenv OMP_STACKSIZE 32000K
+ setenv MP_LABELIO yes
+
+# MPI Environment
+ setenv MP_INFOLEVEL                   2
+ setenv MP_SHARED_MEMORY             yes
+ setenv MP_EUILIB                    us
+ setenv MP_MPILIB                    mpt
+ setenv MP_STDOUTMODE                unordered
+ setenv MP_EAGER_LIMIT               0
+ setenv MP_RC_USE_LMC                yes
+ setenv MP_EUIDEVELOP                min
+#
+#
+
+# -------------------------------------------------------------------------
+# Cheyenne build specific settings
+# -------------------------------------------------------------------------
+
+source  /etc/profile.d/modules.csh
+
+module purge
+
+module load intel/17.0.1
+module load ncarenv/1.0
+module load mkl
+module load ncarcompilers/0.4.1
+module load mpt/2.15f
+if( $MP_MPILIB == "mpi-serial" ) then
+  module load netcdf/4.4.1.1
+else
+  module load netcdf-mpi/4.4.1.1
+  module load pnetcdf/1.8.0
+endif
+
+##setenv ESMFMKFILE /glade/u/home/abozec/ESMF-INSTALLS/ESMF_7_1_0_b10-Intel16.0.0-NetCDF4.3.0-Pnetcdf/lib/esmf.mk
+##setenv ESMFMKFILE /glade/u/home/abozec/ESMF-INSTALLS/ESMF_7_1_0_b10-Intel17.0.1-NetCDF4.4.1-Pnetcdf/lib/esmf.mk
+
+# -------------------------------------------------------------------------
+# Build and runtime environment variables - edit before the initial build
+# -------------------------------------------------------------------------
+
+setenv OMP_STACKSIZE 512M
+setenv NETCDF_PATH $NETCDF
+setenv PNETCDF_PATH $PNETCDF
+
+

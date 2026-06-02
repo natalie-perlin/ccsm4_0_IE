@@ -1,0 +1,83 @@
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen
+END
+types.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/types.f90
+END
+calcfull.f90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/calcfull.f90
+END
+calcclim.f90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/calcclim.f90
+END
+setup_outfile.f90
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/setup_outfile.f90
+END
+output_dateinfo.f90
+K 25
+svn:wc:ra_dav:version-url
+V 117
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/output_dateinfo.f90
+END
+prec.f90
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/prec.f90
+END
+solver.f90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/solver.f90
+END
+driver.f90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/driver.f90
+END
+wrap_nf.f90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/wrap_nf.f90
+END
+bcgen.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/bcgen.f90
+END
+namelist
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/namelist
+END
+types.inc
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/types.inc
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/bcgen/Makefile
+END

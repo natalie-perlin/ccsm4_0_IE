@@ -1,0 +1,101 @@
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops
+END
+license
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/license
+END
+stdout.expected
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/stdout.expected
+END
+congvec.expected
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/congvec.expected
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/README
+END
+test_isccp_cloud_types.f
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/test_isccp_cloud_types.f
+END
+test_isccp_cloud_types.ksh
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/test_isccp_cloud_types.ksh
+END
+isccp_cloud_types.f
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/isccp_cloud_types.f
+END
+rcsid
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/rcsid
+END
+input.data
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/input.data
+END
+test_congvec.f
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/test_congvec.f
+END
+test_congvec.ksh
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/test_congvec.ksh
+END
+congvec.f
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/congvec.f
+END
+input.data.halved
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/input.data.halved
+END
+icarus.f
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/icarus.f
+END
+scops.f
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/scops.f
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/!svn/ver/24385/cosp/trunk_tags/cosp_v1_3_100813/icarus-scops/Makefile
+END

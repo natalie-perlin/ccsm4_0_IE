@@ -1,0 +1,53 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/docn7/trunk_tags/docn7_090907/bld
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:29:30.536478Z
+18182
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+docn.cpl7.template
+file
+
+
+
+
+2011-11-03T17:50:10.000000Z
+c8fc4d5f48b8fb0a6e66dfaab5fcf4c2
+2009-09-07T19:29:30.536478Z
+18182
+tcraig
+has-props
+
+docn.template.streams.xml
+file
+
+
+
+
+2011-11-03T17:50:10.000000Z
+85add0e8af05dbf6e89af07340a964e4
+2009-03-20T20:28:36.876148Z
+15142
+mvertens
+

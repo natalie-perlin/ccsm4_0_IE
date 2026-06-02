@@ -1,0 +1,185 @@
+K 25
+svn:wc:ra_dav:version-url
+V 50
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct
+END
+m_SparseMatrixToMaps.F90
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SparseMatrixToMaps.F90
+END
+m_SpatialIntegralV.F90
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SpatialIntegralV.F90
+END
+m_SparseMatrixDecomp.F90
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SparseMatrixDecomp.F90
+END
+m_MatAttrVectMul.F90
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_MatAttrVectMul.F90
+END
+m_GlobalToLocal.F90
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_GlobalToLocal.F90
+END
+m_AccumulatorComms.F90
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_AccumulatorComms.F90
+END
+m_Accumulator.F90
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_Accumulator.F90
+END
+m_Router.F90
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_Router.F90
+END
+m_SparseMatrixComms.F90
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SparseMatrixComms.F90
+END
+m_GeneralGridComms.F90
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_GeneralGridComms.F90
+END
+m_SparseMatrix.F90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SparseMatrix.F90
+END
+m_GeneralGrid.F90
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_GeneralGrid.F90
+END
+m_SpatialIntegral.F90
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SpatialIntegral.F90
+END
+m_AttrVectReduce.F90
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_AttrVectReduce.F90
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/README
+END
+m_Transfer.F90
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_Transfer.F90
+END
+m_SparseMatrixPlus.F90
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_SparseMatrixPlus.F90
+END
+m_Rearranger.F90
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_Rearranger.F90
+END
+m_Navigator.F90
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_Navigator.F90
+END
+m_AttrVectComms.F90
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_AttrVectComms.F90
+END
+m_MCTWorld.F90
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_MCTWorld.F90
+END
+m_GlobalSegMapComms.F90
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_GlobalSegMapComms.F90
+END
+m_AttrVect.F90
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_AttrVect.F90
+END
+m_GlobalSegMap.F90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_GlobalSegMap.F90
+END
+m_GlobalMap.F90
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_GlobalMap.F90
+END
+m_Merge.F90
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_Merge.F90
+END
+m_ConvertMaps.F90
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_ConvertMaps.F90
+END
+m_ExchangeMaps.F90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/m_ExchangeMaps.F90
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/Makefile
+END
+.cvsignore
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/!svn/ver/15035/mct/trunk_tags/MCT2_6_0_090317/mct/.cvsignore
+END

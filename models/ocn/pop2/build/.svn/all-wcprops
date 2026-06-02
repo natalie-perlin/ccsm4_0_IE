@@ -1,0 +1,71 @@
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build
+END
+sgialtix_mpi.gnu
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/sgialtix_mpi.gnu
+END
+linuxabsoft_serial.gnu
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/linuxabsoft_serial.gnu
+END
+GNUmakefile
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/GNUmakefile
+END
+depends.mk
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/depends.mk
+END
+mac_ppc_absoft.gnu
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/mac_ppc_absoft.gnu
+END
+fdepends.awk
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/fdepends.awk
+END
+linuxg95_serial.gnu
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/linuxg95_serial.gnu
+END
+preprocess.mk
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/preprocess.mk
+END
+sgialtix_serial.gnu
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/sgialtix_serial.gnu
+END
+README.mac
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/README.mac
+END
+compile.mk
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/build/compile.mk
+END

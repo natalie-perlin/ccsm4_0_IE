@@ -1,0 +1,9 @@
+K 10
+svn:ignore
+V 49
+td.*.log
+td.*.status
+test_driver_*.sh
+test_dr.o*
+
+END

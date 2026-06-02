@@ -1,0 +1,38 @@
+doc                             https://svn-ccsm-models.cgd.ucar.edu/doc/trunk_tags/doc_060127
+
+scripts                         https://svn-ccsm-models.cgd.ucar.edu/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811
+
+models/drv/seq_mct              https://svn-ccsm-models.cgd.ucar.edu/drv/seq_mct/branch_tags/a38hr_tags/a38hr12_drvseq2_0_33
+
+models/csm_share                https://svn-ccsm-models.cgd.ucar.edu/csm_share/trunk_tags/share3_091026 
+
+models/atm/cam                  https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam      
+models/ocn/dom                  https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/ocn/dom      
+models/utils/pilgrim            https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta02_cam3_6_75/models/utils/pilgrim
+
+models/lnd/clm                  https://svn-ccsm-models.cgd.ucar.edu/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm
+
+models/ice/cice                 https://svn-ccsm-models.cgd.ucar.edu/cice/branch_tags/hrpeta_tags/hrpeta15_cice4_0_20091104
+
+models/ocn/pop2/                https://svn-ccsm-models.cgd.ucar.edu/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43
+
+models/atm/datm7                https://svn-ccsm-models.cgd.ucar.edu/datm7/trunk_tags/datm7_090915
+models/lnd/dlnd7                https://svn-ccsm-models.cgd.ucar.edu/dlnd7/trunk_tags/dlnd7_090915
+models/ice/dice7                https://svn-ccsm-models.cgd.ucar.edu/dice7/trunk_tags/dice7_090907
+models/ocn/docn7                https://svn-ccsm-models.cgd.ucar.edu/docn7/trunk_tags/docn7_090907
+
+models/atm/xatm                 https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xatm
+models/lnd/xlnd                 https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xlnd
+models/ice/xice                 https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xice
+models/ocn/xocn                 https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xocn
+models/dead_share               https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/dead_share
+
+models/atm/satm                 https://svn-ccsm-models.cgd.ucar.edu/stubs/trunk_tags/stubs1_2_01/satm
+models/lnd/slnd                 https://svn-ccsm-models.cgd.ucar.edu/stubs/trunk_tags/stubs1_2_01/slnd
+models/ice/sice                 https://svn-ccsm-models.cgd.ucar.edu/stubs/trunk_tags/stubs1_2_01/sice
+models/ocn/socn                 https://svn-ccsm-models.cgd.ucar.edu/stubs/trunk_tags/stubs1_2_01/socn
+
+models/utils/timing             https://svn-ccsm-models.cgd.ucar.edu/timing/branch_tags/a38hr_tags/hr02_timing_090929
+models/utils/esmf_wrf_timemgr   https://svn-ccsm-models.cgd.ucar.edu/esmf_wrf_timemgr/trunk_tags/esmf_wrf_timemgr_080717
+models/utils/mct                https://svn-ccsm-models.cgd.ucar.edu/mct/trunk_tags/MCT2_6_0_090317
+models/utils/pio                http://parallelio.googlecode.com/svn/trunk_tags/pio1_0_15/pio

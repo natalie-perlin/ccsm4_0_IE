@@ -1,0 +1,20 @@
+models/lnd/clm/tools/ncl_scripts					Mar/13/2008
+
+CLM NCL script tools for analysis of CLM history files -- or for creation or
+modification of CLM input files.
+
+In order to make these scripts work in the testing framework the following must
+be done.
+
+1.) Respond to CSMDATA and CLM_ROOT as needed.
+2.) Print a line with "success" after the work is completed.
+	
+Scripts available:
+
+ndepregrid.ncl -------------- Regrid the Nitrogen deposition datasets to a different resolution.
+                              Uses bi-linear interpolation.
+
+convertUrbanOffline2Seq.ncl - Converts urban offline datasets for Mexicocity and Vancouver to seq-ccsm format
+                              needed for datm7.
+
+

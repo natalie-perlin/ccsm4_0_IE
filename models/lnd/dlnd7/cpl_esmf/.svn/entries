@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/dlnd7/trunk_tags/dlnd7_090915/cpl_esmf
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:34:00.146086Z
+18186
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+lnd_comp_esmf.F90
+file
+
+
+
+
+2011-11-03T17:49:54.000000Z
+d3beed9e60f0b8287078e2a369267949
+2009-09-02T17:25:55.188650Z
+18084
+fei.liu@gmail.com
+
+lnd_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:49:54.000000Z
+00a0a6da95bc8e4f263edac931911c8e
+2009-09-07T19:34:00.146086Z
+18186
+tcraig
+

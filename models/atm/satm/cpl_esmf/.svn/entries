@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/stubs/trunk_tags/stubs1_2_01/satm/cpl_esmf
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:39:22.856960Z
+18190
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+atm_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:50:52.000000Z
+f54da424b41f7fd8e9df69861f447a81
+2009-09-07T19:39:22.856960Z
+18190
+tcraig
+
+atm_comp_esmf.F90
+file
+
+
+
+
+2011-11-03T17:50:52.000000Z
+da1403b6742ab8f6cd6b4bed70e4cb17
+2009-09-07T19:39:22.856960Z
+18190
+tcraig
+

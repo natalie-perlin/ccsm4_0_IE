@@ -1,0 +1,568 @@
+./ice/cice/bld/.svn/text-base/configure.svn-base:371:my $cice_cppdefs = " -DCCSMCOUPLED -Dcoupled -Dncdf -DNCAT=$ncat -DNXGLOB=$nlon -DNYGLOB=$nlat -DNTR_AERO=$ntr_aero";
+./ice/cice/bld/configure:371:my $cice_cppdefs = " -DCCSMCOUPLED -Dcoupled -Dncdf -DNCAT=$ncat -DNXGLOB=$nlon -DNYGLOB=$nlat -DNTR_AERO=$ntr_aero";
+./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:980:       - if CCSMCOUPLED is defined then the following are no longer set by the 
+./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:987:       - if CCSMCOUPLED is defined then tracers for iage, pond and
+./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:1477:One-line Summary: added -DCCSMCOUPLED to cpp defs in cice.cpl7.template
+./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:1512:One-line Summary: removed SEQ_MCT and added CCSMCOUPLED
+./ice/cice/docs/ChangeLog:980:       - if CCSMCOUPLED is defined then the following are no longer set by the 
+./ice/cice/docs/ChangeLog:987:       - if CCSMCOUPLED is defined then tracers for iage, pond and
+./ice/cice/docs/ChangeLog:1477:One-line Summary: added -DCCSMCOUPLED to cpp defs in cice.cpl7.template
+./ice/cice/docs/ChangeLog:1512:One-line Summary: removed SEQ_MCT and added CCSMCOUPLED
+./ice/cice/src/drivers/cice4/.svn/text-base/ice_history_write.F90.svn-base:458:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cice4/.svn/text-base/ice_history_write.F90.svn-base:824:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cice4/.svn/text-base/ice_restart.F90.svn-base:49:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./ice/cice/src/drivers/cice4/.svn/text-base/ice_restart.F90.svn-base:54:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./ice/cice/src/drivers/cice4/ice_history_write.F90:458:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cice4/ice_history_write.F90:824:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cice4/ice_restart.F90:49:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./ice/cice/src/drivers/cice4/ice_restart.F90:54:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_history_write.F90.svn-base:428:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_history_write.F90.svn-base:722:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_restart.F90.svn-base:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_restart.F90.svn-base:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./ice/cice/src/drivers/cpl_share/ice_history_write.F90:428:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cpl_share/ice_history_write.F90:722:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cpl_share/ice_restart.F90:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./ice/cice/src/drivers/cpl_share/ice_restart.F90:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./ice/cice/src/drivers/cpl_share/ice_restart.F90.orig:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./ice/cice/src/drivers/cpl_share/ice_restart.F90.orig:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./ice/cice/src/drivers/cpl_share/ice_history_write.F90.orig:428:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cpl_share/ice_history_write.F90.orig:722:#ifdef CCSMCOUPLED
+./ice/cice/src/drivers/cpl_share/ice_restart.F90.17Mar14:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./ice/cice/src/drivers/cpl_share/ice_restart.F90.17Mar14:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./ice/cice/src/mpi/.svn/text-base/ice_exit.F90.svn-base:55:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/.svn/text-base/ice_exit.F90.svn-base:70:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:67:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:195:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:207:#ifndef CCSMCOUPLED
+./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:214:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/ice_exit.F90:55:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/ice_exit.F90:70:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/ice_timers.F90:67:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/ice_timers.F90:195:#ifdef CCSMCOUPLED
+./ice/cice/src/mpi/ice_timers.F90:207:#ifndef CCSMCOUPLED
+./ice/cice/src/mpi/ice_timers.F90:214:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_calendar.F90.svn-base:143:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_calendar.F90.svn-base:277:#ifndef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_diagnostics.F90.svn-base:133:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_diagnostics.F90.svn-base:786:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_diagnostics.F90.svn-base:813:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_domain.F90.svn-base:234:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:35:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:114:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:191:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:274:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:310:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:333:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_grid.F90.svn-base:341:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_grid.F90.svn-base:922:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:120:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:175:#ifndef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:260:#ifndef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:328:#ifdef CCSMCOUPLED
+./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:329:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:347:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./ice/cice/src/source/.svn/text-base/ice_orbital.F90.svn-base:145:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_calendar.F90:143:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_calendar.F90:277:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_diagnostics.F90:133:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_diagnostics.F90:786:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_diagnostics.F90:813:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_domain.F90:234:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_fileunits.F90:35:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_fileunits.F90:114:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_fileunits.F90:191:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_fileunits.F90:274:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_fileunits.F90:310:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_fileunits.F90:333:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_grid.F90:341:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_grid.F90:922:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90:120:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90:175:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90:260:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90:328:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90:329:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./ice/cice/src/source/ice_init.F90:347:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./ice/cice/src/source/ice_orbital.F90:145:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.6Mar14:120:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.6Mar14:175:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.6Mar14:260:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.6Mar14:329:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.6Mar14:330:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./ice/cice/src/source/ice_init.F90.6Mar14:348:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./ice/cice/src/source/ice_init.F90.orig:120:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.orig:175:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.orig:260:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.orig:328:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.orig:329:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./ice/cice/src/source/ice_init.F90.orig:347:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./ice/cice/src/source/ice_init.F90.10Mar14:120:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.10Mar14:175:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.10Mar14:260:#ifndef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.10Mar14:335:#ifdef CCSMCOUPLED
+./ice/cice/src/source/ice_init.F90.10Mar14:336:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./ice/cice/src/source/ice_init.F90.10Mar14:354:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./ocn/pop2/.svn/text-base/ChangeLog.svn-base:226:                  diagnostics.F90 code; change coupled to CCSMCOUPLED in forcing_coupled.F90;
+./ocn/pop2/.svn/text-base/ChangeLog.svn-base:293:M      source/time_management.F90  (njn01 -- added CCSMCOUPLED option for shr_sys_flush)
+./ocn/pop2/.svn/text-base/ChangeLog.svn-base:315:        *  replaced #ifdef coupled with #ifdef CCSMCOUPLED 
+./ocn/pop2/bld/.svn/text-base/pop2.cpl7.template.svn-base:173:gmake complib -j \$GMAKE_J MODEL=pop2 COMPLIB=\$LIBROOT/libocn.a MACFILE=\$CASEROOT/Macros.\$MACH USER_CPPDEFS="-Dcoupled -DCCSMCOUPLED -DBLCKX=\$BLCKX -DBLCKY=\$BLCKY -DMXBLCKS=\$MXBLCKS" -f \$BLDROOT/Makefile || exit 2
+./ocn/pop2/bld/pop2.cpl7.template:173:gmake complib -j \$GMAKE_J MODEL=pop2 COMPLIB=\$LIBROOT/libocn.a MACFILE=\$CASEROOT/Macros.\$MACH USER_CPPDEFS="-Dcoupled -DCCSMCOUPLED -DBLCKX=\$BLCKX -DBLCKY=\$BLCKY -DMXBLCKS=\$MXBLCKS" -f \$BLDROOT/Makefile || exit 2
+./ocn/pop2/ChangeLog:226:                  diagnostics.F90 code; change coupled to CCSMCOUPLED in forcing_coupled.F90;
+./ocn/pop2/ChangeLog:293:M      source/time_management.F90  (njn01 -- added CCSMCOUPLED option for shr_sys_flush)
+./ocn/pop2/ChangeLog:315:        *  replaced #ifdef coupled with #ifdef CCSMCOUPLED 
+./ocn/pop2/drivers/ccsm_cpl7/.svn/text-base/ocn_comp_mct.F90.svn-base:1405:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/ccsm_cpl7/ocn_comp_mct.F90:1405:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:22:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:77:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:263:#if CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:281:#if CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:349:#if CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:405:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:615:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:665:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:698:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:973:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1007:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1232:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1273:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1314:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1341:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:22:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:77:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:263:#if CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:281:#if CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:349:#if CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:405:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:615:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:665:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:698:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:973:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1007:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1232:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1273:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1314:#ifdef CCSMCOUPLED
+./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1341:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:26:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:111:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:230:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:269:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:310:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/POP_CommMod.F90:26:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/POP_CommMod.F90:111:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/POP_CommMod.F90:230:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/POP_CommMod.F90:269:#ifdef CCSMCOUPLED
+./ocn/pop2/mpi/POP_CommMod.F90:310:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:27:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:100:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:227:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:252:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:275:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/POP_CommMod.F90:27:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/POP_CommMod.F90:100:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/POP_CommMod.F90:227:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/POP_CommMod.F90:252:#ifdef CCSMCOUPLED
+./ocn/pop2/serial/POP_CommMod.F90:275:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/constants.F90.svn-base:18:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/constants.F90.svn-base:193:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/constants.F90.svn-base:263:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:40:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:1838:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:2103:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:2692:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/exit_mod.F90.svn-base:95:#ifndef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/exit_mod.F90.svn-base:115:#ifndef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:72:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:371:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:487:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:634:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:861:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:956:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:1076:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:1259:#if CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:82:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:199:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:575:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:694:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:820:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:925:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:961:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:991:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1016:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1044:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1074:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1126:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1192:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1277:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1285:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1291:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1443:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1546:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1838:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/io_types.F90.svn-base:28:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:25:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:102:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:196:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:223:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:41:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:151:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:219:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:396:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/state_mod.F90.svn-base:40:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/state_mod.F90.svn-base:397:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/time_management.F90.svn-base:28:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/time_management.F90.svn-base:1277:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/time_management.F90.svn-base:1811:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:48:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:76:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:89:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:108:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:157:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:459:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:478:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:504:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:556:#ifdef CCSMCOUPLED
+./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:571:#ifdef CCSMCOUPLED
+./ocn/pop2/source/constants.F90:18:#ifdef CCSMCOUPLED
+./ocn/pop2/source/constants.F90:193:#ifdef CCSMCOUPLED
+./ocn/pop2/source/constants.F90:263:#ifdef CCSMCOUPLED
+./ocn/pop2/source/diagnostics.F90:40:#ifdef CCSMCOUPLED
+./ocn/pop2/source/diagnostics.F90:1838:#ifdef CCSMCOUPLED
+./ocn/pop2/source/diagnostics.F90:2103:#ifdef CCSMCOUPLED
+./ocn/pop2/source/diagnostics.F90:2692:#ifdef CCSMCOUPLED
+./ocn/pop2/source/exit_mod.F90:95:#ifndef CCSMCOUPLED
+./ocn/pop2/source/exit_mod.F90:115:#ifndef CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:72:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:371:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:487:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:634:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:861:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:956:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:1076:#if CCSMCOUPLED
+./ocn/pop2/source/forcing_coupled.F90:1259:#if CCSMCOUPLED
+./ocn/pop2/source/initial.F90:82:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:199:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:575:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:694:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:820:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:925:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:961:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:991:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1016:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1044:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1074:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1126:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1192:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1277:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1285:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1291:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1443:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1546:#ifdef CCSMCOUPLED
+./ocn/pop2/source/initial.F90:1838:#ifdef CCSMCOUPLED
+./ocn/pop2/source/io_types.F90:28:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_ConstantsMod.F90:25:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_ConstantsMod.F90:102:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_ConstantsMod.F90:196:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_ConstantsMod.F90:223:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_IOUnitsMod.F90:41:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_IOUnitsMod.F90:151:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_IOUnitsMod.F90:219:#ifdef CCSMCOUPLED
+./ocn/pop2/source/POP_IOUnitsMod.F90:396:#ifdef CCSMCOUPLED
+./ocn/pop2/source/state_mod.F90:40:#ifdef CCSMCOUPLED
+./ocn/pop2/source/state_mod.F90:397:#ifdef CCSMCOUPLED
+./ocn/pop2/source/time_management.F90:28:#ifdef CCSMCOUPLED
+./ocn/pop2/source/time_management.F90:1277:#ifdef CCSMCOUPLED
+./ocn/pop2/source/time_management.F90:1811:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:48:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:76:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:89:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:108:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:157:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:459:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:478:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:504:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:556:#ifdef CCSMCOUPLED
+./ocn/pop2/source/timers.F90:571:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:1:./ice/cice/bld/.svn/text-base/configure.svn-base:371:my $cice_cppdefs = " -DCCSMCOUPLED -Dcoupled -Dncdf -DNCAT=$ncat -DNXGLOB=$nlon -DNYGLOB=$nlat -DNTR_AERO=$ntr_aero";
+./CCSMCOUPLED.txt:2:./ice/cice/bld/configure:371:my $cice_cppdefs = " -DCCSMCOUPLED -Dcoupled -Dncdf -DNCAT=$ncat -DNXGLOB=$nlon -DNYGLOB=$nlat -DNTR_AERO=$ntr_aero";
+./CCSMCOUPLED.txt:3:./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:980:       - if CCSMCOUPLED is defined then the following are no longer set by the 
+./CCSMCOUPLED.txt:4:./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:987:       - if CCSMCOUPLED is defined then tracers for iage, pond and
+./CCSMCOUPLED.txt:5:./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:1477:One-line Summary: added -DCCSMCOUPLED to cpp defs in cice.cpl7.template
+./CCSMCOUPLED.txt:6:./ice/cice/docs/.svn/text-base/ChangeLog.svn-base:1512:One-line Summary: removed SEQ_MCT and added CCSMCOUPLED
+./CCSMCOUPLED.txt:7:./ice/cice/docs/ChangeLog:980:       - if CCSMCOUPLED is defined then the following are no longer set by the 
+./CCSMCOUPLED.txt:8:./ice/cice/docs/ChangeLog:987:       - if CCSMCOUPLED is defined then tracers for iage, pond and
+./CCSMCOUPLED.txt:9:./ice/cice/docs/ChangeLog:1477:One-line Summary: added -DCCSMCOUPLED to cpp defs in cice.cpl7.template
+./CCSMCOUPLED.txt:10:./ice/cice/docs/ChangeLog:1512:One-line Summary: removed SEQ_MCT and added CCSMCOUPLED
+./CCSMCOUPLED.txt:11:./ice/cice/src/drivers/cice4/.svn/text-base/ice_history_write.F90.svn-base:458:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:12:./ice/cice/src/drivers/cice4/.svn/text-base/ice_history_write.F90.svn-base:824:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:13:./ice/cice/src/drivers/cice4/.svn/text-base/ice_restart.F90.svn-base:49:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./CCSMCOUPLED.txt:14:./ice/cice/src/drivers/cice4/.svn/text-base/ice_restart.F90.svn-base:54:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./CCSMCOUPLED.txt:15:./ice/cice/src/drivers/cice4/ice_history_write.F90:458:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:16:./ice/cice/src/drivers/cice4/ice_history_write.F90:824:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:17:./ice/cice/src/drivers/cice4/ice_restart.F90:49:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./CCSMCOUPLED.txt:18:./ice/cice/src/drivers/cice4/ice_restart.F90:54:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./CCSMCOUPLED.txt:19:./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_history_write.F90.svn-base:428:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:20:./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_history_write.F90.svn-base:722:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:21:./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_restart.F90.svn-base:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./CCSMCOUPLED.txt:22:./ice/cice/src/drivers/cpl_share/.svn/text-base/ice_restart.F90.svn-base:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./CCSMCOUPLED.txt:23:./ice/cice/src/drivers/cpl_share/ice_history_write.F90:428:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:24:./ice/cice/src/drivers/cpl_share/ice_history_write.F90:722:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:25:./ice/cice/src/drivers/cpl_share/ice_restart.F90:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./CCSMCOUPLED.txt:26:./ice/cice/src/drivers/cpl_share/ice_restart.F90:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./CCSMCOUPLED.txt:27:./ice/cice/src/drivers/cpl_share/ice_restart.F90.orig:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./CCSMCOUPLED.txt:28:./ice/cice/src/drivers/cpl_share/ice_restart.F90.orig:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./CCSMCOUPLED.txt:29:./ice/cice/src/drivers/cpl_share/ice_history_write.F90.orig:428:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:30:./ice/cice/src/drivers/cpl_share/ice_history_write.F90.orig:722:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:31:./ice/cice/src/drivers/cpl_share/ice_restart.F90.17Mar14:63:         restart ! ONLY USED if CCSMCOUPLED is  not defined
+./CCSMCOUPLED.txt:32:./ice/cice/src/drivers/cpl_share/ice_restart.F90.17Mar14:68:         runtype           ! ONLY USED if CCSMCOUPLED is defined
+./CCSMCOUPLED.txt:33:./ice/cice/src/mpi/.svn/text-base/ice_exit.F90.svn-base:55:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:34:./ice/cice/src/mpi/.svn/text-base/ice_exit.F90.svn-base:70:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:35:./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:67:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:36:./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:195:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:37:./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:207:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:38:./ice/cice/src/mpi/.svn/text-base/ice_timers.F90.svn-base:214:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:39:./ice/cice/src/mpi/ice_exit.F90:55:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:40:./ice/cice/src/mpi/ice_exit.F90:70:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:41:./ice/cice/src/mpi/ice_timers.F90:67:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:42:./ice/cice/src/mpi/ice_timers.F90:195:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:43:./ice/cice/src/mpi/ice_timers.F90:207:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:44:./ice/cice/src/mpi/ice_timers.F90:214:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:45:./ice/cice/src/source/.svn/text-base/ice_calendar.F90.svn-base:143:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:46:./ice/cice/src/source/.svn/text-base/ice_calendar.F90.svn-base:277:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:47:./ice/cice/src/source/.svn/text-base/ice_diagnostics.F90.svn-base:133:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:48:./ice/cice/src/source/.svn/text-base/ice_diagnostics.F90.svn-base:786:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:49:./ice/cice/src/source/.svn/text-base/ice_diagnostics.F90.svn-base:813:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:50:./ice/cice/src/source/.svn/text-base/ice_domain.F90.svn-base:234:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:51:./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:35:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:52:./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:114:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:53:./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:191:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:54:./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:274:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:55:./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:310:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:56:./ice/cice/src/source/.svn/text-base/ice_fileunits.F90.svn-base:333:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:57:./ice/cice/src/source/.svn/text-base/ice_grid.F90.svn-base:341:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:58:./ice/cice/src/source/.svn/text-base/ice_grid.F90.svn-base:922:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:59:./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:120:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:60:./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:175:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:61:./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:260:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:62:./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:328:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:63:./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:329:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./CCSMCOUPLED.txt:64:./ice/cice/src/source/.svn/text-base/ice_init.F90.svn-base:347:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./CCSMCOUPLED.txt:65:./ice/cice/src/source/.svn/text-base/ice_orbital.F90.svn-base:145:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:66:./ice/cice/src/source/ice_calendar.F90:143:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:67:./ice/cice/src/source/ice_calendar.F90:277:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:68:./ice/cice/src/source/ice_diagnostics.F90:133:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:69:./ice/cice/src/source/ice_diagnostics.F90:786:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:70:./ice/cice/src/source/ice_diagnostics.F90:813:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:71:./ice/cice/src/source/ice_domain.F90:234:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:72:./ice/cice/src/source/ice_fileunits.F90:35:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:73:./ice/cice/src/source/ice_fileunits.F90:114:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:74:./ice/cice/src/source/ice_fileunits.F90:191:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:75:./ice/cice/src/source/ice_fileunits.F90:274:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:76:./ice/cice/src/source/ice_fileunits.F90:310:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:77:./ice/cice/src/source/ice_fileunits.F90:333:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:78:./ice/cice/src/source/ice_grid.F90:341:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:79:./ice/cice/src/source/ice_grid.F90:922:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:80:./ice/cice/src/source/ice_init.F90:120:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:81:./ice/cice/src/source/ice_init.F90:175:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:82:./ice/cice/src/source/ice_init.F90:260:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:83:./ice/cice/src/source/ice_init.F90:328:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:84:./ice/cice/src/source/ice_init.F90:329:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./CCSMCOUPLED.txt:85:./ice/cice/src/source/ice_init.F90:347:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./CCSMCOUPLED.txt:86:./ice/cice/src/source/ice_orbital.F90:145:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:87:./ice/cice/src/source/ice_init.F90.6Mar14:120:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:88:./ice/cice/src/source/ice_init.F90.6Mar14:175:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:89:./ice/cice/src/source/ice_init.F90.6Mar14:260:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:90:./ice/cice/src/source/ice_init.F90.6Mar14:329:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:91:./ice/cice/src/source/ice_init.F90.6Mar14:330:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./CCSMCOUPLED.txt:92:./ice/cice/src/source/ice_init.F90.6Mar14:348:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./CCSMCOUPLED.txt:93:./ice/cice/src/source/ice_init.F90.orig:120:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:94:./ice/cice/src/source/ice_init.F90.orig:175:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:95:./ice/cice/src/source/ice_init.F90.orig:260:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:96:./ice/cice/src/source/ice_init.F90.orig:328:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:97:./ice/cice/src/source/ice_init.F90.orig:329:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./CCSMCOUPLED.txt:98:./ice/cice/src/source/ice_init.F90.orig:347:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./CCSMCOUPLED.txt:99:./ice/cice/src/source/ice_init.F90.10Mar14:120:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:100:./ice/cice/src/source/ice_init.F90.10Mar14:175:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:101:./ice/cice/src/source/ice_init.F90.10Mar14:260:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:102:./ice/cice/src/source/ice_init.F90.10Mar14:335:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:103:./ice/cice/src/source/ice_init.F90.10Mar14:336:      ! Note that diag_file is not utilized in CCSMCOUPLED mode
+./CCSMCOUPLED.txt:104:./ice/cice/src/source/ice_init.F90.10Mar14:354:      ! Note in CCSMCOUPLED mode the runid and runtype flag are obtained from
+./CCSMCOUPLED.txt:105:./ocn/pop2/.svn/text-base/ChangeLog.svn-base:226:                  diagnostics.F90 code; change coupled to CCSMCOUPLED in forcing_coupled.F90;
+./CCSMCOUPLED.txt:106:./ocn/pop2/.svn/text-base/ChangeLog.svn-base:293:M      source/time_management.F90  (njn01 -- added CCSMCOUPLED option for shr_sys_flush)
+./CCSMCOUPLED.txt:107:./ocn/pop2/.svn/text-base/ChangeLog.svn-base:315:        *  replaced #ifdef coupled with #ifdef CCSMCOUPLED 
+./CCSMCOUPLED.txt:108:./ocn/pop2/bld/.svn/text-base/pop2.cpl7.template.svn-base:173:gmake complib -j \$GMAKE_J MODEL=pop2 COMPLIB=\$LIBROOT/libocn.a MACFILE=\$CASEROOT/Macros.\$MACH USER_CPPDEFS="-Dcoupled -DCCSMCOUPLED -DBLCKX=\$BLCKX -DBLCKY=\$BLCKY -DMXBLCKS=\$MXBLCKS" -f \$BLDROOT/Makefile || exit 2
+./CCSMCOUPLED.txt:109:./ocn/pop2/bld/pop2.cpl7.template:173:gmake complib -j \$GMAKE_J MODEL=pop2 COMPLIB=\$LIBROOT/libocn.a MACFILE=\$CASEROOT/Macros.\$MACH USER_CPPDEFS="-Dcoupled -DCCSMCOUPLED -DBLCKX=\$BLCKX -DBLCKY=\$BLCKY -DMXBLCKS=\$MXBLCKS" -f \$BLDROOT/Makefile || exit 2
+./CCSMCOUPLED.txt:110:./ocn/pop2/ChangeLog:226:                  diagnostics.F90 code; change coupled to CCSMCOUPLED in forcing_coupled.F90;
+./CCSMCOUPLED.txt:111:./ocn/pop2/ChangeLog:293:M      source/time_management.F90  (njn01 -- added CCSMCOUPLED option for shr_sys_flush)
+./CCSMCOUPLED.txt:112:./ocn/pop2/ChangeLog:315:        *  replaced #ifdef coupled with #ifdef CCSMCOUPLED 
+./CCSMCOUPLED.txt:113:./ocn/pop2/drivers/ccsm_cpl7/.svn/text-base/ocn_comp_mct.F90.svn-base:1405:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:114:./ocn/pop2/drivers/ccsm_cpl7/ocn_comp_mct.F90:1405:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:115:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:22:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:116:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:77:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:117:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:263:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:118:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:281:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:119:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:349:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:120:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:405:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:121:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:615:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:122:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:665:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:123:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:698:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:124:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:973:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:125:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1007:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:126:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1232:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:127:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1273:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:128:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1314:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:129:./ocn/pop2/drivers/nocoupler/.svn/text-base/POP_CouplingMod.F90.svn-base:1341:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:130:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:22:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:131:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:77:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:132:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:263:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:133:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:281:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:134:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:349:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:135:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:405:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:136:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:615:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:137:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:665:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:138:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:698:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:139:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:973:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:140:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1007:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:141:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1232:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:142:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1273:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:143:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1314:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:144:./ocn/pop2/drivers/nocoupler/POP_CouplingMod.F90:1341:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:145:./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:26:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:146:./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:111:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:147:./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:230:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:148:./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:269:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:149:./ocn/pop2/mpi/.svn/text-base/POP_CommMod.F90.svn-base:310:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:150:./ocn/pop2/mpi/POP_CommMod.F90:26:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:151:./ocn/pop2/mpi/POP_CommMod.F90:111:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:152:./ocn/pop2/mpi/POP_CommMod.F90:230:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:153:./ocn/pop2/mpi/POP_CommMod.F90:269:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:154:./ocn/pop2/mpi/POP_CommMod.F90:310:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:155:./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:27:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:156:./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:100:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:157:./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:227:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:158:./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:252:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:159:./ocn/pop2/serial/.svn/text-base/POP_CommMod.F90.svn-base:275:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:160:./ocn/pop2/serial/POP_CommMod.F90:27:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:161:./ocn/pop2/serial/POP_CommMod.F90:100:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:162:./ocn/pop2/serial/POP_CommMod.F90:227:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:163:./ocn/pop2/serial/POP_CommMod.F90:252:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:164:./ocn/pop2/serial/POP_CommMod.F90:275:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:165:./ocn/pop2/source/.svn/text-base/constants.F90.svn-base:18:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:166:./ocn/pop2/source/.svn/text-base/constants.F90.svn-base:193:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:167:./ocn/pop2/source/.svn/text-base/constants.F90.svn-base:263:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:168:./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:40:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:169:./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:1838:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:170:./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:2103:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:171:./ocn/pop2/source/.svn/text-base/diagnostics.F90.svn-base:2692:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:172:./ocn/pop2/source/.svn/text-base/exit_mod.F90.svn-base:95:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:173:./ocn/pop2/source/.svn/text-base/exit_mod.F90.svn-base:115:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:174:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:72:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:175:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:371:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:176:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:487:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:177:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:634:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:178:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:861:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:179:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:956:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:180:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:1076:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:181:./ocn/pop2/source/.svn/text-base/forcing_coupled.F90.svn-base:1259:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:182:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:82:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:183:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:199:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:184:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:575:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:185:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:694:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:186:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:820:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:187:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:925:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:188:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:961:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:189:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:991:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:190:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1016:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:191:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1044:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:192:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1074:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:193:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1126:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:194:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1192:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:195:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1277:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:196:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1285:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:197:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1291:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:198:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1443:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:199:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1546:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:200:./ocn/pop2/source/.svn/text-base/initial.F90.svn-base:1838:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:201:./ocn/pop2/source/.svn/text-base/io_types.F90.svn-base:28:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:202:./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:25:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:203:./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:102:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:204:./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:196:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:205:./ocn/pop2/source/.svn/text-base/POP_ConstantsMod.F90.svn-base:223:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:206:./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:41:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:207:./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:151:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:208:./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:219:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:209:./ocn/pop2/source/.svn/text-base/POP_IOUnitsMod.F90.svn-base:396:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:210:./ocn/pop2/source/.svn/text-base/state_mod.F90.svn-base:40:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:211:./ocn/pop2/source/.svn/text-base/state_mod.F90.svn-base:397:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:212:./ocn/pop2/source/.svn/text-base/time_management.F90.svn-base:28:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:213:./ocn/pop2/source/.svn/text-base/time_management.F90.svn-base:1277:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:214:./ocn/pop2/source/.svn/text-base/time_management.F90.svn-base:1811:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:215:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:48:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:216:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:76:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:217:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:89:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:218:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:108:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:219:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:157:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:220:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:459:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:221:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:478:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:222:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:504:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:223:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:556:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:224:./ocn/pop2/source/.svn/text-base/timers.F90.svn-base:571:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:225:./ocn/pop2/source/constants.F90:18:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:226:./ocn/pop2/source/constants.F90:193:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:227:./ocn/pop2/source/constants.F90:263:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:228:./ocn/pop2/source/diagnostics.F90:40:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:229:./ocn/pop2/source/diagnostics.F90:1838:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:230:./ocn/pop2/source/diagnostics.F90:2103:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:231:./ocn/pop2/source/diagnostics.F90:2692:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:232:./ocn/pop2/source/exit_mod.F90:95:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:233:./ocn/pop2/source/exit_mod.F90:115:#ifndef CCSMCOUPLED
+./CCSMCOUPLED.txt:234:./ocn/pop2/source/forcing_coupled.F90:72:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:235:./ocn/pop2/source/forcing_coupled.F90:371:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:236:./ocn/pop2/source/forcing_coupled.F90:487:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:237:./ocn/pop2/source/forcing_coupled.F90:634:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:238:./ocn/pop2/source/forcing_coupled.F90:861:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:239:./ocn/pop2/source/forcing_coupled.F90:956:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:240:./ocn/pop2/source/forcing_coupled.F90:1076:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:241:./ocn/pop2/source/forcing_coupled.F90:1259:#if CCSMCOUPLED
+./CCSMCOUPLED.txt:242:./ocn/pop2/source/initial.F90:82:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:243:./ocn/pop2/source/initial.F90:199:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:244:./ocn/pop2/source/initial.F90:575:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:245:./ocn/pop2/source/initial.F90:694:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:246:./ocn/pop2/source/initial.F90:820:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:247:./ocn/pop2/source/initial.F90:925:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:248:./ocn/pop2/source/initial.F90:961:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:249:./ocn/pop2/source/initial.F90:991:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:250:./ocn/pop2/source/initial.F90:1016:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:251:./ocn/pop2/source/initial.F90:1044:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:252:./ocn/pop2/source/initial.F90:1074:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:253:./ocn/pop2/source/initial.F90:1126:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:254:./ocn/pop2/source/initial.F90:1192:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:255:./ocn/pop2/source/initial.F90:1277:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:256:./ocn/pop2/source/initial.F90:1285:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:257:./ocn/pop2/source/initial.F90:1291:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:258:./ocn/pop2/source/initial.F90:1443:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:259:./ocn/pop2/source/initial.F90:1546:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:260:./ocn/pop2/source/initial.F90:1838:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:261:./ocn/pop2/source/io_types.F90:28:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:262:./ocn/pop2/source/POP_ConstantsMod.F90:25:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:263:./ocn/pop2/source/POP_ConstantsMod.F90:102:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:264:./ocn/pop2/source/POP_ConstantsMod.F90:196:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:265:./ocn/pop2/source/POP_ConstantsMod.F90:223:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:266:./ocn/pop2/source/POP_IOUnitsMod.F90:41:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:267:./ocn/pop2/source/POP_IOUnitsMod.F90:151:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:268:./ocn/pop2/source/POP_IOUnitsMod.F90:219:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:269:./ocn/pop2/source/POP_IOUnitsMod.F90:396:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:270:./ocn/pop2/source/state_mod.F90:40:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:271:./ocn/pop2/source/state_mod.F90:397:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:272:./ocn/pop2/source/time_management.F90:28:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:273:./ocn/pop2/source/time_management.F90:1277:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:274:./ocn/pop2/source/time_management.F90:1811:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:275:./ocn/pop2/source/timers.F90:48:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:276:./ocn/pop2/source/timers.F90:76:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:277:./ocn/pop2/source/timers.F90:89:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:278:./ocn/pop2/source/timers.F90:108:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:279:./ocn/pop2/source/timers.F90:157:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:280:./ocn/pop2/source/timers.F90:459:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:281:./ocn/pop2/source/timers.F90:478:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:282:./ocn/pop2/source/timers.F90:504:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:283:./ocn/pop2/source/timers.F90:556:#ifdef CCSMCOUPLED
+./CCSMCOUPLED.txt:284:./ocn/pop2/source/timers.F90:571:#ifdef CCSMCOUPLED

@@ -1,0 +1,37 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/rrtmg/trunk_tags/rrtmg_091202/src
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-12-02T20:39:54.398281Z
+19661
+aconley
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+rrtmg_sw
+dir
+
+rrtmg_mcica
+dir
+
+rrtmg_lw
+dir
+

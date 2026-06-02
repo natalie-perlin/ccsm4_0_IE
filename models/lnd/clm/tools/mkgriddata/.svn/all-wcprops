@@ -1,0 +1,107 @@
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata
+END
+mkvarctl.F90
+K 25
+svn:wc:ra_dav:version-url
+V 119
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkvarctl.F90
+END
+misc.h
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/misc.h
+END
+mkgriddata.namelist
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkgriddata.namelist
+END
+ncdio.F90
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/ncdio.F90
+END
+mkgriddata.ccsm_dom
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkgriddata.ccsm_dom
+END
+mkgriddata.singlept
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkgriddata.singlept
+END
+Filepath
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/Filepath
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/README
+END
+preproc.h
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/preproc.h
+END
+mkgriddata.F90
+K 25
+svn:wc:ra_dav:version-url
+V 121
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkgriddata.F90
+END
+domainMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 120
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/domainMod.F90
+END
+areaMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/areaMod.F90
+END
+mkgriddata.regional
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkgriddata.regional
+END
+creategridMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 124
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/creategridMod.F90
+END
+mkvarsur.F90
+K 25
+svn:wc:ra_dav:version-url
+V 119
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/mkvarsur.F90
+END
+Srcfiles
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/Srcfiles
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkgriddata/Makefile
+END

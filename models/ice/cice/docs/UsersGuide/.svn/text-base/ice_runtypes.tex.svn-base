@@ -1,0 +1,10 @@
+%=======================================================================
+% CVS: $Id: ice_runtypes.tex 5 2005-12-12 17:41:05Z mvr $
+% CVS: $Source$
+% CVS: $Name$
+%=======================================================================
+% This contains the description of initial, branch and continue runs
+
+The run types available for the coupled model are described in the CCSM
+User's Guide. 
+

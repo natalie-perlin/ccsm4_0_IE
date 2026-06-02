@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+
+<head>
+
+	<title>CCSM Research Tools: CCSM4.0 Users' Guide - DRAFT</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+</head>
+	
+<body>
+	
+	<!-- main navigation include -->
+	<!--#include virtual="/cms/fischer/ccsm4.0/includes/head.html" -->
+	<!--#include virtual="/cms/fischer/ccsm4.0/includes/tools.html" -->
+	
+	<div id="wrap"><!-- begin wrap -->
+	<div id="content"><!-- begin content -->
+	
+	<!-- ######### BEGIN EDITABLE PAGE CONTENT ######### -->
+
+			<div id="subheader"><!-- begin subheader -->
+			<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsmsubheader.html" -->
+			<><!-- end subheader -->
+			
+			
+			<!-- begin wrap_pagecontent -->
+			<div id="wrap_pagecontent">
+			
+				<!-- begin tree -->
+				<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsm4.0.tree.html" -->
+				
+				<!-- begin column_pagecontent -->
+				<div id="column_pagecontent_feature">
+				
+				<h1 class="bigheading">CCSM Research Tools: CCSM4.0 Users' Guide - DRAFT</h1>
+							
+								<!-- begin maincontent_subcolumn_full -->
+								<div id="maincontent_subcolumn_full">
+
+				    			<h3>Users' Guide Contents</span></h3>
+								
+								<h2 class="secondheading">1. <a href="/cms/fischer/ccsm4.0/section1/">Definitions</a></h2>
+								
+								<h2 class="secondheading">2. <a href="/cms/fischer/ccsm4.0/section2/">Basics</a></h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section2/subsection2.1.html">What is the ccsm directory tree?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section2/subsection2.2.html">What are supported grids?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section2/subsection2.3.html">What are supported machines?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section2/subsection2.4.html">What are the supported ccsm components?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section2/subsection2.5.html">What are the component set?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section2/subsection2.6.html">What about climate validations for given "out of box" configurations?</a></li>
+									</ul>
+										
+								<h2 class="secondheading">3. <a href="/cms/fischer/ccsm4.0/section3/">Creating a Case</a></h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section3/subsection3.1.html">How do I obtain options for creating a case?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section3/subsection3.2.html">How do I create a case?</a> (4.4 and 4.4.1)</li>
+										<li><a href="/cms/fischer/ccsm4.0/section3/subsection3.3.html">What are the template scripts?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section3/subsection3.4.html">How are the xml files translated into environment variables?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section3/subsection3.5.html">What are the possible lists of xml variables?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section3/subsection3.6.html">How can I change the env_conf.xml file or env_mach_pes file once configure has been invoked?</a> (4.2)</li>
+									</ul>
+								
+								<h2 class="secondheading">4. <a href="/cms/fischer/ccsm4.0/section4/">Building the executable for a case</a> (5.2)</h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.1.html">How do I create the executable for a case?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.2.html">What is the machine specific Macro file in the case directory?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.3.html">How does gmake work?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.4.html">What if I want to use user-modified source code - where do I place it</a> (5.23)</li>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.5.html">What is the structure of the executable directory ($EXEROOT)?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.6.html">How do I modify the default compiler settings for a case??</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section4/subsection4.7.html">When do I need to rebuild a case?</a></li>
+									</ul>
+								
+								<h2 class="secondheading">5. <a href="/cms/fischer/ccsm4.0/section5/">Running a case</a></h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.1.html">How do I run a case?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.2.html">What are the different ways to initialize a run?</a> (5.4)</li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.3.html">What is a restart?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.4.html">Model input data </a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.5.html">What does it mean to load balance a run?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.6.html">How do I determine the optimal load balance for a run?</a> Needs updated</li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.7.html">How do I switch machines during a run?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section5/subsection5.8.html">What is the RESUBMIT flag and how is it used?</a></li>
+									</ul>
+								
+								<h2 class="secondheading">6. <a href="/cms/fischer/ccsm4.0/section6/">Output Data</a> (5.5)</h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section6/subsection6.1.html">What is short-term archiving?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section6/subsection6.2.html">What is long-term archiving?</a></li>
+									</ul>
+								
+								<h2 class="secondheading">7. <a href="/cms/fischer/ccsm4.0/section7/">Adding non-default behavior to scripts</a></h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section7/subsection7.1.html">basics</a> (4.9)</li>
+										<li><a href="/cms/fischer/ccsm4.0/section7/subsection7.2.html">Adding a New Component Set</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section7/subsection7.3.html">Adding a New Machine</a> need write up</li>
+										<li><a href="/cms/fischer/ccsm4.0/section7/subsection7.4.html">Adding a New Grid</a> need write up</li>
+										<li><a href="/cms/fischer/ccsm4.0/section7/subsection7.5.html">Overview of script tools</a>  <4.10 and 4.11 - low priority)</li>
+									</ul>
+								
+								<h2 class="secondheading">8. <a href="/cms/fischer/ccsm4.0/section8/">Other</a></h2>
+									<ul>
+										<li><a href="/cms/fischer/ccsm4.0/section8/subsection8.1.html">How do I create a new ccsm startup case which initializes the ocean model with a spun-up initial condition?</a></li>
+										<li><a href="/cms/fischer/ccsm4.0/section8/subsection8.2.html">How do I take over a production run from another user?</a></li>
+									</ul>
+								
+								
+								
+						
+								<!-- end maincontent_subcolumn_full -->
+				    			</div>
+
+
+								
+							
+				
+				<!-- end column_pagecontent_feature -->
+				</div>
+
+
+				    
+
+
+		<!-- end wrap_pagecontent -->
+		</div>
+
+
+
+		<!-- begin footer -->
+		<div id="footer">
+		
+		<!--#include virtual="/cms/fischer/ccsm4.0/includes/ccsmfooter.html" -->
+
+		<!-- end footer -->
+		</div>
+
+
+		<br class="clearboth"/>
+
+	<!-- end content -->
+	</div>
+
+
+<!-- end wrap -->
+</div>
+
+
+
+</body>
+
+</html>
+

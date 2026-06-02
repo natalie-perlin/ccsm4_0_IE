@@ -1,0 +1,382 @@
+================================================================================
+ SVN $Id$
+ SVN $URL$
+================================================================================
+This file describes what main-trunk tags were created and why
+================================================================================
+Originator: kauff
+Date: Tue Sep 15 14:55:19 MDT 2009
+Model: dlnd7
+Version: dlnd7_090915
+One-line summary: add support for T62_gx3v7
+
+M      bld/dlnd.cpl7.template
+
+================================================================================
+Originator: tcraig
+Date: Mon Sep 7 2009
+Model: dlnd7
+Version: dlnd7_090907
+One-line summary: update esmf support
+
+M      bld/dlnd.cpl7.template
+M      cpl_esmf/lnd_comp_mct.F90
+
+================================================================================
+Originator: kauff
+Date: Fri Sep  4 10:25:41 MDT 2009
+Model: dlnd7
+Version: dlnd7_090904
+One-line summary: updated T31_gx3v7 domain file
+
+M      bld/dlnd.cpl7.template
+
+================================================================================
+Originator: kauff
+Date: Thu Sep  3 10:42:20 MDT 2009
+Model: dlnd7
+Version: dlnd7_090903
+One-line summary: add support for T31_gx3v7
+
+M      bld/dlnd.cpl7.template
+
+================================================================================
+Originator: feiliu
+Date: Sep 02 2009
+Model: dlnd7
+Version: dlnd7_090902
+One-line summary: added ESMF data land component
+	
+A      cpl_esmf/lnd_comp_esmf.F90
+A      cpl_esmf/lnd_comp_mct.F90
+
+================================================================================
+Originator: mvertens
+Date: Thu Jul 16 15:13:09 MDT 2009
+Model: dlnd7
+Version: dlnd7_090720
+One-line summary: fixed memory leak introduced when MCT scatter was brought in
+	
+M      cpl_mct/lnd_comp_mct.F90
+	
+================================================================================
+Originator: kauff
+Date: Wed Jul 15 21:10:44 MDT 2009
+Model: dlnd7
+Version:  dlnd7_090715
+One-line summary: now supports:  $GRID =~ f19_tx1
+	
+M      bld/dlnd.cpl7.template
+
+================================================================================
+Originator: kauff
+Date: Thu Jun 25 17:14:05 MDT 2009
+Model: dlnd7
+Version: dlnd7_090625b
+One-line summary: now supports:  $GRID =~ T62_tx0.1v2 
+	
+M      bld/dlnd.cpl7.template
+
+================================================================================
+Originator: mvertens
+Date: June 25 2009
+Model: dlnd7
+Version: dlnd7_090625
+One-line summary: new directory structure to bring in ESMF interfaces
+
+M      bld/dlnd.cpl7.template
+A      cpl_mct
+A  +   cpl_mct/lnd_comp_mct.F90
+A      cpl_esmf
+D      lnd_comp_mct.F90
+	
+================================================================================
+Originator: mvertens
+Date: Apr 30 2009
+Model: dlnd7
+Version: dlnd7_090430
+One-line summary: refactor, add CPLHIST mode for lnd and rof
+
+M      lnd_comp_mct.F90
+M      bld/dlnd.cpl7.template
+M      bld/dlnd.template.streams.xml
+A      dshr_strdata_mod.F90
+D      dlnd_physUSER.F90
+D      dlnd_init.F90
+D      dlnd_phys.F90
+D      dlnd_physTEST.F90
+D      dlnd_diag.F90
+D      dlnd_nml.F90
+D      dlnd_data.F90
+D      dlnd_final.F90
+D      dlnd_physCPLHIST.F90
+D      dlnd_control.F90
+
+================================================================================
+Originator: mvertens
+Date: Mar 18 2009
+Model: dlnd7
+Version: dlnd7_090318b
+One-line summary: fixed bugs for gx1v6 support
+	
+Changes made:
+M      bld/dlnd.cpl7.template
+M      bld/dlnd.template.streams.xml
+
+================================================================================
+	
+Originator: mvertens
+Date: Mar 18 2009
+Model: dlnd7
+Version: dlnd7_090318
+One-line summary: add support for gx1v6
+	
+Changes made:
+M      bld/dlnd.cpl7.template
+
+================================================================================
+	
+Originator: jwolfe
+Date: Feb 9 2009
+Model: dlnd7
+Version: dlnd7_090209
+One-line summary: add support for tx1v1
+	
+Changes made:
+M      bld/dlnd.cpl7.template
+
+================================================================================
+	
+Originator: tcraig
+Date: Jan 7 2009
+Model: dlnd7
+Version: dlnd7_090107
+One-line summary: major template update
+	
+Changes made:
+M	dlnd.cpl7.template
+
+================================================================================
+	
+Originator: tcraig
+Date: Fri Dec 26 2008
+Model: dlnd7
+Version: dlnd7_081226
+One-line summary: add sno interfaces to init and run methods
+	
+Changes made:
+M      lnd_comp_mct.F90
+
+================================================================================
+Originator: tcraig
+Date: Fri Dec 12 2008
+Model: dlnd7
+Version: dlnd7_081212
+One-line summary: fix curr date initialization in lnd_comp_mct
+	
+Changes made:
+M      lnd_comp_mct.F90
+       initialize curr date properly in lnd_comp_mct 
+
+================================================================================
+Originator: mvertens
+Date: Thu Sep 25 16:24:25 MDT 2008
+Model: dlnd7
+Version: dlnd7_080925
+One-line summary: modifications for new unified build
+	
+Changes made:
+M      bld/dlnd.cpl7.template
+	
+================================================================================
+	
+Originator: mvertens
+Date: Sun Sep  7 21:07:05 MDT 2008
+Model: dlnd7
+Version: dlnd7_080907
+One-line summary: removed all cpl6 and hubinfo references 
+
+Changes made:
+M      dlnd_init.F90
+M      dlnd_data.F90
+M      dlnd_control.F90
+D      dlnd_main.F90
+D      dlnd_msg.F90
+D      dlnd_run.F90
+D      bld/dlnd.cpl6.template
+
+================================================================================
+Originator: santos,mvr
+Date: Thur Jul 31 2008
+Model: dlnd7
+Version: dlnd7_080731
+One-line summary: added inputdata list generation to dlnd.cpl7.template
+
+Changes made:
+M  dlnd.cpl7.template
+
+================================================================================
+Originator: mvertens
+Date: Tue Jul  8 15:09:05 MDT 2008
+Model: dlnd7
+Version: dlnd7_080708
+One-line summary: removed sourcing of env_xxx from dlnd.cpl7.template
+
+Changes made:
+M  dlnd.cpl7.template
+
+================================================================================
+	
+Originator: tcraig
+Date: Wed May 14 19:49:46 MDT 2008
+Model: dlnd7
+Version: dlnd7_080514
+One-line summary: merge drva06_dlnd7_071129 to trunk
+
+Changes made:
+- update for cpl7
+- code cleanup
+- improve logging
+
+M      dlnd_physUSER.F90
+M      dlnd_physTEST.F90
+M      dlnd_phys.F90
+M      dlnd_main.F90
+M      dlnd_nml.F90
+M      dlnd_msg.F90
+M      dlnd_final.F90
+A  +   lnd_comp_mct.F90
+D      dlnd_esmf.F90.hide
+A  +   bld/dlnd.cpl7.template
+M      dlnd_init.F90
+M      dlnd_run.F90
+M      dlnd_diag.F90
+M      dlnd_data.F90
+M      dlnd_physCPLHIST.F90
+M      dlnd_control.F90
+
+================================================================================
+Originator: mvertens
+Date: Thu Nov 29 20:58:42 MST 2007
+Model: dlnd7
+Version: dlnd7_071129
+One-line summary: added bld/ and corresponding template and xml files
+
+Changes made:
+
+A      bld
+A      bld/dlnd.cpl6.template
+A      bld/dlnd.template.streams.xml
+- added above files (Components/dlnd.template now simply sources dlnd.cpl6.template)
+
+================================================================================
+Originator: kauff
+Date: Fri Aug 24 15:22:32 MDT 2007
+Model: dlnd7
+Version: dlnd7_070824
+One-line summary: minor code mods wrt last tag, bugz #569, share3_070824
+
+Changes made:
+
+- new shr_stream_getDomainInfo() API
+- no file names returned from any shr_stream routine have path prepended
+- makes use of new routine shr_stream_getFile
+
+================================================================================
+Originator: kauff
+Date: Fri Aug 10 16:41:32 MDT 2007
+Model: dlnd7
+Version: dlnd7_070810
+One-line summary: supports non-local stream.txt data (bugz #72)
+
+Changes made:
+
+- dlnd_init now calls a new routine: shr_stream_parseInput(str,fileName,...)
+  so fileName's can contain a dir path
+    (which helps support functionality requested in bugz #72)
+- dlnd_int bug fix: map-bilin = T would force map-fill = T even if src data was global
+- now constructs domain names and sends them to dshr_domain_readData()
+  which requires use of share3_070810 or later
+
+================================================================================
+
+Originator: kauff
+Date: Tue Oct 24 20:11:41 EDT 2006
+Model: dlnd7
+Version: dlnd7_061024
+One-line summary: Mods to save for pgi compiler bug
+Changes made:
+
+- mods to save for pgi compiler bug and general cleanup
+
+================================================================================
+
+Originator: kauff
+Date: Mon Oct  2 15:59:36 MDT 2006
+Model: dlnd7
+Version: dlnd7_061002
+One-line summary: work around Cray problem in dlnd_nml.F90 wrt char(CL) vs. char(*)
+Changes made:
+
+- work around Cray problem in dlnd_nml.F90 wrt char(CL) vs. char(*) dummy arg.
+  dlnd_nml_readNml()  which used character(*) as a dummy arg, failed on
+  ORNL Crays for some unknown reason, thus changed arg to character(CL)
+
+================================================================================
+
+Originator: kauff
+Date: Thu Sep 21 16:33:19 MDT 2006
+Model: dlnd7
+Version: dlnd7_060921
+One-line summary: remove SPMD if-def's wrt MPH/threading (model is not threaded)
+Changes made:
+
+- remove SPMD if-def's wrt MPH/threading (model is not threaded)
+
+=============================================================================
+
+Originator: kauff
+Date: Fri Sep 15 12:40:23 MDT 2006
+Model: dlnd7
+Version: dlnd7_060915
+One-line summary:  add program/subroutine if-def's to support SPMD
+Changes made:
+
+- add program/subroutine if-def's to support SPMD
+- add nml var called "unused" to avoid errors due to empty nml
+
+================================================================================
+
+Originator: kauff
+Date: Mon Jun  5 17:27:29 MDT 2006
+Model: dlnd7
+Version: dlnd7_060605
+One-line summary: reduced amount of default stdout messages
+Changes made:
+
+- reduced stdout output for debug level = 1 (recommended/default level)
+
+================================================================================
+
+Originator: kauff
+Date: Thu Jun  1 19:24:12 MDT 2006
+Model: dlnd7
+Version: dlnd7_060601
+One-line summary: first fully functional version
+Changes made:
+
+first fully functional version
+
+================================================================================
+
+Originator: kauff
+Date: Thu Feb 23 16:27:52 MST 2006
+Model: dlnd7
+Version: untagged ~ initial import
+One-line summary: initial import, code taken from existing docn7 code
+Changes made:
+
+took ccsm3_1_beta18/models/docn7 code, changed "ocn" to "lnd"
+doesn't work, but it's a starting point
+
+================================================================================

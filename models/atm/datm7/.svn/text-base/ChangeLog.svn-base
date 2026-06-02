@@ -1,0 +1,899 @@
+================================================================================
+ SVN $Id$
+ SVN $URL$
+================================================================================
+This file describes what tags were created and why
+================================================================================
+
+Originator: kauff
+Date: Tue Sep 15 15:00:00 MDT 2009
+Model: datm7
+Version:  datm7_090915
+One-line summary: now supports T62_gx3v7
+
+M      bld/datm.cpl7.template
+
+================================================================================
+Originator: tcraig
+Date: Mon Sep 7 2009
+Model: datm7
+Version:  datm7_090907
+One-line summary: update esmf support
+
+M      cpl_esmf/atm_comp_mct.F90
+M      bld/datm.cpl7.template
+
+================================================================================
+Originator: kauff
+Date: Fri Sep  4 10:28:35 MDT 2009
+Model: datm7
+Version:  datm7_090904
+One-line summary: update T31_gx3v7 domain file
+
+M      bld/datm.cpl7.template
+
+================================================================================
+Originator: kauff
+Date: Thu Sep  3 10:35:30 MDT 2009
+Model: datm7
+Version:  datm7_090903
+One-line summary: now supports T31_gx3v7
+
+M      bld/datm.cpl7.template
+
+================================================================================
+Originator: feiliu
+Date: Sep 02 2009
+Model: datm7
+Version:  datm7_090902
+One-line summary: added ESMF data atmosphere component
+
+A      cpl_esmf/atm_comp_mct.F90
+A      cpl_esmf/atm_comp_esmf.F90
+
+================================================================================
+Originator: erik
+Date: Aug 12 2009
+Model: datm7
+Version:  datm7_090812
+One-line summary: Fix ifort compiler problem on dublin (bug 1028)
+
+M      cpl_mct/atm_comp_mct.F90 -- Fix problem with continue lines for character strings
+                                   for format statements. Just put on one line
+                                   rather than continuing in the middle.
+
+================================================================================
+Originator: kauff
+Date: Mon Aug  3 15:01:54 MDT 2009
+Model: datm7
+Version:  datm7_090803
+One-line summary: now sends domain frac info (bugz #1021)
+
+M      cpl_mct/atm_comp_mct.F90
+
+================================================================================
+Originator: kauff
+Date: Wed Jul 29 16:10:21 MDT 2009
+Model: datm7
+Version:  datm7_090729
+One-line summary: add SCM domain init functionality
+
+add special, non-standard model domain init for use when when scmMode == TRUE
+
+M      cpl_mct/atm_comp_mct.F90
+M      datm_control.F90
+M      datm_init.F90
+
+================================================================================
+Originator: erik
+Date: Tue Jul 21  2009
+Model: datm7
+Version:  datm7_090721
+One-line summary: Fix CLM1PT domain filenames
+
+M      bld/datm.cpl7.template --------- Fix pt1_pt1 domain file names
+M      bld/datm.template.streams.xml -- Fix CLM1PT domain file names
+
+================================================================================
+Originator: erik
+Date: Mon Jul 20  2009
+Model: datm7
+Version:  datm7_090720
+One-line summary: Update pt1_pt1 domain files, add CLM1PT option, and CLM1PT generic_case option
+
+M      bld/datm.cpl7.template --------- Separate out DOMAINPATH, update pt1_pt1 domain files, 
+                                        add CLM1PT DATM_MODE option
+M      bld/datm.template.streams.xml -- Add CLM1PT data
+
+================================================================================
+Originator: kauff
+Date: Wed Jul 15 21:07:38 MDT 2009
+Model: datm7
+Version:  datm7_090715
+One-line summary: now supports:  $GRID =~ f19_tx1
+
+M      bld/datm.cpl7.template
+	
+================================================================================
+
+Originator: erik
+Date: Thu Jul  9 2009
+Model: datm7
+Version: datm7_090709
+One-line summary: Change iradsw to -1, run 4 years and add in dens/pslv for CPLHIST3HrWxHfHrSol mode
+
+M      bld/datm.cpl7.template -------- Change 1radsw to -1 for CPLHIST3HrWxHfHrSol mode, run over 4 years not 3
+M      bld/datm.template.streams.xml - Add dens/pslv to CPLHIST3HrWxHfHrSol so ocn can use it
+
+================================================================================
+
+Originator: erik/mvertens
+Date: Wed Jul  8 2009
+Model: datm7
+Version: datm7_090708
+One-line summary: Add CPLHIST3HrWxHfHrSol and CPLHIST3HrWx modes
+
+Add modes for CPLHIST forcing from 3Hrly BCN case as well as a case where solar
+is half-hourly from the same case. This is important for the BGC spinup of CN.
+Also remove the CAMHIST and CPLHIST modes, and remove the CAMHIST mode from the 
+source code. And fix an important performance bug for CPLHIST mode where a 
+comparision was done inside of a nested loop instead of outside. Without this
+change -- this mode was way too slow to be useful. Also replace the timers
+in atm_comp_mct with the GPTL (General Purpose Timing Library) from models/utils/timing
+rather than the share timers.
+
+M      cpl_mct/atm_comp_mct.F90 --- Replace timers with GPTL timing calls.
+M      bld/datm.cpl7.template ----- Add CPLHIST3HrWxHfHrSol and CPLHIST3HrWx modes 
+                                    remove CAMHIST and CPLHIST modes
+M      bld/datm.template.streams.xml -- Add streams templates for: CPLHIST3Hrly.Precip
+                                                                   CPLHIST3Hrly.nonSolarNonPrecip
+                                                                   CPLHIST3Hrly.Solar
+                                                                   CPLHISTHalfHrly.Solar
+
+M      datm_phys.F90 --------- Remove CAMHIST mode, move string if on CPLHIST to outside
+                               do loop (important performance optimization)
+D      datm_physCAMHIST.F90 -- Remove CAMHIST mode
+	
+================================================================================
+
+Originator: kauff
+Date: Thu Jun 25 17:14:05 MDT 2009
+Model: datm7
+Version: datm7_090625b
+One-line summary: now supports:  $GRID =~ T62_tx0.1v2 
+	
+M      bld/datm.cpl7.template
+	
+================================================================================
+
+Originator: mvertens
+Date: June 22 2009
+Model: datm7
+Version: datm7_090625
+One-line summary: new directory structure to bring in ESMF interfaces
+	
+A      cpl_mct
+A  +   cpl_mct/atm_comp_mct.F90
+A      cpl_esmf
+D      atm_comp_mct.F90
+M      bld/datm.cpl7.template
+	
+================================================================================
+Originator: erik
+Date: June 22 2009
+Model: datm7
+Version: datm7_090622
+One-line summary: add new domain files for when ATM_GRID=OCN_GRID
+
+Add domain files for: T42, T31, T5, T21, T85, f19, f09, f023, f047, f2.65, f1015
+cases where atmosphere and ocean grid are the same.
+
+M      bld/datm.cpl7.template
+
+================================================================================
+
+Originator: tcraig
+Date: June 9 2009
+Model: datm7
+Version: datm7_090609
+One-line summary: added tInterpAlgo and offset variables to streams templates
+
+M      bld/datm.template.streams.xml
+	
+================================================================================
+
+Originator: mvertens
+Date: June 8 2009
+Model: datm7
+Version: datm7_090608
+One-line summary: removed SEQ_MCT #if-def
+	
+M      atm_comp_mct.F90
+	
+================================================================================
+Originator: mvertens
+Date: May 18 2009
+Model: datm7
+Version: datm7_090518
+One-line summary: fix of performance problem with new datm7 changes
+	
+M      atm_comp_mct.F90
+       - one line removal of write that caused problems	 
+	
+================================================================================
+Originator: mvertens
+Date: May 14 2009
+Model: datm7
+Version: datm7_090514
+One-line summary: removed -fexist options in calls to build_streams
+
+M      bld/datm.cpl7.template
+	
+================================================================================
+	
+Originator: mvertens
+Date: May 12 2009
+Model: datm7
+Version: datm7_090512
+One-line summary: add back latitudinal dependence of the SW radiation correction
+
+add back in the latitudinal dependence of the SW radiation correction in order
+to be compatible with the CORE2 protocol as it is now distributed at GFDL. Mods
+provided by Steve Yeager.
+	
+M      datm_physCORE2.F90
+
+================================================================================
+Originator: mvertens
+Date: May 5 2009
+Model: datm7
+Version: datm7_090505b
+One-line summary: bug fixes for CLPHIST mode
+
+M      datm_phys.F90
+M      datm_physCPLHIST.F90
+	
+================================================================================
+Originator: erik
+Date: May 5 2009
+Model: datm7
+Version: datm7_090505
+One-line summary: Use new domain files for T42 and T31 to match lat/lon from cam
+
+Add half-degree gx1v6 domain file.
+
+Replace T31 and T42 domain files with these
+
++if ( $GRID =~ T31_gx3v5    ) set DOMAINFILE = 'domain.lnd.T31_gx3v5.090206.nc'
++if ( $GRID =~ T42_gx1v5    ) set DOMAINFILE = 'domain.lnd.T42_gx1v5.090206.nc'
+
+Add in some more single-point domain files to be used by clm.
+
+M      bld/datm.cpl7.template
+
+================================================================================
+
+Originator: mvertens
+Date: May 2 2009
+Model: datm7
+Version: datm7_090502
+One-line summary: fixed time stepping "bug" and put in new nextsw_cday calculation
+
+- removed "feature" introduced when step2init was set as default that datm would
+  advance one step ahead of the sync clock. I, D, C and G compset runs were done
+  to validate new behavior
+- introduced new namelist iradsw and removed namelist step2init
+  iradsw is set to  1 by default for all modes except for CPLHIST mode and CAMHIST mode
+  iradsw is set to -1 by default for CPLHIST mode and CAMHIST mode
+- modified nextsw_cday to mimik cam values for CPLHIST mode - but otherwise to to just be
+  set to the next coupling interval	
+- put in new capability to send the deposition aerosols to the cpl - for now they are all set to 
+  datm_const_zerodep= 1.e29_r8
+	
+M      datm_physCORE2.F90
+M      datm_physTN460.F90
+M      datm_control.F90
+M      datm_physUSER.F90
+M      datm_physTEST.F90
+M      datm_physCLMNCEP.F90
+M      ChangeLog
+M      datm_nml.F90
+M      datm_physCAMHIST.F90
+M      atm_comp_mct.F90
+M      bld/datm.cpl7.template
+M      bld/datm.template.streams.xml
+M      datm_data.F90
+	
+================================================================================
+Originator: mvertens
+Date: Apr 6 2009
+Model: datm7
+Version: datm7_090406
+One-line summary: added CPLHIST mode
+
+added CPLHIST mode
+	
+M      bld/datm.cpl7.template
+M      bld/datm.template.streams.xml
+	
+================================================================================
+Originator: mvertens
+Date: Apr 2 2009
+Model: datm7
+Version: datm7_090403
+One-line summary: implemented CORE2 functionality and removed CLMNCEP mode
+
+migrated core2 branch onto trunk
+Remove the CLMNCEP mode.
+	
+A  +   datm_physCORE2.F90
+M      datm_phys.F90
+M      bld/datm.cpl7.template
+M      bld/datm.template.streams.xml
+
+================================================================================	
+Originator: mvertens
+Date: Mar 25 2009
+Model: datm7
+Version: datm7_090325
+One-line summary: addressed bug [Bug 916] (mistakes in ccsm4_0_beta12 C compset setup)
+
+M      bld/datm.cpl7.template
+
+================================================================================	
+Originator: mvertens
+Date: Mar 20 2009
+Model: datm7
+Version: datm7_090320
+One-line summary: added CORE2 hooks
+
+added basic hooks to brink in CORE2 mode and changed tn460ffn to ffn	
+	
+M      datm_physTN460.F90
+M      datm_control.F90
+M      datm_nml.F90
+M      bld/datm.cpl7.template
+	
+================================================================================
+Originator: mvertens
+Date: Mar 18 2009
+Model: datm7
+Version: datm7_090318
+One-line summary: added more gx1v6 support
+
+M     bld/datm.cpl7.template
+
+================================================================================
+Originator: mvertens
+Date: Feb  28 2009
+Model: datm7
+Version: datm7_090228
+One-line summary: added 1.9x2.5_gx1v6 support
+
+M     bld/datm.cpl7.template
+
+================================================================================
+Originator: mvertens
+Date: Feb 16 2009
+Model: datm7
+Version: datm7_090216
+One-line summary: reset initial values of a2x_a to  shr_const_spval
+
+M      atm_comp_mct.F90
+
+- verified that a C compset and a I compset gave bfb results (other than
+  for the black carbon and dust fields which are not currently being used)
+
+================================================================================
+Originator: jwolfe
+Date: Feb 9 2009
+Model: datm7
+Version: datm7_090209
+One-line summary: Add support for tx1v1
+
+M      bld/datm.cpl7.template
+
+================================================================================
+Originator: tcraig
+Date: Jan 7 2008
+Model: datm7
+Version: datm7_090107
+One-line summary: Update template
+
+- Major template update across all ccsm4
+- change all modes to two-step initialization
+
+M      bld/datm.cpl7.template
+
+================================================================================
+Originator: erik
+Date: Mon Nov 24 13:32:55 MST 2008
+Model: datm7
+Version: datm7_081124
+One-line summary: Change direct/diffuse diurnal cycle for offline CLM
+
+These changes are from Dr. David Lawrence, they change the ratio between 
+diffuse and direct during the day with more direct at local noon and less
+at local sunrise/sunset.  The relationship between incoming NIR or VIS radiation 
+and ratio of direct to diffuse radiation calculated based on one year's 
+worth of hourly CAM output from CAM version cam3_5_55.
+
+M      datm_physCLMNCEP.F90 -- Change ratio of direct/diffuse depending on sun angle.
+
+================================================================================
+Originator: erik
+Date: Wed Nov 19 13:41:27 EST 2008
+Model: datm7
+Version: datm7_081119
+One-line summary: Add ability to handle 2-step initialzation and option to
+set time-interpolation method
+
+Always, handle 2-step initialization, but add namelist option for
+step2Init so that advance time on phase
+2 of init. If this option is invoked, time-stepping and values of
+nextsw_cday match those that are produced
+by CAM.
+
+Add ability to do cosz_scaling.
+
+Move zeronegsolzen_tags/vers10_datm7_080926/ to trunk.
+
+M   datm_control.F90 --------- Add datm_control_step2Init, orbital
+settings, datm_control_currCalDay, and datm_control_getNextRadCDay meth
+od
+M   datm_phys.F90 ------------ Add ability to set time-interpolation type,
+and cosz normalization.
+M   datm_nml.F90 ------------- Add step2Init to namelist
+M   atm_comp_mct.F90 --------- Add logic to handle 2-phase init and react
+to step2Init namelist item.
+M   bld/datm.cpl7.template --- Add step2init to namelist.
+M   datm_init.F90 ------------ Handle time interpolation options, and cosz
+option.
+M   datm_data.F90 ------------ Add datm_data_tInterpAlgo.
+
+================================================================================
+Originator: erik
+Date: Fri Sep 26 13:06:38 MDT 2008
+Model: datm7
+Version: datm7_080926
+One-line summary: add a few single-point datasets for CLM and add CLM_QIAN option
+	
+Changes made:
+
+M      bld/datm.cpl7.template -------- Add single-point datasets and new CLM_QIAN mode
+M      bld/datm.template.streams.xml - Add CLM_QIAN streams
+
+================================================================================
+
+Originator: mvertens
+Date: Thu Sep 25 16:24:25 MDT 2008
+Model: datm7
+Version: datm7_080925
+One-line summary: modifications for new unified build
+	
+Changes made:
+M      bld/datm.cpl7.template
+	
+================================================================================
+	
+Changes made:
+Originator: mvertens
+Date: Sun Sep  7 21:07:05 MDT 2008
+Model: datm7
+Version: datm7_080907
+One-line summary: removed all cpl6 and hubinfo references 
+
+Changes made:
+M      datm_control.F90
+M      atm_comp_mct.F90
+M      datm_init.F90
+M      datm_data.F90
+D      datm_main.F90
+D      datm_msg.F90
+D      datm_run.F90
+D      bld/datm.cpl6.template
+
+================================================================================
+
+Originator: erik
+Date: Fri Sep  5 09:52:32 MDT 2008
+Model: datm7
+Version: datm7_080905
+One-line summary: removed testing of files for CLMNCEP case
+
+Changes made:
+M  bld/datm.cpl7.template
+
+================================================================================
+
+Originator: santos,mvr
+Date: Thur Jul 31 2008
+Model: datm7
+Version: datm7_080731
+One-line summary: added inputdata list generation to datm.cpl7.template
+
+Changes made:
+M  datm.cpl7.template
+
+================================================================================
+Originator: mvertens
+Date: Tue Jul  8 15:09:05 MDT 2008
+Model: datm7
+Version: datm7_080708
+One-line summary: removed sourcing of env_xxx from datm.cpl7.template
+
+Changes made:
+M  datm.cpl7.template
+
+================================================================================
+	
+Originator: erik
+Date: Mon May 19 10:46:09 MDT 2008
+Model: datm7
+Version: datm7_080519
+One-line summary: Add ability to set year ranges for CLMNCEP option
+
+For CLMNCEP option have the ability to set the following in the env_conf
+
++set year_align = $DATM_CLMNCEP_YR_ALIGN
++set year_start = $DATM_CLMNCEP_YR_START
++set year_end   = $DATM_CLMNCEP_YR_END
+
+and also set the DIN_LOC_ROOT_CLMNCEP in the machines file for the location of the
+clmncep data.
+
+M      bld/datm.cpl7.template
+
+NOTE:: REQUIRES THE scripts_080519 VERSION OF SCRIPTS!
+
+================================================================================
+
+Originator: tcraig
+Date: Wed May 14 19:28:30 MDT 2008
+Model: datm7
+Version: datm7_080514
+One-line summary: merge drva07_datm7_080213 to trunk
+
+- updates to logging
+- code clean up
+	
+M      datm_physTN460.F90
+M      datm_control.F90
+M      datm_physUSER.F90
+M      datm_physTEST.F90
+M      datm_phys.F90
+M      datm_main.F90
+M      datm_physCLMNCEP.F90
+M      datm_nml.F90
+M      datm_msg.F90
+M      datm_final.F90
+M      datm_physCAMHIST.F90
+M      atm_comp_mct.F90
+A  +   bld/datm.cpl7.template
+M      datm_init.F90
+M      datm_diag.F90
+M      datm_run.F90
+M      datm_data.F90
+M      datm_physCPLHIST.F90
+
+================================================================================
+	
+Originator: kauff
+Date: Wed Feb 13 15:56:05 MST 2008
+Model: datm7
+Version: datm7_080213
+One-line summary: bug fix wrt bugz #705
+
+Changes made:
+
+M datm_physTN460.F90 
+replace data   dTarc   /-0.49_R8, 0.06_R8,-0.73_R8,  -0.89_R8,-0.77_R8,-1.02_R8, &
+with    data   dTarc   / 0.49_R8, 0.06_R8,-0.73_R8,  -0.89_R8,-0.77_R8,-1.02_R8, &
+
+================================================================================
+
+Originator: mvertens
+Date: Thu Nov 29 20:58:42 MST 2007
+Model: datm7
+Version: datm7_071129
+One-line summary: fix vector-map failure wrt (u,v) not in same file
+
+Changes made:
+
+A      bld
+A      bld/datm.cpl6.template
+A      bld/datm.template.streams.xml
+- added above files (Components/datm.template now simply sources datm.cpl6.template)
+- also put in the fix to bugz #661
+
+================================================================================
+
+Originator: erik
+Date: Wed Nov 14 09:20:39 MST 2007
+Model: datm7
+Version: datm7_071114
+One-line summary: fix bug for restarting in middle of day
+
+Changes made:
+
+M      atm_comp_mct.F90
+- fix bug: (bugz 651) fix so can restart in the middle of the day for cpl7
+
+================================================================================
+
+Originator: kauff
+Date: Thu Nov  8 15:00:35 MST 2007
+Model: datm7
+Version: datm7_071108
+One-line summary: fix vector-map failure wrt (u,v) not in same file
+
+Changes made:
+
+M      datm_phys.F90
+- fix bug: vector-map failure wrt (u,v) not in same file (would abort, not run)
+
+================================================================================
+
+Originator: kauff
+Date: Fri Aug 24 15:22:32 MDT 2007
+Model: datm7
+Version: datm7_070824
+One-line summary: minor code mods wrt last tag, bugz #569, share3_070824
+
+Changes made:
+
+- new shr_stream_getDomainInfo() API
+- no file names returned from any shr_stream routine have path prepended
+- makes use of new routine shr_stream_getFile
+
+================================================================================
+
+Originator: kauff
+Date: Fri Aug 10 16:35:52 MDT 2007 
+Model: datm7
+Version: datm7_070810
+One-line summary: now supports reading non-local stream.txt files (wrt bugz #72)
+
+Changes made:
+
+- datm_init now call a new routine: shr_stream_parseInput(str,fileName,...)
+  so fileName's can contain a dir path 
+  (which helps support functionality requested in bugz #72)
+- datm_int write statement now accurately indicates whether map-fill flag is on/off
+- now constructs domain names and sends them to dshr_domain_readData()
+  which requires use of share3_070810 or later
+
+================================================================================
+
+Originator: erik
+Date: Tue Jul 10 11:41:57 MDT 2007
+Model: datm7
+Version: datm7_070710
+One-line summary: Fix bugs 540, 542
+
+Changes made:
+
+Remove initial time-step advancement.
+Initialize some more hubInfo fields.
+
+================================================================================
+
+Originator: kauff
+Date: Thu Jun 28 11:56:26 MDT 2007
+Model: datm7
+Version: datm7_070628
+One-line summary: rework UB/LB handling introduced in datm7_070610
+
+Changes made:
+- fixes bugs: #518, #521, #523, #528 (introduced in datm7_070610)
+- rework method of reducing bcasts wrt new UB/LB bundles
+  while retaining efficiencies introduced in tag datm7_070610
+- also see related mods in dshr_dataIn
+- reworked method sets up forthcoming changes wrt introducing pointers to UB/LB 
+  bundles which will allow further efficiencies wrt updating UB/LB bundles
+- send valid domain-frac data to cpl in cpl_interface_contractInit() (wrt bugz #493)
+
+================================================================================
+
+Originator: tcraig
+Date: Sun Jun 10 23:09:50 MDT 2007
+Model: datm7
+Version: datm7_070610
+One-line summary: seq clm mods and performance improvements
+Changes made:
+
+M      datm_phys.F90
+M      datm_main.F90
+M      atm_comp_mct.F90
+M      datm_init.F90
+- remove newdata bcast by pushing bcast into dshr_dataIn_readLBUB
+- open /dev/null on non root pes for stdout in datm_main.F90, doesn't
+  work in sequential system, need to modify stdout writes to focus
+  on root pe only unless there is an error
+- fixes for seq clm mode, move call of eshr_timemgr_clockDateInSync
+- add new logic for doFill, will set doFill to false if fill nwts = 0
+
+================================================================================
+
+Originator: kauff
+Date: Thu May 31 14:18:33 MDT 2007
+Model: datm7
+Version: datm7_070531
+One-line summary: bug fix wrt non-end-of-run restart files
+Changes made:
+
+- datm_run.F90 ~ bug fix wrt non-end-of-run restart files
+
+=============================================================================
+
+Originator: mvertens
+Date: Wed May  2 20:43:04 MDT 2007
+Model: datm7
+Version: datm7_070503
+One-line summary:  removed infobuf references from atm_comp_mct.F90
+Changes made:
+
+- no longer needed any references to infobufs in atm_comp_mct.F90 since these
+  are now no longer in the sequential system	
+
+================================================================================
+	
+Originator: kauff
+Date: Wed May  2 15:16:14 MDT 2007
+Model: datm7
+Version: datm7_070502
+One-line summary:  minor change to make T62 TN460 b4b w/ non-parallel version
+Changes made:
+
+- minor change to make T62 TN460 b4b w/ non-parallel version, namely
+  when possible (T62) simply copy (don't map) u,v,qsat correction factors
+  changes in datm7_physTN460.F90 only
+
+================================================================================
+
+Originator: mvertens
+Date: Mon Apr 30 21:35:50 MDT 2007
+Model: datm7
+Version: datm7_070430
+One-line summary:  Put in changes for sequential CCSM 
+Changes made: 
+
+- Put in changes for sequential CCSM triggered by the #ifdef SEQ_MCT flag   
+   M  datm_main.F90
+   M  datm_msg.F90
+   A  atm_comp_mct.F90
+   D  datm_esmf.F90.hide
+   M  datm_init.F90
+	
+================================================================================
+
+Originator: kauff
+Date: Wed Apr 18 16:47:21 MDT 2007
+Model: datm7
+Version: datm7_070418
+One-line summary:  datm7 is now parallel, add new CPLHIST mode
+Changes made:
+
+- migrate datm7p_070418 branch code (parallel datm7) to datm7 main trunk
+- add CPLHIST mode: a copy-all + default values for optional atm->cpl fields
+- fixes bugz #437 (restart files one timestep late)
+
+================================================================================
+
+Originator: kauff
+Date: Fri Feb  2 16:56:40 MST 2007
+Model: datm7
+Version: datm7_070202
+One-line summary: introduce 2 run phases 
+Changes made:
+
+- now has 2 run phases (which helps load-balance I-cases)
+- datm_phys.F90 ~ minimize save statements
+- datm_phys.F90 ~ new timers
+
+================================================================================
+
+Originator: tcraig
+Date: Tue Oct 25 02:11:41 EDT 2006
+Model: datm7
+Version: datm7_061025
+One-line summary: modify save statments for pgi compiler bug
+Changes made:
+
+Mods for Cray vectorizaion:
+- modify save statements for pgi compiler bug and general cleanup
+
+================================================================================
+
+Originator: kauff
+Date: Mon Oct 16 18:21:07 MDT 2006
+Model: datm7
+Version: datm7_061016
+One-line summary: add Cray compiler directives for vector optimization
+Changes made:
+
+Mods for Cray vectorizaion:
+- datm_physCLMNCEP/TN460: add Cray !dir$  & !cdir
+- datm_physCLMNCEP: replace F90 array syntax with explicit loops
+
+================================================================================
+
+Originator: kauff
+Date: Thu Sep 21 16:33:19 MDT 2006
+Model: datm7
+Version: datm7_060921
+One-line summary: remove SPMD if-def's wrt MPH/threading (model is not threaded)
+Changes made:
+
+- remove SPMD if-def's wrt MPH/threading (model is not threaded)
+
+================================================================================
+
+Originator: kauff
+Date: Fri Sep 15 12:40:23 MDT 2006
+Model: datm7
+Version: datm7_060915
+One-line summary:  add program/subroutine if-def's to support SPMD
+Changes made:
+
+- add program/subroutine if-def's to support SPMD
+
+================================================================================
+
+Originator: kauff
+Date: Wed Aug 16 15:58:06 MDT 2006
+Model: datm7
+Version: datm7_060816
+One-line summary: fix reshape "bug" on phoenix & lightning
+Changes made:
+
+- in datm_msg.F90 ~ remove whitespace in reshape((/"A","B","C"/),...
+
+================================================================================
+
+Originator: kauff
+Date: Fri Jul 28 17:28:47 MDT 2006
+Model: datm7
+Version: datm7_060728
+One-line summary: add *optional* msg-passing fields for bio/geo work: co2 & dms 
+Changes made:
+
+- add *optional* msg-passing fields for bio/geo work: co2 & dms 
+
+================================================================================
+
+Originator: kauff
+Date: Fri Jun  2 14:47:15 MDT 2006
+Model: datm7
+Version: datm7_060602
+One-line summary: changed CVS keyword comments to SVN keywords
+Changes made:
+
+- sets domain mask & land = 1.0 which is necessary when using new domain.lnd files
+- assure rain & precip >= 0 -- CLM crashes with any negative value no matter how small
+
+================================================================================
+
+Originator: kauff
+Date: Fri Apr 21 17:21:42 MDT 2006
+Model: datm7
+Version: datm7_060421
+One-line summary: strong-type *all* real literal constants
+Changes made:
+
+- strong-type *all* real literal constants
+- note: all variable declarations were already strong typed
+
+================================================================================
+
+Originator: kauff
+Date: Thu Mar  9 19:56:33 MST 2006
+Model: datm7
+Version: datm7_060309
+One-line summary: changed CVS keyword comments to SVN keywords
+Changes made:
+
+- selective strong-typing of literal constants in datm_init as per ORNL for
+  running on Cray
+
+================================================================================

@@ -1,0 +1,21 @@
+Setting configuration directory to /glade/u/home/nperlin/CCSM/ccsm4_0_hr14/scripts
+
+*************************************************** 
+*  WARNING: This is NOT a PUBLIC VERSION of CCSM  * 
+*    STOP NOW unless you have proper permission   * 
+***************************************************
+
+Horizontal grid specifier: 0.9x1.25_gx1v5.
+***********************************************************
+Desc  : fully active PetaApps ATM IE configuration with low-resolution ocean 
+Status: compset J_LOWRES_PETA is  
+***********************************************************
+
+Compset specifier: JLR.
+Machine specifier: yellowstone.
+Creating /glade/p/work/nperlin/CCSM4_EXP/IE10 
+ 
+Locking file /glade/p/work/nperlin/CCSM4_EXP/IE10/env_case.xml 
+Successfully created the case for yellowstone 
+create_xml done.
+`./newcase.csh' -> `/glade/p/work/nperlin/CCSM4_EXP/IE10/README.case'

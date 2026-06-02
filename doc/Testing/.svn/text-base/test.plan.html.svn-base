@@ -1,0 +1,748 @@
+<html>
+
+<head>
+<title>CCSM Test Plan</title>
+</head>
+
+<body bgcolor="#FFFFFF">
+
+<h1 ALIGN="CENTER"><a name="top"></a>CCSM TEST PLAN<br>
+(IEEE-829 Format)</h1>
+
+<p ALIGN="left">
+1.  <a href="#1">  Test Plan Identifier                                  </a><br>
+2.  <a href="#2">  References                                            </a><br>
+3.  <a href="#3">  Introduction                                          </a><br>
+4.  <a href="#4">  Test Items                                           </a><br>
+5.  <a href="#5">  Software Risk Issues                                  </a><br>
+6.  <a href="#6">  Features to be Tested                                </a><br>
+7.  <a href="#7">  Features not to be Tested                            </a><br>
+8.  <a href="#8">  Approach                                              </a><br>
+9.  <a href="#9">  Item Pass/Fail Criteria                              </a><br>
+10. <a href="#10"> Suspension Criteria and Resumption Requirements       </a><br>
+11. <a href="#11"> Test Deliverables                                    </a><br>
+12. <a href="#12"> Remaining Test Tasks                                 </a><br>
+13. <a href="#13"> Environmental Needs                                   </a><br>
+14. <a href="#14"> Staffing and Training Needs                           </a><br>
+15. <a href="#15"> Responsibilities                                      </a><br>
+16. <a href="#16"> Schedule                                              </a><br>
+17. <a href="#17"> Planning Risks and Contingencies                      </a><br>
+18. <a href="#18"> Approvals                                             </a><br>
+19. <a href="#19"> Glossary                                              </a></p>
+
+<h1 ALIGN="CENTER">Sample Master Test Plan</h1>
+
+<!------------------------------------------------------><hr><h2><u>
+     1. TEST PLAN IDENTIFIER                             <a name="1">
+<!------------------------------------------------------></a></u></h2>
+
+
+This is <b> CCSM2.0.test.plan </b>the Community Climate System Model
+test plan: <br><br>
+
+CCSM2.0.test.plan consists of eight test suites:
+
+<ol TYPE="A">
+<li><b>  Unit test</b>:             Unit tests within individual CCSM component models.
+<li><b>  Component test</b>:        System test of individual CCSM component models.
+<li><b>  Tag test</b>:              System test of CCSM model when given a new CVS tag. 
+<li><b>  Documentation test</b>:    System test of CCSM documentation
+<li><b>  Data test</b>:             System test of CCSM input data sets
+<li><b>  Port test</b>:             System test of CCSM when ported to a new computer platform.
+<li><b>  Scientific validation</b>: Scientific validation of the CCSM system.
+<li><b>  Release test</b>:          All CCSM system tests + scientific validation before a CCSM release.
+</ol>
+
+History: <p>
+CCSM2.0.test.plan     Sep 2002   Lawrence Buja, Wei Yu, Tony Craig
+
+<!------------------------------------------------------><hr><h2><u>
+     2. REFERENCES                                       <a name="2">
+<!------------------------------------------------------></a></u></h2>
+
+<li><a href=http://www.ccsm.ucar.edu/testing/>   CCSM Testing page   (www.ccsm.ucar.edu/testing) </a>
+<li><a href=http://www.ccsm.ucar.edu/management/>CCSM Project plan   (www.ccsm.ucar.edu/management) </a>
+<li><a href=http://www.ccsm.ucar.edu/~csm>       CCSM Requirements   (www.ccsm.ucar.edu/~csm <font color=red >local access only)</font>  </a>
+<li><a href=http://www.ccsm.ucar.edu/~csm>       CCSM Developers website  (www.ccsm.ucar.edu/~csm <font color=red>local access only)</font> </a>
+<li><a href=http://www.ccsm.ucar.edu/csm/working_groups/Software/dev_guide/dev_guide/> CCSM Software Developer's Guide  </a>
+<li><a href=http://www.ccsm.ucar.edu/csm/models/index.html#components> CCSM Component Models Web Pages  </a>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     3. INTRODUCTION                                     <a name="3">
+<!------------------------------------------------------></a></u> </h2>
+
+
+The Community Climate System Model (CCSM) is an integrated suite of
+scientific software for simulating the past, present and future climates
+of the Earth.  The CCSM consists of 4 dynamical climate-system component
+models (atmosphere, ocean, sea-ice, land) linked and coordinated by a
+fifth CCSM component, the coupler.  Every model component has one or
+more small data-cycling versions (data models) that can be substituted
+in its place.  A CCSM configuration consists of some combination of
+dynamical and data models with the "full CCSM" being the coupler running
+with all dynamical models.  The CCSM package is complete by sample CCSM
+run-scripts and detailed documenation covering both the individual CCSM
+components and the complete CCSM system.
+
+Each of the CCSM components are undergoing continuous development on an
+individual basis to improve both the scientific and software performance
+of the component.  Accordingly, the CCSM test suites are designed to
+verify requirements satisfaction for all of the CCSM elements at
+different levels of development.
+
+Individual component development efforts are coordinated by their
+respective Change Control Boards (CCBs).  All of the individual CCSM
+components are maintained under CVS (Concurrent Versions System,
+www.cvshome.org) with the different component versions being identified
+by their CVS tag number.  
+
+As new component versions are tagged, quality assurance of the component
+is carried out by the individual developers via <s><font color=red
+>"unit tests"</font></s> and by the component liaison via <s><font
+color=red >"component tests"</font></s>.  Details of the unit and
+component tests are specified by the components CCB.  Both unit and
+component testing are carried out BEFORE the tag to which the testing
+applies is created.  Unit and components tests are typically carried out
+on a daily to weekly basis.
+
+A "CCSM tag" is a collection of individual component CVS tags that are
+expected to work together properly from both a scientific and software
+viewpoint.  CCSM tags identify incremental stages in CCSM development
+and generally appear on a 1 to 3 week time-scale for internal use by
+CCSM developers.  A CCSM tag is created after all of the components have
+passed their individual unit and component tests.  System testing of a
+new CCSM tag, known as a <s><font color=red >"tag test" </font></s>
+evaluates whether the new CCSM tag satisfies the current CCSM software
+requirements.  A "tag test" is carried out AFTER the new CCSM tag is
+created.  If the CCSM tag does not pass its tag test, the problems are
+addressed, a new tag is created and the tag test is run on the new tag.
+
+A CCSM <s><font color=red >"port test"</font></s> verifies that a port
+of a CCSM tag to a new or non-NCAR computer platform is correct.  A port
+test involves comparing the the rate of divergence between a standard
+CCSM control run and a control run with perturbed initial data on a
+known machine with the rate of divergence between a standard control run
+made on the known computer and the same run made on the new computer.
+Port tests are run both when new computer platforms become available and
+as part of the CCSM release test suite described below.
+
+A CCSM <s><font color=red >"documentation test"</font></s> verifies that
+the CCSM documentation is current and can correctly generate itself into
+both postscript and html formats.  CCSM documentation consists both of
+individual component documentation and the overall CCSM documentation.
+Documentation tests are run as part of the CCSM release test suite.
+
+A CCSM <s><font color=red >"data test"</font></s> verifies that a
+collection of CCSM initial and boundary data assembled the CCSM
+documentation is complete and can correctly untar itself into the proper
+inputdata directories.  Data tests are run as part of the CCSM release
+test suite.
+
+CCSM <s><font color=red >"scientific validation"</font></s> tests are
+carried out when the CCSM scientists determine the model has changed
+enough to warrant the investment.  Scientific validation tests are
+applied and evaluated on a component-by-component basis.  Scientific
+validation means conducting a detailed comparison of the scientific
+behavior of the CCSM with both observed climate and the climate produced
+previous CCSM versions.  This step can be very expensive because it
+involves running the models for decades to centuries.
+
+A <s><font color=red >"CCSM release"</font></s> is a benchmark CCSM tag
+indicating a trusted, well-tested, version of the CCSM.  A CCSM release
+is usually accompanied by collections of initial and boundary condition
+files and documentation upgrades.  CCSM releases can be either
+"internal" or "public".  Internal releases will contain code which CCSM
+scientists are not yet prepared to put into the public domain.  Public
+releases immediately enter the public domain.  A CCSM "release test"
+includes tag testing, port testing, documentation testing and data
+testing done PRIOR to the creation of a release tag.  If the release
+contains significant scientific changes to the previous release, a
+scientific validation will also be carried out.  CCSM release
+time-scales are usually measured in years.
+
+
+
+CCSM2.0.test.plan applies to CCSM tags subsequent to CCSM2.0.1 (ccsm2.0.beta56).  
+
+
+
+
+</font>
+
+<!------------------------------------------------------><hr><h2><u>
+     4. TEST ITEMS                                       <a name="4">
+<!------------------------------------------------------></a></u> </h2>
+
+<ol TYPE="A">
+<li><p> <b> The version of the model is correct and each component has the correct release tag. </b> </li>
+<p></p>
+<li><p> <b> The following documents are complete and can be observed and download from the release web page. 
+"html","pdf", and "ps" format correctness must be verified. </b> </li>
+<ul>
+<li>    CCSM* Users Guide                                         </li>
+<li>    cpl*  Users Guide, Code Reference, Scientific Description   </li> 
+<li>    atm*  Users Guide, Code Reference                             </li> 
+<li>    ocn*  Users Guide, Code Reference, Scientific Description</li> 
+<li>    ice*  Users Guide, Code Reference, Scientific Description    </li> 
+<li>    lnd*  Users Guide, Code Reference                         </li> 
+<li>    Instructions for using CVS with release</li> 
+<li>    datm* model Users Guide, Code Reference, Scientific Desc </li> 
+<li>    dlnd* model Users Guide, Code Reference, Scientific Desc </li> 
+<li>    dice* model Users Guide, Code Reference, Scientific Desc </li> 
+<li>    docn* model Users Guide, Code Reference, Scientific Desc </li> 
+<li>    latm* model Users Guide, Code Reference, Scientific Desc </li> 
+</ul>
+<p></p>
+<li><p> <b> The following functions work correctly in the release page. </b></li>
+<ul>
+<li>  CCSM download page with legal acceptance mechanism        </li>
+<li>  Download CCSM source code and data package correctly 
+<li>  All links are active and correct         </li>
+</ul>
+<p></p>
+<li><p> <b> GUI provides the following model configurations:  </b> </li>
+<ul>
+<li>  A:data(atm,lnd,ice,ocn) </li>
+<li>  B:active(atm,lnd,ice,ocn) </li>
+<li>  C:data(atm,lnd,ice)+active(ocn) </li>
+<li>  D:data(atm,lnd,ocn)+active(ice) </li>
+<li>  F:data(ice,ocn)+active(atm,lnd) </li>
+<li>  G:data(atm,lnd)+active(ocn,ice) </li>
+<li>  H:data(lnd,ice,ocn)+active(atm) </li>
+<li>  I:data(atm,ice,ocn)+active(lnd) </li>
+<li>  J:data(atm,lnd,ocn)+active(ice) </li>
+<li>  K:data(ocn)+active(atm,lnd,ice) </li>
+<li>  M:data(lnd,ocn)+active MixedLayerOcean(ice)+latm </li>
+</ul>
+<p></p>
+<li><p> <b> Finish the following model tests for all of the configurations:</b> </li>
+<ul>
+<li>  Validation of the model output from scientists. </li>
+<li>  All configurations must pass the startup, branch and startup-restart tests. </li>
+<li>  Bit-for-bit match with the former version if possible. </li>
+<li>  All of the input data are packed together. </li>
+<li>  The release gui can run correctly for all configurations. </li>
+</ul>
+<p></p>
+<li><p> <b> Additional tests: </b> </li>
+<ul>
+<li> SGI and IBM machine production test. </li>
+<li> Simulate the current climate correctly. </li>
+<li> Climate must be stable and earth-like</li>
+<li> Tool/document to find best task geometry for each resolution for each supported machine, load balancing, efficiency. </li>
+<li> Verify OPENMP/MPI parallelization status</li>
+</ul>
+</ol>
+</font>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     5. SOFTWARE RISK ISSUES                             <a name="5">
+<!------------------------------------------------------></a></u> </h2>
+
+<ol TYPE="A">
+  <ol TYPE="A">
+    <li>Lack of CCSM Requirements to test to.
+    <li>Lack of explict model development roadmap.
+    <li>Lack of unit testing capability or definition.
+    <li>Lack of defined component testing capability for most components (no plans or pass/fail criteria)
+    <li>Inability of tests to adequately test the available options.
+    <li>Introduction of modifications which pass individual component tests but break the coupled model.
+    <li>Inability to do CCSM error-growth testing.
+    <li>Possibility of test not specifically exercising new code modifications/options
+  </ol>
+</ol>
+</font>
+
+<!------------------------------------------------------><hr><h2><u>
+     6. FEATURES TO BE TESTED                            <a name="6">
+<!------------------------------------------------------></a></u> </h2>
+
+<b>Risk level: (H, M, L)</b>
+<p>
+<ol TYPE="A">
+<li><p> <b> The documents are complete and can be reviewed and downloaded from the release web page. (M)</b>
+</li>
+<li><p> <b> CCSM and data can be downloaded from the release webpage. (H)</b>
+</li>
+<li><p> <b> Correct link to standalone pages for cam and clm release. (L)</b>
+</li>
+<li><p> <b> Check the version of the model and each component has the correct release tag. (H)</b>
+</li>
+<li><p> <b> GUI works correct on specific platforms. (H)</b>
+</li>
+<li><p> <b> The model can be built and running normally. (H) </b>
+</li>
+<li><p> <b> The input data package is complete for model running. (H)</b>
+</li>
+<li><p> <b> The validation of model prediction. (L)</b>
+</li>
+<li><p> <b> The model has the funcition of restart and continue run.  (H)</b>
+</li>
+<li><p> <b> Bit-for-bit match with former version. (H)</b>
+</li>
+<li><p> <b> The correct running of the GUI with all configuration. (H)</b>
+</li>
+<li><p> <b> Exact restart with all configuration.   (H)</b>
+</li>
+<li><p> <b> Differnce of the model result comparing with the former version. (L)</b>
+</li>
+<li><p> <b> Performance of the model. (L)</b>
+</li>
+<li><p> <b> Energy and Mass conservation. (L)</b>
+</li>
+<li><p> <b> Simulate the current climate correctly. (L)</b>
+</li>
+<li><p> <b> Climate must be stable and earth-like. (L)</b>
+</li>
+</ol>
+</font>
+
+
+
+<!------------------------------------------------------><hr><h2><u>
+     7. FEATURES NOT TO BE TESTED                        <a name="7">
+<!------------------------------------------------------></a></u> </h2>
+
+<ol TYPE="A">
+<li><b> All of the documents are complete and can be downloaded from the release web page. html, pdf, and ps format correctness.
+<li><b> Correctness of all model configurations from A to M.
+<li><p> Tool/document to find best task geometry for each resolution for each supported machine, load balancing, efficiency. 
+<li><p> Verify OPENMP/MPI parallelization status
+</li>
+</b>
+</ol>
+</font>
+</font>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     8. APPROACH                                         <a name="8">
+<!------------------------------------------------------></a></u> </h2>
+
+
+
+
+<h4>Testing Levels</h4>
+
+<p>The testing for the Community Climate System Model consist of Unit, Component, Tag,
+Release and CCSM Validation test levels.   Unit and Component tests will be carried
+out by liaisons for the individual componenet models.  Tag and Release tests are to
+be carried out by the CCSM CSEG testing team.  CCSM Validation tests are carried out
+under the direction of the CCSM scientists.
+
+
+
+<p>UNIT TESTING will be done by the individual component developers and
+will be approved by the development team leader. Proof of unit testing
+(test case list, sample output, data printouts, defect information) must
+be provided by the programmer to the team leader before unit testing
+will be accepted and passed on to the test person. All unit test
+information will also be provided to the component liaison test person.</p>
+
+<p>COMPONENT TESTING will be performed by the CCSM component model
+liaisons.  Component testing consists of running an individual component
+in stand-alone mode or coupled to data models, to verify that the
+individual component is performs correctly.  The component must
+successfully pass the component tests before the component tag can be
+accepted into the CCSM.  Pointers to the component test results will be
+included in the component tag sheet.
+
+
+
+<p>TAG TESTING will be performed by the CCSM test lead to verify.  Tag
+tests will be generated with the "test GUI" (
+.../scripts/gui/ccsm_gui.pl) to exercise the various CCSM configurations
+at different resolutions on the supported platforms.  In the absence of
+formal requirements, the complete CCSM system will be tested for the
+ability to build without error, run a startup run and exhibit exact
+branching and restart capability.  The startup-branch-startup-restart
+test will be applied to all of the supported CCSM configurations on all
+of the supported platforms.
+<p>
+
+
+
+
+<p>RELEASE TESTING will be performed by the CCSM test lead.  Release testing
+verifies correctness of a CCSM release package.  This includes the release
+web page, the model code tar file, the model inputfile tar files and
+all documentation.  The release package will be tested for out-of-the-box
+build and runs on the supported platforms.
+
+<P>CCSM VALIDATION TESTING is scheduled by the CCSM scientists to verify
+the control climate of the CCSM from a scientific sense.
+
+</font>
+
+<!------------------------------------------------------><hr><h2><u>
+     9. ITEM PASS/FAIL CRITERIA                          <a name="9">
+<!------------------------------------------------------></a></u> </h2>
+
+<ol TYPE="A">
+<b>
+<li><p> The documents for each component are complete. The formats of the documents are correct.
+<li><p> All of the link in the release page are added correctly.
+<li><p> The model can be built and run successfully.
+<li><p> The model has exact restart.
+<li><p> Control run must be bit-for-bit match with former version if possible.
+<li><p> All of the input data are packed.
+</li>
+</b>
+</ol>
+</font>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     10. SUSPENSION CRITERIA AND RESUMPTION REQUIREMENTS  <a name="10">
+<!------------------------------------------------------></a></u> </h2>
+
+
+If one of the following problems occurs, testing will be halted. The test will be continued after the problems are solved. 
+<ol TYPE="A">
+<b>
+<li><p> Scientific validation of model results failed.
+<li><p> The componet are not tagged correctly.
+<li><p> GUI does not work correctly.
+<li><p> One of the model configuration fialed for restart test.
+<li><p> Input data has the problems: miss or incorrect.
+<li><p> One of the model configuration failed for built or running.
+</b>
+</ol>
+</font>
+
+
+
+
+<!------------------------------------------------------><hr><h2><u>
+     11. TEST DELIVERABLES                               <a name="11">
+<!------------------------------------------------------></a></u> </h2>
+
+<ol TYPE="A">
+<b>
+<li><p> Acceptable test plan.
+<li><p> Validation of model output and sample of model result.
+<li><p> CCSM release web page.
+<li><p> Documets of the each component.
+<li><p> Source code of the CCSM and all input data.
+<li><p> Test tools and their documents. 
+<li><p> Problem repoprts and corrective actions.
+</li>
+</b>
+</ol>
+</font>
+
+
+
+
+<!------------------------------------------------------><hr><h2><u>
+     12. REMAINING TEST TASKS                            <a name="12">
+<!------------------------------------------------------></a></u> </h2>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     13. ENVIRONMENTAL NEEDS                             <a name="13">
+<!------------------------------------------------------></a></u> </h2>
+
+
+Following environmental are needed for this test plan:
+<ol TYPE="A">
+   <li><p> At least one of the parallel machines are available: IBM SP or SGI parallel machine.
+   <li><p> All of the components are tagged together from the communities.
+   <li><p> On SGI machine, below mpt1.6.0.0 version.
+   <li><p> Necessary software installed on testing machine: gmake, netcdf library.
+   <li><p> Installed Perl/TK for running GUI.
+   <li><p> Access to MSS storage.
+</ol>
+
+</font>
+
+<!------------------------------------------------------><hr><h2><u>
+     14. STAFFING AND TRAINING NEEDS                     <a name="14">
+<!------------------------------------------------------></a></u> </h2>
+
+
+
+The following staff will carry out the following tests:
+<ol TYPE="A">
+ <li><p>UNIT TESTING will be done by the individual component developers
+ <li><p>COMPONENT TESTING will be performed by the CCSM component model liaisons. 
+ <li><p>TAG TESTING will be performed by the CCSM test lead.
+ <li><p>RELEASE TESTING will be performed by the CCSM test lead.
+ <li><P>CCSM VALIDATION TESTING is coordinated by the CCSM scientists.
+</ol>
+
+No specific training is needed to carry out these tests
+
+
+</font>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     15. RESPONSIBILITIES                                <a name="15">
+<!------------------------------------------------------></a></u> </h2>
+
+
+
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP"><strong>Activity</strong></td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER"><strong>Individual<br>developer</strong></td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER"><strong>Component<br>Liason</strong></td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER"><strong>Test<br> Team</strong></td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER"><strong>CSEG<br>  Lead</strong></td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER"><strong>CCSM<br> Scientists</strong></td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Overall Test Documentation &amp; Execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Change Control and regression testing</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Tag test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Release test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Component test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Unit test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">CCSM Scientific validation</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+  </tr>
+</table>
+<p>
+The CSEG lead and the CSEG testing lead are responsible for establishing
+the overall CCSM testing strategy.  The testing lead will carry out the
+CCSM tag and release level tests.
+<p>
+The CSEG lead and the Component liasons are responsible for development
+of both component and unit test plans.  The Component liasons will carry
+out the component tests and the CSEG lead will accept or reject
+component upgrades to the CCSM based on the component testing results.
+The individual component developers will carry out unit testing of the
+code they are working on and component liasons will accept or reject the
+unit test results before carrying out their component testing.
+
+</font>
+
+
+<p>
+
+<!------------------------------------------------------><hr><h2><u>
+     16. SCHEDULE                                        <a name="16">
+<!------------------------------------------------------></a></u> </h2>
+
+
+<ol TYPE="A">
+  <ol TYPE="A">
+    <li>CCSM unit testing turnaround should be no more than 1 hour
+    <li>CCSM component testing turnaround should be no more than "overnight".
+    <li>CCSM tag testing turnaround should be no more than "overnight".
+    <li>CCSM release testing turnaround should be no more than 5 days.
+  </ol>
+</ol>
+
+
+
+</font>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     17. PLANNING RISKS AND CONTINGENCIES                <a name="17">
+<!------------------------------------------------------></a></u> </h2>
+
+
+
+
+<ol TYPE="A">
+  <ol TYPE="A">
+    <li>Lack of time between tagging & release to carry out testing.
+    <li>Responsible personnel out of office during time-critical test period.
+    <li>Feature-creep, late-arriving requirements
+    <li>Unannounced additions to component models.
+  </ol>
+</ol>
+
+
+
+</font>
+
+
+<!------------------------------------------------------><hr><h2><u>
+     18. APPROVALS                                       <a name="18">
+<!------------------------------------------------------></a></u> </h2>
+
+
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP"><strong>Activity</strong></td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER"><strong>Individual<br>developer</strong></td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER"><strong>Component<br>Liason</strong></td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER"><strong>Test<br> Team</strong></td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER"><strong>CSEG<br>  Lead</strong></td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER"><strong>CCSM<br> Scientists</strong></td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Overall Test Documentation &amp; Execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Change Control and regression testing</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Tag test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Release test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Component test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">Unit test documentation &amp; execution</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+  </tr>
+  <tr>
+    <td WIDTH="52%" VALIGN="TOP">CCSM Scientific validation</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="9%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="10%" VALIGN="TOP"><p ALIGN="CENTER">&nbsp;</td>
+    <td WIDTH="11%" VALIGN="TOP"><p ALIGN="CENTER">X</td>
+  </tr>
+</table>
+<p>
+</font>
+
+
+
+<!------------------------------------------------------><hr><h2><u>
+     19. Glossary                                        <a name="19">
+<!------------------------------------------------------></a></u> </h2>
+
+
+<pre>
+archive        - a phase of the CCSM production process in which model
+                 output is moved from the executable directory to a
+                 local disk before being saved to the local long-term
+                 storage system.  See also ccsm_archive.
+$ARCH          - local hardware architecture, typically IBM, SGI, CPQ,
+                  etc.
+$ARCROOT       - full path to the archival directory.  See also archive
+                     and ccsm_archive.
+$CASE          - experiment or case name.
+ccsm_archive   - a script that archives model output.  See also archive.
+ccsm_joe       - a CASE-dependent CCSM resource file containing the
+                     environment variable values used during the CCSM
+                     run. ccsm_joe is written by the main run script
+                     each time the script is executed.  Used as a
+                     debugging tool and resource file.
+$CSMDATA       - full path to the inputdata directory.
+$CSMEXE        - full path to the top directory where CCSM is going to
+                      run.
+$CSMROOT       - full path to the top directory of the source code
+                      release.
+harvester      - a phase of the CCSM production process in which model
+                      output is moved from local disk to the local
+                      long-term storage system.  The harvester script is
+                      named $SCRIPTS/$CASE.har.
+$MACH          - machine name, typically blackforest, seaborg, nirvana,
+etc.
+                     main run script - The C-shell scripts which runs
+                     the CCSM.  In the CCSM distribution, the example
+                     run script is $SCRIPTS/test.a1.run.
+$MODELS        - always ``atm lnd ice ocn cpl'' currently.
+$NTASK         - the number of MPI tasks for each model, set in the main
+                       run script.
+$NTHRD         - the number of OpenMP threads for each MPI task for each
+                       model.  Set in the main run script.
+$OS            - local operating system, typically AIX, IRIX64, etc.
+$RUNTYPE       - environment variable set in the main run script to
+                      describe the type of the run, can be startup,
+                      branch, hybrid, or continue.
+$SCRIPTS       - full path to the scripts directory (often this is
+                      $CSMROOT/scripts).
+$SETUPS        - the version of the models to be used in the main run
+                      script.  typically cpl, lnd/dlnd, ice/dice,
+                      ocn/docn and atm/datm/latm.
+$SITE          - location, typically ncar, lanl, nersc, etc.  The main
+                     run script attempts to set this automatically based
+                     on known site.  $SITE is used by the Gnu Makefile
+                     to enable site specific commands.
+test.a1.har    - the harvester script called from the main run script.
+                     See also archive and harvester.
+
+test.a1.run    - the name of the main run script in the example test.a1
+                     case.
+</pre>
+
+</font>
+</body>
+</html>

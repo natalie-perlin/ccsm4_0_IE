@@ -1,0 +1,41 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/stubs/trunk_tags/stubs1_2_01/slnd/cpl_mct
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:39:35.452116Z
+18191
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+lnd_comp_mct.F90
+file
+
+
+
+
+2011-11-03T17:50:58.000000Z
+fb99dad47f8ea17a630fca33e7423895
+2009-09-07T19:39:35.452116Z
+18191
+tcraig
+has-props
+

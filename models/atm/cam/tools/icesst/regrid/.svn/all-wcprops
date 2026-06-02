@@ -1,0 +1,107 @@
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid
+END
+map_i.f90
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/map_i.f90
+END
+REGRID.pl
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/REGRID.pl
+END
+CREATE_DIMS_GAU.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/CREATE_DIMS_GAU.ncl
+END
+CREATE_DIMS_REG.ncl
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/CREATE_DIMS_REG.ncl
+END
+precision.f90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/precision.f90
+END
+wrap_nf.f90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/wrap_nf.f90
+END
+ao.f90
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/ao.f90
+END
+binf2c.f90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/binf2c.f90
+END
+area_ave.f90
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/area_ave.f90
+END
+lininterp.f90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/lininterp.f90
+END
+cell_area.f90
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/cell_area.f90
+END
+ao_i.f90
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/ao_i.f90
+END
+max_ovr.f90
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/max_ovr.f90
+END
+regrid.f90
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/regrid.f90
+END
+interp_driver.f90
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/interp_driver.f90
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/Makefile
+END
+err_exit.f90
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/!svn/ver/26021/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/tools/icesst/regrid/err_exit.f90
+END

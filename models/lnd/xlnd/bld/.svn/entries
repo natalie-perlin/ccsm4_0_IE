@@ -1,0 +1,41 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/dead7/trunk_tags/dead7_4_01/xlnd/bld
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2009-09-07T19:42:00.413185Z
+18198
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+xlnd.template
+file
+
+
+
+
+2011-11-03T17:50:24.000000Z
+e7559566608baeff2acd9e9cde21a0da
+2009-09-07T19:42:00.413185Z
+18198
+tcraig
+has-props
+

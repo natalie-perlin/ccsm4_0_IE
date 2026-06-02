@@ -1,0 +1,123 @@
+<streamstemplate>
+  <general_comment>
+      ----------------------------------------------------------------------
+      streams template for docn7 in CCSM3.x
+      ----------------------------------------------------------------------
+      SVN: $Id: docn.template.streams.xml 6994 2007-10-19 23:30:17Z kauff $
+      SVN: $URL: https://svn-ccsm-models.cgd.ucar.edu/scripts/trunk_tags/scripts_071115/ccsm_utils/Components/docn.template.streams.xml $
+      ----------------------------------------------------------------------
+   </general_comment>
+<!----------------------------------------------------------------------------->
+<stream datasource="HURRELL">
+   <comment>
+      Stream description file for Hurrell SST/ifrac data
+   </comment>
+   <dataSource>
+      Hurrell
+   </dataSource>
+   <domainInfo>
+      <variableNames>
+         time time
+         lon  lon
+         lat  lat
+         area area
+         mask mask
+      </variableNames>
+      <filePath>
+         DIN_LOC_ROOT/ocn/docn7/SSTDATA
+      </filePath>
+      <fileNames>
+         hurrell_sst_ifrac.1x1.050606.nc
+      </fileNames>
+   </domainInfo>
+   <fieldInfo>
+      <variableNames>
+         sst    t
+      </variableNames>
+      <filePath>
+         DIN_LOC_ROOT/ocn/docn7/SSTDATA
+      </filePath>
+      <fileNames>
+         hurrell_sst_ifrac.1x1.050606.nc
+      </fileNames>
+   </fieldInfo>
+</stream>
+<!----------------------------------------------------------------------------->
+<stream datasource="HADLEY">
+   <comment>
+      Stream description file for Hurrell SST/ifrac data
+   </comment>
+   <dataSource>
+      Hadley
+   </dataSource>
+   <domainInfo>
+      <variableNames>
+         time time
+         lon  lon
+         lat  lat
+         area area
+         mask mask
+      </variableNames>
+      <filePath>
+         DIN_LOC_ROOT/ocn/docn7/SSTDATA
+      </filePath>
+      <fileNames>
+         hadley.sst_ifrac.1870-2003.1x1.070608.nc
+      </fileNames>
+   </domainInfo>
+   <fieldInfo>
+      <variableNames>
+         SST_cpl    t
+      </variableNames>
+      <filePath>
+         DIN_LOC_ROOT/ocn/docn7/SSTDATA
+      </filePath>
+      <fileNames>
+         hadley.sst_ifrac.1870-2003.1x1.070608.nc
+      </fileNames>
+   </fieldInfo>
+</stream>
+<!----------------------------------------------------------------------------->
+<stream datasource="SOM.pop_frc">
+   <comment>
+      Dx7 stream description file
+   </comment>
+   <dataSource>
+      test/code-development stream data for docn7 SOM
+   </dataSource>
+   <domainInfo>
+      <variableNames>
+         time time
+         xc   lon
+         yc   lat
+         area area
+         mask mask
+      </variableNames>
+      <filePath>
+         DIN_LOC_ROOT/ocn/docn7/SOM
+      </filePath>
+      <fileNames                    >pop_frc.1x1d.090130.nc</fileNames>
+      <fileNames RESOLUTION="gx1v5" >pop_frc.gx1v5.070511.nc</fileNames>
+      <fileNames RESOLUTION="gx3v5" >pop_frc.gx3v5.051129.nc</fileNames>
+   </domainInfo>
+   <fieldInfo>
+      <variableNames>
+          T     t
+          S     s
+          U     u
+          V     v
+          dhdx  dhdx
+          dhdy  dhdy
+          hblt  h
+          qdp   qbot
+      </variableNames>
+      <filePath>
+         DIN_LOC_ROOT/ocn/docn7/SOM
+      </filePath>
+      <fileNames                    >pop_frc.1x1d.090130.nc</fileNames>
+      <fileNames RESOLUTION="gx1v5" >pop_frc.gx1v5.070511.nc</fileNames>
+      <fileNames RESOLUTION="gx3v5" >pop_frc.gx3v5.051129.nc</fileNames>
+   </fieldInfo>
+</stream>
+<!----------------------------------------------------------------------------->
+</streamstemplate>

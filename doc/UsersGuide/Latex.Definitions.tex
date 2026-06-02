@@ -1,0 +1,184 @@
+\documentclass[10pt]{article}
+\usepackage{makeidx,apalike,indentfirst}
+% Check to see if we are using PDFLaTeX
+\newif\ifpdf
+\ifx\pdfoutput\undefined
+   \pdffalse
+\else
+   \pdfoutput=1
+   \pdftrue
+\fi
+
+% Then act appropriately
+\ifpdf
+   \usepackage[pdftex]{graphicx}
+   \usepackage[pdftex]{hyperref}
+   \pdfcompresslevel=9
+   \hypersetup{colorlinks=true,filecolor=blue,urlcolor=blue,breaklinks=true}
+\else
+   \usepackage{graphicx}
+   \usepackage[dvips]{hyperref}
+\fi
+%
+
+\usepackage{html}
+\usepackage{graphics}
+%\usepackage[T1]{fontenc}
+\usepackage{longtable}
+\usepackage{epsfig}
+\pagestyle{headings}
+\textwidth 6.2in
+\textheight 8.5in
+\addtolength{\oddsidemargin}{-.75in}
+
+\makeindex
+\newcounter{number}
+\newenvironment{ccsmlist1}
+{\begin{list}{\bfseries\upshape \arabic{number} }{\usecounter{number}}}
+{\end{list}}
+
+% This is a modified definition of Ventry from The Latex Companion, p. 64
+\newenvironment{Ventry}[1]%
+{\begin{list}{}{\renewcommand{\makelabel}[1]{\textsf{##1:}\hfil}%
+   \settowidth{\labelwidth}{\textsf{#1:}}%
+   \setlength{\leftmargin}{4.2cm}%
+   \setlength{\labelwidth}{2.7cm}%
+   \setlength{\itemsep}{0pt}%
+   \setlength{\parsep}{0pt}}}%
+{\end{list}}
+
+% Define a \begin{invertedparagraphs}...\end{invertedparagraphs}
+% environment that's useful in bibliographies.
+
+%\newdimen\invertedparindent
+%\invertedparindent=20pt
+%\newenvironment{invertedparagraphs}{
+%\list{}
+% {\setlength{\listparindent}{-\invertedparindent}
+%\setlength{\leftmargin}{\invertedparindent}
+%\setlength{\labelwidth}{0pt}
+%\setlength{\labelsep}{0pt}
+%\setlength{\itemindent}{0pt}}
+% {\item\textbf{}\hspace{-\in%vertedparindent}}}{\endlist}
+%
+%\newdimen\zeroparindent
+%\zeroparindent=0pt
+%\newenvironment{zeroparagraphs}{
+%\list{}
+% {\setlength{\listparindent}{-\zeroparindent}%
+%\setlength{\leftmargin}{\zeroparindent}%
+%\setlength{\labelwidth}{0pt}%
+%\setlength{\labelsep}{0pt}%
+%\setlength{\itemindent}{0pt}}%
+% {\item\textbf{}\hspace{-\zeroparindent}}}{\endlist}
+
+\newenvironment{ccsmtabular}
+{\setlength{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{0.98in}p{4.5in}}\\
+}{\end{tabular}}
+
+\newenvironment{ccsmtabular0}
+{\setlength{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{0.2in}p{5in}}\\
+}{\end{tabular}}
+
+\newenvironment{ccsmtabular2}
+{\setlength{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{2in}p{3.8in}}\\
+}{\end{tabular}}
+
+\newenvironment{ccsmtabular3}
+{\setlength{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{3in}p{2.5in}}\\
+}{\end{tabular}}
+\newenvironment{ccsmtabular4}
+{\setlength{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{3.5in}p{2.0in}}\\
+}{\end{tabular}}
+\newenvironment{ccsmtabular5}
+{\setlength{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{5in}p{2in}}\\
+}{\end{tabular}}
+
+
+\newenvironment{ccsmverbatium}
+{\textbf{\itemindent}{0pt}
+ \setlength{\parindent}{0pt}
+ \begin{tabular}{p{0.9in}p{5in}}\\
+}{\end{tabular}}
+
+
+
+
+\def\Beginboxit
+   {\vbox\bgroup
+           \hrule
+           \hbox\bgroup
+                  \vrule \kern1.2pt %
+                  \vbox\bgroup\kern1.2pt
+   }
+
+\def\Endboxit{%
+                              \kern1.2pt
+                       \egroup
+                  \kern1.2pt\vrule
+                \egroup
+           \hrule
+         \egroup
+   }    
+
+
+\def\Beginverbox
+   {\vbox\bgroup
+           \hrule
+           \hbox\bgroup
+                  \vrule \kern1.2pt %
+                  \vbox\bgroup\kern1.2pt
+   \begin{verbatim}}
+
+\def\Endverbox{% 
+                \end{verbatim} 
+             \kern1.2pt
+                       \egroup
+                  \kern1.2pt\vrule
+                \egroup
+           \hrule
+         \egroup
+  }
+
+\newenvironment{boxit}{\Beginboxit}{\Endboxit}
+\newenvironment{verbox}{\Beginverbox}{\Endverbox}
+
+
+
+\begin{document}
+
+\bodytext{BGCOLOR=white LINK=#083194 VLINK=#21004A}
+
+\begin{titlepage}
+
+\begin{latexonly}
+\noindent\textbf {Community Climate System Model} \\
+\noindent\textbf {National Center for Atmospheric Research, Boulder, CO} \\
+\vspace{2in}
+\end{latexonly}
+
+\begin{center}
+{\Huge\textbf             {CCSM3.0 User's Guide}} \\
+\bigskip{\large\it\textbf {Mariana Vertenstein, Tony Craig, Tom Henderson, Sylvia Murphy, George R Carr Jr and Nancy Norton }}\\
+\bigskip{\large\textbf    {\htmladdnormallink{www.ccsm.ucar.edu}{http://www.ccsm.ucar.edu}}} \\
+\bigskip{\large\textbf    {\today}} \\
+\end{center}
+\vfill
+
+\end{titlepage}
+
+\tableofcontents
+\listoftables
+

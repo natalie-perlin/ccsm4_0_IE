@@ -1,0 +1,67 @@
+#! /bin/csh 
+#cmin#! /bin/csh -f 
+
+#===============================================================================
+# NCAR Yellowstone machine specific settings
+#===============================================================================
+
+
+# -------------------------------------------------------------------------
+# Environment variables for longer term output storage - edit anytime during run
+# -------------------------------------------------------------------------
+
+ setenv DOUT_L_MSNAME       `echo $CCSMUSER | tr '[a-z]' '[A-Z]'`
+ setenv DOUT_L_MSPWD        $DOUT_L_MSNAME
+ setenv DOUT_L_MSRPD        3650
+ setenv DOUT_L_MSPRJ        00000000
+
+# -------------------------------------------------------------------------
+# Build and runtime environment variables - edit before the initial build
+# -------------------------------------------------------------------------
+ limit stacksize unlimited
+ limit datasize  unlimited
+
+ setenv OMP_STACKSIZE 32000K
+ setenv MP_LABELIO yes
+
+# MPI Environment
+ setenv MP_INFOLEVEL                   2
+ setenv MP_SHARED_MEMORY             yes
+ setenv MP_EUILIB                    us
+ setenv MP_MPILIB                    mpich2
+ setenv MP_STDOUTMODE                unordered
+ setenv MP_EAGER_LIMIT               0
+ setenv MP_RC_USE_LMC                yes
+ setenv MP_EUIDEVELOP                min
+#
+#
+
+# Set a host file so that mpi can run on login node
+if ( $HOSTNAME =~ {*login*} ) then
+    echo $HOSTNAME > $CASEROOT/hostfile
+    setenv MP_HOSTFILE $CASEROOT/hostfile
+    setenv MP_PROCS 1
+endif
+
+# -------------------------------------------------------------------------
+# Modules
+# -------------------------------------------------------------------------
+
+source /glade/u/apps/opt/lmod/4.2.1/init/csh
+module load ncarenv/1.0
+module load ncarbinlibs/1.1
+module load intel/16.0.3
+module load netcdf/4.4.1
+module load ncarcompilers/1.0
+module list
+#
+#-------------------------------------------------------------------------------
+# Platform-specific software versions/locations
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Runtime environment variables
+#-------------------------------------------------------------------------------
+
+setenv P4_GLOBMEMSIZE 500000000
+

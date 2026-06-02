@@ -1,0 +1,267 @@
+<streamstemplate>
+
+<!--
+
+    Streams template for datasource=CLMNCEP 
+
+-->
+
+
+<general_comment>
+  ----------------------------------------------------------------------
+  streams template for datm7 in clm
+  ----------------------------------------------------------------------
+  SVN: $Id: datm.template.streams.xml 6994 2007-10-19 23:30:17Z kauff $
+  SVN: $URL: https://svn-ccsm-models.cgd.ucar.edu/scripts/trunk/ccsm_utils/Components/datm.template.streams.xml $
+  ----------------------------------------------------------------------
+</general_comment>
+
+<datm_comment>DATM streams template for use with stand-alone CLM</datm_comment>
+
+<stream datasource="CLMNCEP">
+
+<!-- Comment on description of stream data -->
+
+<comment>Stream description file for CLM-NCEP data</comment>
+
+<!-- Data source names -->
+<dataSource>CLMNCEP</dataSource>
+
+
+<!-- Domain information -->
+<domainInfo>
+   <variableNames>
+       time    time
+       xc      lon
+       yc      lat
+       area    area
+       mask    mask
+   </variableNames>
+   <filePath>%d/atm/datm7</filePath>
+   <fileNames> domain.T62.050609.nc </fileNames>
+</domainInfo>
+
+<fieldInfo>
+   <!-- Field names -->
+   <variableNames>
+      TBOT     tbot
+      WIND     wind
+      QBOT     shum
+      PRECTmms precn
+      FSDS     swdn
+      PSRF     pbot
+   </variableNames>
+   <!-- File path to data -->
+   <filePath>%p</filePath>
+   <!-- data filenames template -->
+   <fileNames>clmncep.T62.%ym.nc</fileNames>
+</fieldInfo>
+
+</stream>
+
+<stream datasource="CLM1PT">
+
+<!-- Comment on description of stream data -->
+
+<comment>Stream description file for CLM single point data</comment>
+
+<!-- Data source names -->
+<dataSource>CLMNCEP</dataSource>
+
+<!-- Domain information -->
+<domainInfo>
+   <variableNames>
+       time    time
+       xc      lon
+       yc      lat
+       area    area
+       mask    mask
+   </variableNames>
+   <filePath                                >%d/atm/datm7/domain.clm</filePath>
+   <fileNames                               > %do </fileNames>
+   <fileNames RESOLUTION="1x1_mexicocityMEX"> domain.lnd.1x1pt-mexicocityMEX_navy.080115.nc </fileNames>
+   <fileNames RESOLUTION="1x1_vancouverCAN" > domain.lnd.1x1pt-vancouverCAN_navy.080115.nc </fileNames>
+   <fileNames RESOLUTION="1x1_urbanc_alpha" > domain.lnd.1x1pt-urbanc_alpha_navy.080401.nc </fileNames>
+</domainInfo>
+
+<fieldInfo>
+   <!-- Field names -->
+   <variableNames>
+      ZBOT     z
+      TBOT     tbot
+      RH       rh
+      WIND     wind
+      PRECTmms precn
+      FSDS     swdn
+      FSDSdir  swdndr
+      FSDSdif  swdndf
+      PSRF     pbot
+      FLDS     lwdn
+   </variableNames>
+   <variableNames RESOLUTION="1x1_urbanc_alpha">
+      ZBOT     z
+      TBOT     tbot
+      QBOT     shum
+      WIND     wind
+      PRECTmms precn
+      FSDS     swdn
+      FSDSdir  swdndr
+      FSDSdif  swdndf
+      PSRF     pbot
+      FLDS     lwdn
+   </variableNames>
+   <!-- File path to data -->
+   <filePath                               >%p</filePath>
+   <filePath RESOLUTION="1x1_mexicocityMEX">%d/atm/datm7/CLM1PT_data/mexicocityMEX.c080124</filePath>
+   <filePath RESOLUTION="1x1_vancouverCAN" >%d/atm/datm7/CLM1PT_data/vancouverCAN.c080124</filePath>
+   <filePath RESOLUTION="1x1_urbanc_alpha" >%d/atm/datm7/CLM1PT_data/urbanc_alpha.c080416</filePath>
+   <!-- data filenames template -->
+   <fileNames                               > clm1pt-%ym.nc </fileNames>
+   <fileNames RESOLUTION="1x1_mexicocityMEX"> clm1pt-1993-12.nc </fileNames>
+   <fileNames RESOLUTION="1x1_vancouverCAN" > clm1pt-1992-08.nc </fileNames>
+   <fileNames RESOLUTION="1x1_urbanc_alpha" > clm1pt-0001-08.nc
+                                              clm1pt-0001-09.nc
+                                              clm1pt-0001-10.nc
+                                              clm1pt-0001-11.nc
+                                              clm1pt-0001-12.nc
+                                              clm1pt-0002-01.nc
+                                              clm1pt-0002-02.nc
+                                              clm1pt-0002-03.nc
+                                              clm1pt-0002-04.nc
+                                              clm1pt-0002-05.nc
+                                              clm1pt-0002-06.nc
+                                              clm1pt-0002-07.nc
+                                              clm1pt-0002-08.nc
+                                              clm1pt-0002-09.nc
+                                              clm1pt-0002-10.nc
+                                              clm1pt-0002-11.nc
+   </fileNames>
+</fieldInfo>
+
+</stream>
+
+<!--
+
+    Streams template for datasource=CAMHIST.eul64x128_datm6.01
+
+-->
+<stream datasource="CAMHIST.eul64x128_datm6.01">
+
+<!-- Comment on description of stream data -->
+
+<comment>Stream description file for CAM history data from the case eul64x128_datm6.01 at T42 resolution</comment>
+
+<!-- Data source names -->
+<dataSource>CAM</dataSource>
+
+<!-- Domain information -->
+<domainInfo>
+   <variableNames>
+       time    time
+       xc      lon
+       yc      lat
+       area    area
+       mask    mask
+   </variableNames>
+   <filePath>%d/atm/datm7</filePath>
+   <fileNames>domain.T42.050516.nc</fileNames>
+</domainInfo>
+
+<fieldInfo>
+
+   <!-- names -->
+   <variableNames>
+       co2vmr   co2diag
+       FSNS     swnet
+       PRECC    precc
+       PRECL    precl
+       PRECSC   snowc
+       PRECSL   snowl
+       PS       ps
+       PSL      pslv
+       QBOT     shum
+       SOLLD    swndf
+       SOLL     swndr
+       SOLS     swvdr
+       SOLSD    swvdf
+       SRFRAD   srfrad
+       FSNS     swnet
+       TBOT     tbot
+       UBOT     u
+       VBOT     v
+       ZBOT     z
+   </variableNames>
+
+   <!-- File path to data -->
+   <filePath >%d/atm/datm7/CAMHIST</filePath>
+
+   <!-- data filenames template -->
+   <fileNames>eul64x128_datm6.01.cam2.h1.%4y-01-01-00000.nc</fileNames>
+
+</fieldInfo>
+
+</stream>
+
+<!--
+
+    Streams template for datasource=CAMHIST generic
+
+-->
+<stream datasource="CAMHIST.GENERIC">
+
+<!-- Comment on description of stream data -->
+
+<comment>Stream description file for CAM history data from an arbitrary case</comment>
+
+<!-- Data source names -->
+<dataSource>CAM</dataSource>
+
+<!-- Domain information -->
+<domainInfo>
+   <variableNames>
+       time    time
+       xc      lon
+       yc      lat
+       area    area
+       mask    mask
+   </variableNames>
+   <filePath>%d/atm/datm7</filePath>
+   <fileNames> %do </fileNames>
+</domainInfo>
+
+<fieldInfo>
+
+   <!-- names -->
+   <variableNames>
+       co2vmr   co2diag
+       FSNS     swnet
+       PRECC    precc
+       PRECL    precl
+       PRECSC   snowc
+       PRECSL   snowl
+       PS       ps
+       PSL      pslv
+       QBOT     shum
+       SOLLD    swndf
+       SOLL     swndr
+       SOLS     swvdr
+       SOLSD    swvdf
+       SRFRAD   srfrad
+       FSNS     swnet
+       TBOT     tbot
+       UBOT     u
+       VBOT     v
+       ZBOT     z
+   </variableNames>
+
+   <!-- File path to data -->
+   <filePath>%p</filePath>
+
+   <!-- data filenames template -->
+   <fileNames>%c.cam2.h0.%ym.nc</fileNames>
+
+</fieldInfo>
+
+</stream>
+
+</streamstemplate>

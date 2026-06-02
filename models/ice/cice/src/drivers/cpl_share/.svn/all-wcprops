@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/!svn/ver/30412/cice/branches/hrie/hrpeta15_hr14_newmerge/src/drivers/cpl_share
+END
+CICE_InitMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/!svn/ver/30412/cice/branches/hrie/hrpeta15_hr14_newmerge/src/drivers/cpl_share/CICE_InitMod.F90
+END
+cice_multiinst_mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/!svn/ver/30411/cice/branches/hrie/hrpeta15_hr14_newmerge/src/drivers/cpl_share/cice_multiinst_mod.F90
+END
+ice_comp_filenames.F90
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/!svn/ver/30411/cice/branches/hrie/hrpeta15_hr14_newmerge/src/drivers/cpl_share/ice_comp_filenames.F90
+END

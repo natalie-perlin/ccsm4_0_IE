@@ -1,0 +1,286 @@
+\newpage\section{Post Processing}
+\label{sec_postprocess}
+\noindent
+A completed run of CCSM3.0 will produce a large number of files, each
+with many variables. Post processing these files presents several
+unique challenges. Various techniques and tools have been developed to
+meet these challenges. Most involve software that does accompany the
+CCSM3 distribution.  The user will have to download and install these
+tools separately.
+\noindent
+In the following sections, some of these tools will be described and their 
+download location identified. Follow on sections will demonstrate various 
+techniques using these tools.
+
+\subsection {Software Overview}
+\label{sec_nco}
+\subsubsection {The netCDF Operators (NCO)}
+\noindent
+The netCDF Operators are command line executables specifically designed for 
+multi-file bulk processing. They are free, run on numerous operating systems,
+and are essential in reducing the number of CCSM files to a manageable 
+level. While not officially supported, they are widely used and easy to
+learn. The operators and on line user's manual can be found at:
+
+\smallskip
+\indent \textbf {\htmladdnormallink{nco.sourceforge.net}
+{http://nco.sourceforge.net}}
+\smallskip
+
+\noindent
+Table \ref{table_nco} lists the operators and gives a brief description. The
+user is directed to the web page listed above for specific details, 
+limitations, and usage.
+ 
+\begin{longtable}{|l|l|l|} 
+\caption{\label{table_nco} netCDF Operators} \\ \hline
+\endhead
+\hline
+
+{\bf Operator Name} & {\bf Function} \\ \hline
+{\bf \textsf ncap}     & arithmetic processor \\ \hline
+{\bf \textsf ncatted}  & attribute editor \\ \hline
+{\bf \textsf ncbo}     & binary operator (add, subtract, multiply, divide) \\ \hline
+{\bf \textsf ncea}     & ensemble averager \\ \hline
+{\bf \textsf ncecat}   & ensemble concatinator \\ \hline
+{\bf \textsf ncflint}  & file interpolator \\ \hline
+{\bf \textsf ncks}     & kitchen sick (variable extraction)\\ \hline
+{\bf \textsf ncra}     & record averager \\ \hline
+{\bf \textsf ncrcat}   & record concatinator \\ \hline
+{\bf \textsf ncrename} & renamer \\ \hline
+{\bf \textsf ncwa}     & weighted averager \\ \hline
+\end{longtable}
+
+Specific examples of these operators exist in sections \ref{sec_extract} and
+\ref{sec_climo}.
+
+\subsubsection {The NCAR Command Language (NCL)}
+\label {sec_ncl}
+\noindent
+NCL is a free, interpreted computer language developed at NCAR. It is highly
+suited to meteorological and climatological data processing and visualization.
+It runs on UNIX, AIX, IRIX, LINUX, MACOS X, and Windows under cygwin. It 
+handles netCDF, GRIB, and HDF data formats with ease and is officially 
+supported. The following web site contains a large on line library of 
+graphical and data processing scripts that can be downloaded and applied: 
+
+\smallskip
+\indent \textbf {\htmladdnormallink
+{www.cgd.ucar.edu/csm/support/}
+{http://www.cgd.ucar.edu/csm/support/CSM\_Graphics}} 
+\smallskip
+
+\noindent
+Questions about the software
+should be directed to {\bf ncl-talk@ucar.edu\bf} or to Sylvia Murphy
+({\bf murphys@ucar.edu\bf}). NCL exists on all NCAR supercomputers 
+and CGD systems. It can be also be downloaded at:
+
+\smallskip
+\indent \textbf {\htmladdnormallink
+{ngwww.ucar.edu/ncl/download.html}
+{http://ngwww.ucar.edu/ncl/download.html}}
+\smallskip
+
+\noindent
+Questions about the NCL binaries and their installing should be directed
+to Mary Haley ({\bf haley@ucar.edu\bf}) of the Scientific Computing 
+Division.
+
+\subsubsection {Component Model Processing Suite (CMPS)}
+\noindent
+CMPS is similar in functionality to the netCDF operators (see section 
+\ref{sec_nco}). They are command line executables that are available on NCAR's
+supercomputers. Unlike the NCO, CMPS only works with CCSM model data.
+An on line user's guide is available at:
+
+\smallskip
+\indent \textbf 
+{\htmladdnormallink{www.cgd.ucar.edu/csm/support/FH/CMPS/index.shtml}
+{http://www.cgd.ucar.edu/csm/support/FH/CMPS/index.shtml}}. 
+\smallskip
+
+\noindent
+Table \ref{table_cmps} lists the current operators and gives a brief 
+description of their function. CMPS is officially supported. The user is 
+advised to visit the web page above or contact Sylvia Murphy 
+({\bf murphys@ucar.edu}) for more information and specific usage.
+
+
+\begin{longtable}{|l|l|l|} 
+\caption{\label{table_cmps} Component Model Processing Suite} \\ \hline
+\endhead
+\hline
+
+{\bf Operator Name} & {\bf Function} \\ \hline
+add.scp         & addition \\ \hline
+diff.scp        & difference/anomalies \\ \hline
+e2d.scp         & extract all 2D variables \\ \hline
+esvc.scp        & extract selected variables and concatenate \\ \hline
+have.scp        & horizontal averaging \\ \hline
+iso.scp         & iso-level extraction \\ \hline
+iso\_interp.scp & interpolation of a variable to an iso surface\\ \hline
+mult.scp        & multiplication \\ \hline
+rmse.scp        & RMSE \\ \hline
+subext.scp      & sub-region extraction \\ \hline
+tsext.scp       & time series extraction \\ \hline
+ttest.scp       & t-test \\ \hline
+topbot.scp      & single level extraction \\ \hline
+trans.scp       & transects \\ \hline
+vert.scp        & vertical averaging \\ \hline
+volave.scp      & volume averaging \\ \hline
+vert.scp        & vertical averaging \\ \hline
+zave.scp        & zonal averaging \\ \hline
+\end{longtable}
+
+
+\subsubsection {Diagnostic Packages}
+\noindent
+Comprehensive diagnostic packages exist for each model component. Not all are
+publicly available. CCSM3 diagnostic packages are designed to do
+bulk file processing (e.g. concatenate files and average using the 
+NCO), conduct the necessary data processing, and output NCL graphics in a web 
+format. Table \ref{table_diag} contains a list of the currently available 
+packages, their point of contact, and download location.
+
+\begin{longtable}{|l|l|l|} 
+\caption{\label{table_diag} Publicly available diagnostics} \\ \hline
+\endhead
+\hline
+
+{\bf Component} & {\bf POC} & {\bf Download location}  \\ \hline
+atm & Mark Stevens (stevens@ucar.edu) & 
+{\htmladdnormallink{www.cgd.ucar.edu/cms/diagnostics/}
+{http://www.cgd.ucar.edu/cms/diagnostics/}} \\ \hline
+\end{longtable}
+
+
+\subsubsection {Commercial Tools}
+\noindent
+People who run the CCSM use many commercial tools for post processing. These
+can include IDL, Fortran, MatLab, Yorick, and Vis5D. These are mentioned for 
+information only. Use of these tools is not supported, and it is up to the 
+user to download, install, and debug their own programs. 
+
+\subsection {Post Processing Strategies}
+\noindent
+There is no way this guide can provide a detailed set of instructions for all
+of the post-processing tasks a typical CCSM3.O run requires. What follows is 
+a short discussion of some of the more common tasks.
+
+\subsubsection {Selected Variable File Concatenation}
+\label{sec_extract}
+\noindent
+CCSM output consists of many files each containing many variables. Often 
+researchers are only interested in a subset of those variables. One strategy 
+for file management is to extract the variables of interest and concatenate 
+them into a smaller subset of files. The netCDF operators 
+(see section \ref{sec_nco}) are well suited to this task. The following is a 
+code snippet from a c-shell script that uses {\bf \textsf ncks} to
+extract the selected variables T,U, and V and then uses {\bf \textsf ncrcat} 
+to combine the files together. 
+
+\begin{verbatim}
+#**************************************
+# extract variables using ncks
+#**************************************
+ls *.nc > file.txt                     # get the list of files
+set fnlst = `cat file.txt`
+foreach x ($fnlst)                     # loop over each file
+  ncks -A -h -v T,U,V $x temp_$x       # extract variables to temp file
+end
+#**************************************
+# concatinate variables with ncrcat
+#**************************************
+ncrcat -A -h temp_*.nc concatinated.nc # concatinate all temp files together
+#**************************************
+\end{verbatim}
+
+
+\subsubsection {Creating Climatologies}
+\label{sec_climo}
+\noindent
+Climatologies can be created using the netCDF operators (see section
+\ref{sec_nco}) or NCL (see section \ref{sec_ncl}). The code snippet below
+demonstrates the use of {\bf \textsf ncra} to create annual averages for a
+set of years using monthly data for those years.  {\bf \textsf ncra}
+is then used again to average the annual averages to create an annual
+climatology.
+
+\begin{verbatim}
+#*********************************************************
+#     CALC YEARLY ANNUAL AVERAGES FROM MONTHLY DATA
+#*********************************************************
+@ yr_cnt      = $yr_strt                         # create year counter
+@ yr_end      = $yr_strt + $num_yrs - 1          # put space btwn "-" and "1"
+while ( $yr_cnt <= $yr_end )                     # loop over years
+  set yr_prnt = `printf "%04d" {$yr_cnt}`        # format(change as required)
+
+  ls ${DIR}${case}_${yr_prnt}*.nc > file.txt     # get list of files
+  set files = `cat file.txt`
+  ncra -O $files ${DIR}${case}_${yr_prnt}_ann.nc # create annual average
+end while
+
+#*********************************************************
+#     CREATE CLIMATOLOGICAL ANNUAL AVERAGES
+#*********************************************************
+ls ${DIR}${case}*ann.nc > file.txt               # get list of ann average
+set files = `cat file.txt`
+ncra -O $files ${DIR}${case}_ANN_climo.nc        # create climatological avg
+#*********************************************************
+\end{verbatim}
+
+\noindent
+There is a web page devoted to creating climatologies using NCL 
+
+\smallskip
+\indent \textbf 
+{\htmladdnormallink{www.ncl.ucar.edu/Applications/climo.shtml}
+{http://www.ncl.ucar.edu/Applications/climo.shtml}}
+\smallskip
+
+\noindent
+This page demonstrates just a few of the climatological related functions 
+available. For a full list, see
+
+\smallskip
+\indent \textbf 
+{\htmladdnormallink
+{www.ncl.ucar.edu/Document/Functions/climo.shtml}
+{http://www.ncl.ucar.edu/Document/Functions/climo.shtml}}
+\smallskip
+
+\subsubsection {Atmospheric Hybrid to Pressure Level Interpolation}
+\noindent
+The atmospheric model output is on hybrid coordinates (see the User's
+Guide to the NCAR Community Atmosphere Model 3.0 (CAM 3.0) for
+details).  Often it is desirable to convert these to pressure
+coordinates.  The following web page demonstrates this conversion
+using NCL (see section \ref{sec_ncl}):
+
+\smallskip
+\indent \textbf 
+{\htmladdnormallink
+{www.ncl.ucar.edu/Applications/vert.shtml}
+{http://www.ncl.ucar.edu/Applications/vert.shtml}}
+\smallskip
+
+\subsubsection {POP remapping}
+\noindent
+A special NCL (see section \ref{sec_nco}) library script 
+({\bf \textsf pop\_remap.ncl}) has been developed for POP remapping. 
+This library script comes with the NCL distribution. In order to remap POP, 
+special POP weight and grid files are necessary. {\bf \textsf SCRIP}, which 
+was developed at Los Alamos National Labs, is used to create these files. 
+NCAR maintains a repository of grid and weight files for model configurations 
+that have been scientifically validated (see section \ref{sec_valid}). If a 
+map or weight file for one of these validated configurations is desired, 
+contact Sylvia Murphy ({\bf murphys@ucar.edu \bf}) to have the files placed 
+on an anonymous ftp server. The following web site describes how to use 
+{\bf \textsf pop\_remap.ncl} and NCL to create other POP graphics:
+
+\smallskip
+\indent \textbf 
+{\htmladdnormallink
+{www.cgd.ucar.edu/csm/support/CSM\_Graphics/pop.shtml}
+{http://www.cgd.ucar.edu/csm/support/CSM\_Graphics/pop.shtml}}

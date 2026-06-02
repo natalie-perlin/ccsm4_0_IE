@@ -1,0 +1,40 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cosp/trunk_tags/cosp_v1_3_100813/cosp/MISR_simulator
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2010-06-24T22:31:02.092606Z
+23982
+jenkay@ucar.edu
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+MISR_simulator.f
+file
+
+
+
+
+2011-11-03T17:47:56.000000Z
+df26e50360f0cf6eac5dc6823d1d160d
+2010-06-24T22:31:02.092606Z
+23982
+jenkay@ucar.edu
+

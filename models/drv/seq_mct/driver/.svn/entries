@@ -1,0 +1,40 @@
+8
+
+dir
+31995
+https://svn-ccsm-models.cgd.ucar.edu/drv/seq_mct/branches/hrie/a38hr12_hr14_newmerge/driver
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2011-11-04T08:54:36.320459Z
+31664
+nhearn@ucar.edu
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+seq_ccsm_drv.F90
+file
+
+
+
+
+2011-11-03T20:05:04.000000Z
+3e791a9839fbdf6b1044e16f060a4d02
+2011-11-04T08:54:36.320459Z
+31664
+nhearn@ucar.edu
+

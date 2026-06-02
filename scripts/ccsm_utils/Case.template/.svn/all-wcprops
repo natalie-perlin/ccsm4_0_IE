@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/!svn/ver/31592/scripts/branches/hrie/hr13_hr14_newmerge/ccsm_utils/Case.template
+END
+config_compsets.xml
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/!svn/ver/31659/scripts/branches/hrie/hr13_hr14_newmerge/ccsm_utils/Case.template/config_compsets.xml
+END
+config_definition.xml
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/!svn/ver/31658/scripts/branches/hrie/hr13_hr14_newmerge/ccsm_utils/Case.template/config_definition.xml
+END

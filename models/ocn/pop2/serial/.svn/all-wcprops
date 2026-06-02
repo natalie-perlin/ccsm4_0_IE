@@ -1,0 +1,59 @@
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial
+END
+broadcast.F90
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/broadcast.F90
+END
+POP_RedistributeMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/POP_RedistributeMod.F90
+END
+communicate.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/communicate.F90
+END
+POP_CommMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/POP_CommMod.F90
+END
+POP_ReductionsMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/POP_ReductionsMod.F90
+END
+gather_scatter.F90
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/gather_scatter.F90
+END
+global_reductions.F90
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/global_reductions.F90
+END
+POP_BroadcastMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/POP_BroadcastMod.F90
+END
+POP_HaloMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/!svn/ver/25230/pop2/branch_tags/a38hr_tags/a38hr20_hrpop43/serial/POP_HaloMod.F90
+END

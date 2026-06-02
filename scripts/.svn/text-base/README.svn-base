@@ -1,0 +1,413 @@
+=====================================================================
+  Building and Running the Community Climate System Model (CCSM)
+=====================================================================
+
+The CCSM consists of four geophysical fluid dynamics models
+(atmosphere [atm], ocean [ocn], sea-ice [ice] and land [lnd] )
+linked by a central flux coupler (cpl).  The five components
+run simultaneously, communicating via MPI. Models may be
+active or "dummy" (merely sending data stored in files).
+The CCSM webpage is http://www.ccsm.ucar.edu
+ 
+This README file describes the various scripts invoked in the
+creation of ccsm model executables and the accompanying build, 
+run and long term archiving scripts.
+
+A brief step-by-step summary is first provided for generating a new
+user case or for creating one of the supported tests. 
+This is followed by a more detailed description of the
+new script directory hierarchy and mechanism.
+
+====================================================================
+        USER DIRECTIONS FOR CREATING A NEW CASE
+====================================================================
+
+   For a full description of the new script hierarchy see the 
+   section below (Directory Structure of new scripts)
+
+   In the following:
+
+   > is a unix prompt
+
+   $CCSMROOT : refers to the full pathname of the root directory 
+               of the user's ccsm source code
+   $CASE     : defines both case name and case directory name 
+               containing build and run scripts
+   $CASEROOT : refers to the full pathname of the root directory 
+               for case scripts (e.g. /user/$CASE)
+   $EXEROOT  : executable directory root
+   $MACH     : machine name that is supported by the scripts
+
+1) cd to the directory where you want to create the case
+
+   > $CCSMROOT/scripts/create_newcase -help
+
+   Once the appropriate usage for create_newcase has been determined,
+   invoke it. As an example
+
+   > $CCSMROOT/scripts/create_newcase -case Test1 -mach bluefire -res f19_g15 -compset B -pecount L
+
+   Will create a case root directory, /user/Test1/, for machine bluefire 
+   at a resolution of 1.9x2.5_gx1v5 for component set "B". The env_mach_pes.xml file created for
+   bluefire will be created for a L pecount setting. 
+
+2) cd to $CASEROOT (e.g. cd Test1)
+
+   The following env_xxx files are created by create_newcase (see more below)
+
+	env_case.xml
+         - sets grid and model components
+         - cannot be edited after create_newcase command is invoked
+	 - cached in LockedFiles after create_newcase is invoked
+
+        env_mach_generic
+         - sets machine specific root directories and generic machine settings
+         - cached in LockedFiles after configure -case is invoked
+         - CASE, CASEROOT and CCSMROOT should not be edited after create_newcase
+         - all other variables cannot be edited after configure -case
+         - cached in LockedFiles after configure -case is invoked
+
+        env_mach_pes.xml 
+	 - sets pes and ice/ocn decomposition settings (associated files)
+	 - machine specific
+         - env_mach_pes.xml must be be edited before configure -case is invoked 
+         - cached in LockedFiles after configure -case is invoked
+         
+        env_mach_specific
+         - sets machine specific environment variables for building/running 
+         - can be edited at any time (however build environment variables should
+           not be edited after build is invoked)    
+         - not cached
+
+        env_build.xml
+         - sets build options 
+         - not machine specific
+	 - should not be edited after build is invoked 
+         - not cached
+          
+        env_conf.xml
+         - sets environment variables that are used by template scripts to generate
+           resolved namelist
+         - not machine specific
+         - cached in LockedFiles after configure -case is invoked
+        
+	env_run.xml
+         - sets runtime variables
+         - not machine specific
+         - not cached 
+
+	Macros.$MACH
+         - sets build options for the given machine
+         - edit before build is invoked
+
+        ******************* IMPORTANT NOTE **************************
+       To edit any of the xml files - use the xmlchange command in the 
+       $CASEROOT directory (invoke xmlchange -h for options)
+
+      Documentation for each environment variable is provided in the file
+      README/env_readme
+
+   b) Issue the command
+
+      >  ./configure -case
+
+         This will produce three directories 
+               Buildnml_Prestage/
+               Buildexe/
+               Buildlib
+
+         The file env_conf.xml cannot be edited once configure -case has been
+         invoked - to redit this file issue
+               configure -cleannamelist
+               edit file
+               configure -case
+
+         This will also produce the files
+              $CASE.$MACH.build
+              $CASE.$MACH.run
+              $CASE.$MACH.l_archive (possibly)
+    
+             - $CASE.$MACH.build will build the ccsm model executables, 
+                create the component namelists.
+  
+             - $CASE.$MACH.run will run the CCSM3 system.
+ 
+             - $CASE.$MACH.l_archive will perform long-term archiving 
+                on output model data (if long term archiving on the machine
+                is a possibility)
+
+          The files env_mach_generic and  env_mach_pes.xml may not be modified once
+          configure -case has been invoked. If the user wants to these files
+          invoked
+                 ./configure -cleanmach
+                 edit env_mach_pes.xml (and relevant parts of env_mach_generic)
+                ./configure -case
+
+3) Modify component namelists if necessary.
+   (After "configure -case has been invoked, the user may modify component
+    namelists by editing the scripts in the Buildnml_prestage/ directory).
+
+4) Interactively run 
+
+      >  ./$CASE.$MACH.build 
+
+   to verify that the CCSM model builds successfully. 
+   This should be done before a run is submitted to the batch system. 
+   $CASE.$MACH.build should be run from the $CASEROOT directory.
+
+5) Perform a batch submission of the script $CASE.$MACH.run. 
+
+      e.g. on bluefire
+   
+      > bsub <  $CASE.$MACH.run
+
+6) If the user wants to switch to another machine - the the user MUST
+   be on the machine that is being switched to and copy the $CASE directory
+   over that machine. While in the $CASE directory - the user should invoke the
+   command
+
+     > $CCSMROOT/scripts/switch_machine -newmach <name>
+
+   For a list of supported machines, simply invoke switch_machine -list
+
+7) If the user wants to use the ccsm scripts to run on a machine that
+   is not presently supported (assume in what follows that the 
+   new machine name is '$NEW_MACHINE') the user must do the following:
+
+   a) Add the $NEW_MACHINE to 
+
+      $CCSMROOT/scripts/ccsm_utiles/Machines/config_machines.xml
+      $CCSMROOT/ccsm_utils/Machines/config_pes.xml
+
+   b) Create the scripts: 
+
+      $CCSMROOT/ccsm_utils/Machines/env_machopts.$NEW_MACHINE  
+      $CCSMROOT/ccsm_utils/Machines/mkbatch.$NEW_MACHINE 
+
+      and optionally to overide defaults,
+
+      $CCSMROOT/ccsm_utils/Machines/Macros.$ARCH.$NEW_MACHINE
+
+      These scripts must contain the necessary environment variables
+      as well as logic to create the appropriate batch submission 
+      directives, run directives and long term archiving directives 
+      for the new machine machine.  
+
+8) Notes
+
+   $CCSMROOT/ccsm_utils/Tools/ccsm_build.csh will recognize when the Macros
+   file has changed and should force a rebuild in that case.
+
+   The script archive_metadata.sh will allow the user to archive the actual 
+   case directory into the CCSM run database.  The script accepts no arguments 
+   and will detect if it is the initial load into the database or if it is 
+   an update with changes to the model run.  The script will prompt the user 
+   for the information it needs.  Users are encouraged to execute the script 
+   along the course of a model run to archive changes in the model settings, 
+   such that a model run could, in theory, be repeated. 
+
+
+====================================================================
+        USER DIRECTIONS FOR CREATING A SUPPORTED TEST
+====================================================================
+
+   $CCSMROOT refers to the full pathname of the root directory of the 
+   user's ccsm source code and ccsm scripts 
+
+1) cd to the directory where you want to create the test scripts
+
+   >  $CCSMROOT/scripts/create_test -help 
+
+   for a complete description of the commands needed to create a new test
+
+2) Issue the desired command to create the new test
+
+3) cd into the testcase directory created 
+   build the job interactively via testname.build 
+   submit testname.test job.
+
+   ------------------------------------------------------------------------
+   Modifying the task/thread counts for a test:
+
+   The user can modify the default task/thread counts by using the -pes_file
+   option on the create_test command line.  This file should contain all or
+   some of the following 10 csh commands,
+
+setenv ROOTPE_ATM $rootpe_atm
+setenv PSTRID_ATM $pstrid_atm
+
+      set ntasks_atm =  1; set nthrds_atm = 1; set rootpe_atm = 0; set pstrid_atm = 1
+      set ntasks_lnd =  1; set nthrds_lnd = 1; set rootpe_lnd = 0; set pstrid_lnd = 1
+      set ntasks_ice =  1; set nthrds_ice = 1; set rootpe_ice = 0; set pstrid_ice = 1
+      set ntasks_ocn =  1; set nthrds_ocn = 1; set rootpe_ocn = 0; set pstrid_ocn = 1
+      set ntasks_glc =  1; set nthrds_glc = 1; set rootpe_glc = 0; set pstrid_glc = 1
+      set ntasks_cpl =  8; set nthrds_cpl = 1; set rootpe_cpl = 0; set pstrid_cpl = 1
+
+   This file will be sourced and will override the default tasks/threads.
+   ------------------------------------------------------------------------
+
+====================================================================
+              Directory Structure of user case directory
+====================================================================
+
+    $CASE/env_case.xml
+         - sets grid and model components
+         - cannot be edited after create_newcase command is invoked
+	 - cached in LockedFiles after create_newcase is invoked
+
+    $CASE/env_mach_generic
+         - sets machine specific root directories and generic machine settings
+         - cached in LockedFiles after configure -case is invoked
+         - CASE, CASEROOT and CCSMROOT should not be edited after create_newcase
+         - all other variables cannot be edited after configure -case
+         - cached in LockedFiles after configure -case is invoked
+
+    $CASE/env_mach_specific
+
+         User modifiable script that sets machine specific environment variables 
+         which may be modified during the course of a model run. This file is machine
+         specific, can be edited at any time (however build environment variables should
+         not be edited after build is invoked). This file is not cached.    
+
+    $CASE/env_mach_pes.xml
+
+         User modifiable machine specific xml file that sets task and thread counts 
+         for model components. This file is cached once configure -case is invoked
+         (and cannot be modified once it is cached) unless the user invokes the following
+         commands 
+
+              > ./configure -cleanmach
+              > ./configure -case
+
+         to reconfigure the resolved scripts. It is important to note that if this file is
+         changed - env_decomp is also modified and the model needs to be rebuilt.
+
+    $CASE/Macros.$MACH
+
+         Resolved build Macros file.  This can be changed during the run.
+         It is recommended that users then manually remove all the executables
+         and executable obj directories and rebuild the models.
+
+    $CASE/env_run.xml
+
+         User modifiable script that sets environment variables which
+         may be modified during the course of a model run. These
+         variables comprise coupler namelist settings for the stop
+         time, restart frequency and history frequency and a flag to
+         determine if the run should be flagged as a continuation
+         run. In general, the user needs to only set the variables
+         $STOP_OPTION and $STOP_N in env_run.xml. The other coupler settings
+         will then be given consistent and reasonable default
+         values. These default settings will always guarantee that
+         restart files are produced at the end of the model run. Each
+         ccsm script sources env_run.xml.
+    
+    $CASE/configure
+
+         Script that creates "resolved" build and run scripts.
+         Invoking configure results in:
+
+         1) configure -case creates the following directories:
+
+              o Buildexe/
+                Contains build scripts to generate executables for ONLY the
+                requested components. These scripts are resolved for grid
+                resolution (and dynamics type for cam).  During the run,
+                this directory will also contain the files 
+                       Build.cache 
+                       Macros.$OS
+                These files are used to determine if user changes
+                result in the need to have the executables rebuilt.
+
+             o Buildnml_Prestage/
+                Contains scripts which provide namelist and data prestaging 
+                directives for the requested components. These scripts are
+                resolved for grid resolution and model initialization type 
+                (hybrid, startup or branch)
+
+             o Buildlib/
+                Contains scripts to generate required object libraries.
+
+             o $CASE.$MACH.build builds the ccsm executables, creates
+               the model namelist and prestages model input data. Can
+               be run interactively before $CASE.$MACH.run is invoked.
+
+             o $CASE.$MACH.run has batch directives to run the ccsm model
+               on the required machine for the requested component tasks and
+               threads. 
+
+               The following script is only created if long term archiving is
+               enabled on the machine 
+
+             o $CASE.$MACH.l_archive has batch directives to invoke long term
+               archiving of output data on the required machine. It invokes the
+               script, Tools/ccsm_l_archive.csh, which performs longer term 
+               archiving of output data to a local mass store as well as possible
+	       archiving to an additional remote site.
+
+    SourceMods/
+ 
+         Directory containing source code modifications for the ccsm
+         models. Not all the source code modifications may be used in
+         a given model run. For example source code modifications may be
+         contained for POP, but the user may select a component set
+         which does not include POP but rather includes the data ocean
+         model.
+
+====================================================================
+              Directory Structure of ccsm_utils
+====================================================================
+
+    The environment variable $UTILROOT in env_machroot points to the
+    pathname of the directory containing utilities needed to
+    generate the resolved scripts. The directory $UTILROOT contains the
+    following subdirectories:
+
+    Case.Template/
+
+         Directory containing the files necessary to create a new case
+         directory. This directory also contains the files
+             - config_definition.xml (supported environment variables)
+             - config_compsets.xml (supported compsets)
+	     - config_grid.xml (supported grids)
+
+    Components/
+
+         Directory containing "template" scripts for each component. 
+         These template scripts are called by the script 
+                 "Tools/generate_resolved.csh*" 
+         and used to generate new "resolved" component scripts in the
+         directories:
+                  Buildnml_Prestage/
+                  Buildexe/
+         The "resolved" scripts build the component model executables, 
+         create the model namelists and prestage model input data. 
+         The "resolved" scripts are created for ONLY the requested component 
+         sets (e.g. only active atm, ice, ocn and lnd) at ONLY the 
+         requested model resolution and for ONLY the selected initialization 
+         type (startup, hybrid or branch). The "resolved" scripts are 
+         generated by Tools/generate_resolved.csh.
+
+    Testcases/
+
+         Scripts to automatically generate a variety of ccsm tests
+         (e.g. exact restart tests).
+
+    Tools/
+  
+         Directory containing "generic" utility scripts to run and
+         build the ccsm, archive and harvest output data and prestage
+         required input data. 
+
+    Machines/
+         
+         Directory containing scripts to generate batch directives for
+         each currently supported machine name. The script "env_mach"
+         contains environment variables (such as operating system,
+         batch queueing information and site specification for each
+         supported machine name.
+
+
+
+
+

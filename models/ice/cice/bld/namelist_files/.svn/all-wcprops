@@ -1,0 +1,17 @@
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/!svn/ver/25228/cice/branch_tags/hrpeta_tags/hrpeta15_cice4_0_20091104/bld/namelist_files
+END
+namelist_definition.xml
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/!svn/ver/25228/cice/branch_tags/hrpeta_tags/hrpeta15_cice4_0_20091104/bld/namelist_files/namelist_definition.xml
+END
+namelist_defaults_cice.xml
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/!svn/ver/25228/cice/branch_tags/hrpeta_tags/hrpeta15_cice4_0_20091104/bld/namelist_files/namelist_defaults_cice.xml
+END

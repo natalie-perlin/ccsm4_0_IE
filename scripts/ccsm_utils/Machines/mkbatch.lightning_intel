@@ -1,0 +1,133 @@
+#! /bin/csh -f
+
+set mach = lightning_intel
+
+#################################################################################
+if ($PHASE == set_batch) then
+#################################################################################
+
+source ./Tools/ccsm_getenv || exit -1
+
+set mpp = `${UTILROOT}/Tools/taskmaker.pl -sumonly`
+
+# Job name is first fifteen characters of case name
+set jobname = `echo ${CASE} | cut -c1-15`
+
+if ($?ACCOUNT) then
+  set account_name = $ACCOUNT
+else
+  set account_name = `grep -i "^${CCSMUSER}:" /etc/project | cut -f 1 -d "," | cut -f 2 -d ":" `
+  if (-e ~/.ccsm_proj) then
+     set account_name = `head -1 ~/.ccsm_proj`
+  endif
+endif
+
+if ($?QUEUE) then
+  set queue_name = $QUEUE
+else
+  set queue_name = regular
+endif
+
+
+cat >! $CASEROOT/${CASE}.${mach}.run << EOF1
+#! /bin/csh -f
+#==============================================================================
+#  This is a CCSM coupled model Load Sharing Facility batch job script for $mach
+#==============================================================================
+#BSUB -J ${jobname}
+#BSUB -n $mpp
+#BSUB -N
+#BSUB -q ${queue_name}
+#BSUB -a mpich_gm
+#BSUB -R "span[ptile=2]"
+#BSUB -W 1:00
+#BSUB -o out.%J
+#BSUB -e err.%J
+#BSUB -x
+#BSUB -P ${account_name}
+
+EOF1
+
+
+#################################################################################
+else if ($PHASE == set_exe) then
+#################################################################################
+
+
+cat >> ${CASEROOT}/${CASE}.${MACH}.run << EOF1
+# -------------------------------------------------------------------------
+# Run the model
+# -------------------------------------------------------------------------
+
+cd \$RUNDIR
+set LSF_NODEFILE="lsf_node_file"
+rm -f \${LSF_NODEFILE}
+foreach node ( \$LSB_HOSTS )
+   echo \$node >> \${LSF_NODEFILE}
+end
+
+echo "******** `date` -- CSM EXECUTION BEGINS HERE"
+mpirun.lsf -v ./ccsm.exe >&! ccsm.log.\$LID
+wait
+echo "******** `date` -- CSM EXECUTION HAS FINISHED"
+rm \${CASEROOT}/envfile
+
+EOF1
+
+
+
+#################################################################################
+else if ($PHASE == set_larch) then
+#################################################################################
+
+
+set jobname = `echo ${CASE} | cut -c1-12`
+set jobname = ${jobname}_la
+set account_name = `grep -i "^${CCSMUSER}:" /etc/project | cut -f 1 -d "," | cut -f 2 -d ":" `
+if (-e ~/.ccsm_proj) then
+   set account_name = `head -1 ~/.ccsm_proj`
+endif
+
+cat >! $CASEROOT/${CASE}.${mach}.l_archive << EOF1
+#! /bin/csh -f
+#===============================================================================
+#  This is a CCSM coupled model batch long term archiving script
+#===============================================================================
+
+#BSUB -J ${jobname}
+#BSUB -n 1   
+#BSUB -q share
+#BSUB -W 3:00
+#BSUB -o out.%J
+#BSUB -e err.%J
+#BSUB -P ${account_name}
+
+#-----------------------------------------------------------------------
+# Determine necessary environment variables
+#-----------------------------------------------------------------------
+
+cd $CASEROOT 
+
+source ./Tools/ccsm_getenv || exit -1
+
+#----------------------------------------------
+# run the long term archiver
+#----------------------------------------------
+
+\$CASETOOLS/ccsm_l_archive.csh
+
+EOF1
+
+
+#################################################################################
+else
+#################################################################################
+
+    echo "mkscripts.$mach"
+    echo "  PHASE setting of $PHASE is not an accepted value"
+    echo "  accepted values are set_batch, set_exe and set_larch"
+    exit 1
+
+#################################################################################
+endif
+#################################################################################

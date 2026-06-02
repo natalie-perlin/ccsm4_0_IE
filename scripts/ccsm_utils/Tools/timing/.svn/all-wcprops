@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/timing
+END
+getTiming.pl
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/timing/getTiming.pl
+END
+README.getTiming
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/timing/README.getTiming
+END
+getTiming.csh
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/timing/getTiming.csh
+END
+perf_summary.pl
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/timing/perf_summary.pl
+END

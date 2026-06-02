@@ -1,0 +1,59 @@
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain
+END
+preproc.h
+K 25
+svn:wc:ra_dav:version-url
+V 118
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/preproc.h
+END
+misc.h
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/misc.h
+END
+mkdatadomain.namelist
+K 25
+svn:wc:ra_dav:version-url
+V 130
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/mkdatadomain.namelist
+END
+addglobal.F90
+K 25
+svn:wc:ra_dav:version-url
+V 122
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/addglobal.F90
+END
+create_domain.F90
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/create_domain.F90
+END
+Srcfiles
+K 25
+svn:wc:ra_dav:version-url
+V 117
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/Srcfiles
+END
+Filepath
+K 25
+svn:wc:ra_dav:version-url
+V 117
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/Filepath
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 117
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/Makefile
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/tools/mkdatadomain/README
+END

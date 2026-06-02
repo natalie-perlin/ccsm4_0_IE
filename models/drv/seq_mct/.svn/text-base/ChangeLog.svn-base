@@ -1,0 +1,2679 @@
+===============================================================================
+Revision: 15366
+Submitter: nhearn@ucar.edu
+Date: 2009-3-28
+Tag: iens_atm_hr05_01
+
+File: mrg_x2o_mct.F90
+
+  Checkin Messages
+  > Fixed typo in submodule name string.
+
+===============================================================================
+Revision: 15124
+Submitter: nhearn@ucar.edu
+Date: 2009-3-20
+Tag: iens_atm_hr05_01
+
+File: ChangeLog
+
+  Checkin Messages
+  > Added SVN checkin messages for tag merge04.
+
+===============================================================================
+Revision: 14872
+Submitter: nhearn@ucar.edu
+Date: 2009-3-10
+
+File: bld/ccsm.template
+
+  Checkin Messages
+  > Changed preprocessor definition names from NINST_* to NUM_COMP_INST_*.
+
+===============================================================================
+Revision: 14871
+Submitter: nhearn@ucar.edu
+Date: 2009-3-10
+
+File: seq_multiinst_mod.F90
+
+  Checkin Messages
+  > Changed preprocessor definition names from NINST_* to NUM_COMP_INST_*.
+    Added checks on land, ocean, and sea ice instance counts.
+
+===============================================================================
+Revision: 14853
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Switched from num_comps_atm and max_comp_name_len to num_inst_atm and
+    max_inst_name_len as per new seq_multicomp_mod module.  Changed counter and
+    tempoary variable names accordingly.
+
+===============================================================================
+Revision: 14852
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: bld/ccsm.template
+
+  Checkin Messages
+  > Changed  multicomp_* variable names to multiinst_*.
+
+===============================================================================
+Revision: 14851
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: seq_multiinst_mod.F90
+
+  Checkin Messages
+  > Reverted to local constant for the logfile unit (6) to prevent circular
+    dependency with seq_comm_mct.F90.
+
+===============================================================================
+Revision: 14850
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Changed from num_comps_* to num_inst_* as per new seq_multiinst_mod module.
+    Changed counter and temporary variable names accordingly.
+
+===============================================================================
+Revision: 14849
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: mrg_x2i_mct.F90
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+File: seq_flux_mct.F90
+
+  Checkin Messages
+  > Changed from num_comps_atm to num_inst_atm as per new seq_multiinst_mod
+    module.
+
+===============================================================================
+Revision: 14848
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: map_atmatm_mct.F90
+
+  Checkin Messages
+  > Changed from num_comps_atm to num_inst_atm as per new seq_multiinst_mod
+    module.  Changed counter names from atm_comp_idx to atm_inst_idx.
+
+===============================================================================
+Revision: 14847
+Submitter: nhearn@ucar.edu
+Date: 2009-3-9
+
+File: seq_cdata_mod.F90
+
+  Checkin Messages
+  > Updated comments.  Changed from max_comp_index_len to max_inst_index_len as
+    per new seq_multiinst_mod module.
+
+===============================================================================
+Revision: 14784
+Submitter: nhearn@ucar.edu
+Date: 2009-3-5
+
+File: seq_multiinst_mod.F90
+File: bld/ccsm.template
+
+  Checkin Messages
+  > Changed from NUM_*_COMPS preprocessor definitions to NINST_* for declaring
+    the number of instances of each physical component.
+
+===============================================================================
+Revision: 14780
+Submitter: nhearn@ucar.edu
+Date: 2009-3-5
+
+File: map_atmatm_mct.F90
+File: mrg_x2i_mct.F90
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+File: seq_cdata_mod.F90
+File: seq_comm_mct.F90
+File: seq_diag_mct.F90
+File: seq_domain_mct.F90
+File: seq_flux_mct.F90
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Changed seq_multicomp_mod references to seq_multiinst_mod.
+
+===============================================================================
+Revision: 14779
+Submitter: nhearn@ucar.edu
+Date: 2009-3-5
+
+File: seq_multiinst_mod.F90
+
+  Checkin Messages
+  > Changed from seq_multicomp_mod to seq_multiinst_mod, corresponding to
+    multiple instances of single components.  Made associated variable name
+    changes (e.g., "comps" to "inst").
+
+===============================================================================
+Revision: 14707
+Submitter: nhearn@ucar.edu
+Date: 2009-3-4
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Added explicit save qualifiers to module data members.
+
+===============================================================================
+Revision: 14706
+Submitter: nhearn@ucar.edu
+Date: 2009-3-4
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Added reference to default_logunit parameter from seq_comm_mct module.
+    Added zero to the scan string in strip_pos_int_string subroutine.
+
+===============================================================================
+Revision: 14570
+Submitter: nhearn@ucar.edu
+Date: 2009-2-27
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Removed explicit single-precision real conversion in avg_real_attrib
+    function, replacing it with an implicit cast to double-precision.
+
+===============================================================================
+Revision: 14554
+Submitter: nhearn@ucar.edu
+Date: 2009-2-25
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Fixed a few typos.  Changed comment string for seq_diag_avect_mct calls to
+    use the full component name with instance index for atmospheres.  Added
+    loops over atmosphere instances for all remaining seq_diag_avect_mct calls
+    that do not have them.
+
+===============================================================================
+Revision: 14553
+Submitter: nhearn@ucar.edu
+Date: 2009-2-25
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Added a dot between the component name and the instance index in the name
+    lists.
+
+===============================================================================
+Revision: 14540
+Submitter: nhearn@ucar.edu
+Date: 2009-2-24
+
+File: bld/cpl.template
+
+  Checkin Messages
+  > Removed unused *_inst_count entries from drv_in namelist.
+
+===============================================================================
+Revision: 14439
+Submitter: nhearn@ucar.edu
+Date: 2009-2-18
+
+File: mrg_x2i_mct.F90
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+
+  Checkin Messages
+  > Added "atm_" prefix to atmosphere-related merge variable names.  Added
+    error code logging for namelist read operation.
+
+===============================================================================
+Revision: 14438
+Submitter: nhearn@ucar.edu
+Date: 2009-2-18
+
+File: bld/cpl.template
+
+  Checkin Messages
+  > Added missing quotation marks for string parameters in ice_merge_params,
+    lnd_merge_params, and ocn_merge_params namelists.
+
+===============================================================================
+Revision: 14437
+Submitter: nhearn@ucar.edu
+Date: 2009-2-18
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Added namelist filename to mrg_x2i_init_mct, mrg_x2o_init_mct, and
+    mrg_x2l_init_mct calls.
+
+===============================================================================
+Revision: 14435
+Submitter: nhearn@ucar.edu
+Date: 2009-2-18
+
+File: bld/cpl.template
+
+  Checkin Messages
+  > Added namelists for land, ice, and ocean merge routines.
+
+===============================================================================
+Revision: 14404
+Submitter: nhearn@ucar.edu
+Date: 2009-2-13
+
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+
+  Checkin Messages
+  > Added missing mct_aVect_init call in mrg_x2i_run_mct.  Updated
+    avg_real_attrib call as per new interface.
+
+===============================================================================
+Revision: 14403
+Submitter: nhearn@ucar.edu
+Date: 2009-2-13
+
+File: mrg_x2i_mct.F90
+
+  Checkin Messages
+  > Added missing mct_aVect_init call in mrg_x2i_run_mct.  Updated
+    avg_real_attrib call as per new interface.
+
+===============================================================================
+Revision: 14402
+Submitter: nhearn@ucar.edu
+Date: 2009-2-13
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Changed accum_real_attrib to use mct_aVect_init and mct_aVect_zero instead
+    of (incorrect) mct_aVect_copy and manual zeroing of elements.  Started
+    implementation of Doxygen-friendly comments.
+
+===============================================================================
+Revision: 14377
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Pulled seq_flux_init_mct call out of loop as per change to subroutine
+    interface.
+
+===============================================================================
+Revision: 14376
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: seq_flux_mct.F90
+
+  Checkin Messages
+  > Changed seq_flux_init_mct to initialize an array of xao_o objects.
+
+===============================================================================
+Revision: 14371
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Changed a2x_lx, a2x_ix, a2x_ox, xao_ox, and xao_ax to arrays of length
+    num_comps_atm.  Added support for MERGE_DIAG_ATM_INSTANCE preprocessor
+    definition to force merger code to copy the data from the specified
+    atmosphere index.  Updated mrg_x2i_init_mct, mrg_x2l_init_mct, and
+    mrg_x2o_init_mct calls as per new interfaces.  Placed seq_flux_atmocn_mct
+    call in loop over a2x_ox and xao_ox elements.  Placed mrg_x2a_run_mct call
+    in loop over xao_ax and x2a_ax elements.  Placed map_ocn2atm_mct call in
+    loop over xao_ox and xao_ax elements.  Placed map_atm2ocn_mct call in looop
+    over a2x_ax and a2x_ox elements.  Placed map_atm2lnd_mct call in loop over
+    a2x_ax and a2x_lx elements.  Placed map_ocn2ice_mct call in loop over
+    a2x_ox and a2x_ix elements.  Placed map_ocn2atm_mct call in loop over
+    xao_ox and xao_ax elements.  Updated read_restart, driver_write_restart,
+    and driver_write_history subroutines to use enumerated filenames for multi-
+    instance atmospheres.
+
+===============================================================================
+Revision: 14370
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: bld/ccsm.template
+
+  Checkin Messages
+  > Added support for MERGE_DIAG_ATM_INSTANCE environment variable to force
+    merger code to copy the data from the specified atmosphere index.
+
+===============================================================================
+Revision: 14368
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Fixed various typos.  Made merge type strings public (and changed their
+    names to uppercase).
+
+===============================================================================
+Revision: 14367
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: mrg_x2o_mct.F90
+
+  Checkin Messages
+  > Switched to MRG_TYPE_SINGLE_LABEL for default user merge type string.
+    Fixed various typos.  Added missing dimension for xao_o in mrg_x2o_run_mct.
+    Added xao_o_mrg merged data container for xao_o in mrg_x2o_run_mct.
+
+===============================================================================
+Revision: 14366
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: mrg_x2l_mct.F90
+
+  Checkin Messages
+  > Switched to MRG_TYPE_SINGLE_LABEL for default user merge type string.
+    Fixed various typos.
+
+===============================================================================
+Revision: 14365
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: mrg_x2i_mct.F90
+
+  Checkin Messages
+  > Added missing sub_name string.  Switched to MRG_TYPE_SINGLE_LABEL for
+    default user merge type string.  Fixed various typos.
+
+===============================================================================
+Revision: 14340
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: mrg_x2i_mct.F90
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+
+  Checkin Messages
+  > Added support for reading merge type from namelist.  Added support for
+    single instance copy and mean computation of attribute vectors.
+
+===============================================================================
+Revision: 14337
+Submitter: nhearn@ucar.edu
+Date: 2009-2-12
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Added accum_real_attrib and avg_real_attrib functions to facilitate merger
+    operations with attribute vectors from multiple component instances.  Added
+    atm_index_ok, etc., functions to check on the validity of an instance
+    index.  Added merge_type_ok, read_merge_type, and get_merge_type_label
+    functions, as well as merge type enumerations, for determining merge
+    methods from user input.
+
+===============================================================================
+Revision: 14214
+Submitter: nhearn@ucar.edu
+Date: 2009-2-4
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Changed mrg_x2a_run_mct calls to loop over all elements of x2a_ax.
+
+===============================================================================
+Revision: 14125
+Submitter: nhearn@ucar.edu
+Date: 2009-1-30
+
+File: bld/ccsm.template
+
+  Checkin Messages
+  > Added construction of preprocessor defintions for multiple component
+    instances.
+
+===============================================================================
+Revision: 14117
+Submitter: nhearn@ucar.edu
+Date: 2009-1-30
+
+File: bld/ccsm_setpes_ref
+
+  Checkin Messages
+  > Reference ccsm_setpes as per recent changes to cpl.template.
+
+===============================================================================
+Revision: 14116
+Submitter: nhearn@ucar.edu
+Date: 2009-1-30
+
+File: bld/cpl.template
+
+  Checkin Messages
+  > Updated for generating namelists for multiple component instances.
+    (Requires NINST list to be defined in setpes scripts.)
+
+===============================================================================
+Revision: 14111
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Added component index string to seq_cdata_init calls for cdata_aa objects.
+    Updated subsequent seq_cdata_init calls to set name instead of index
+    string.
+
+===============================================================================
+Revision: 14110
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: seq_cdata_mod.F90
+
+  Checkin Messages
+  > Added string version of component index to seq_cdata data structure.
+    Cleaned up redundant code in seq_cdata_clean.
+
+===============================================================================
+Revision: 14109
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Updated seq_cdata_init calls as per recent change to function signature in
+    seq_cdata_mod.F90.  Added component index to name for cdata_aa.  Updated
+    cdata_aa initialization with atmosphere component index and count.
+
+===============================================================================
+Revision: 14108
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: seq_cdata_mod.F90
+
+  Checkin Messages
+  > Added component index and count to seq_cdata data structure.  (Previous
+    checkin also had this update, but with different names.)
+
+===============================================================================
+Revision: 14106
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Updated get_atm_name, etc., calls as per update to function signatures in
+    seq_multicomp_mod.F90.
+
+===============================================================================
+Revision: 14105
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: seq_cdata_mod.F90
+
+  Checkin Messages
+  > Updated get_atm_name, etc., calls as per update to function signatures in
+    seq_multicomp_mod.F90.
+
+===============================================================================
+Revision: 14104
+Submitter: nhearn@ucar.edu
+Date: 2009-1-29
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Added storage and access to component index strings.
+
+===============================================================================
+Revision: 14074
+Submitter: nhearn@ucar.edu
+Date: 2009-1-27
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Placed seq_diag_avect_mct calls for atmospheres in loops to cover all
+    components.  Added component name to atmosphere seq_diag_avect_mct calls.
+
+===============================================================================
+Revision: 14063
+Submitter: nhearn@ucar.edu
+Date: 2009-1-26
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Added type AreaCorrectFactor for encapsulating drv2mdl and mdl2drv pointers
+    for a component.  We now have an array of AreaCorrectFactor objects for the
+    atmospheres, one for each atmosphere component.
+
+===============================================================================
+Revision: 14049
+Submitter: nhearn@ucar.edu
+Date: 2009-1-26
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Changed from single dom_aa and gsMap_aa objects to arrays (one object per
+    atmosphere component).
+
+===============================================================================
+Revision: 14030
+Submitter: nhearn@ucar.edu
+Date: 2009-1-22
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Added public data members default_logunit (parameter set to 6) and
+    global_mype (mype in global MPI communicator).
+
+===============================================================================
+Revision: 14029
+Submitter: nhearn@ucar.edu
+Date: 2009-1-22
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Updated map_atm2atm initialization to loop over each atmosphere component
+    separately, as per previous change to map_atmatm_mct.F90.
+
+===============================================================================
+Revision: 14028
+Submitter: nhearn@ucar.edu
+Date: 2009-1-22
+
+File: map_atmatm_mct.F90
+
+  Checkin Messages
+  > Changed map_ccc2ccc_init_mct signature to accept an atmosphere component
+    index; thus, this function must not be called once for each atmosphere
+    component.
+
+===============================================================================
+Revision: 13993
+Submitter: nhearn@ucar.edu
+Date: 2009-1-20
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Removed component name assignment from (mype == 0) condition.  (All
+    processes now assign names so rootpes that are not the global root process
+    have valid names.)
+
+===============================================================================
+Revision: 13959
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Added default settings for coupler tasks, rootpe, etc.
+  > Fixed bugs in default assignments for component tasks.
+
+===============================================================================
+Revision: 13958
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Fixed num_comps_ice setting.
+
+===============================================================================
+Revision: 13954
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Added some infrastructure for multiple land, ocean, and ice components
+    (incomplete).
+  > Changed nthreads_ATMID back to a single scalar value.
+
+===============================================================================
+Revision: 13953
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: seq_domain_mct.F90
+
+  Checkin Messages
+  > Added references to CPLID in seq_multicomp_mod.
+  > Added "implicit none" to individual routines.
+
+===============================================================================
+Revision: 13952
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: map_atmatm_mct.F90
+
+  Checkin Messages
+  > Updated references to num_comps_atm.
+
+===============================================================================
+Revision: 13951
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: seq_diag_mct.F90
+
+  Checkin Messages
+  > Added reference to CPLID in seq_multicomp_mod.
+  > Added "implicit none" to individual routines.
+
+===============================================================================
+Revision: 13950
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Moved component IDs and name generation to seq_multicomp_mod.F90.  Added
+    infrastructure for assigning rootpe values when multiple component
+    operation occurs.
+
+===============================================================================
+Revision: 13949
+Submitter: nhearn@ucar.edu
+Date: 2009-1-16
+
+File: seq_multicomp_mod.F90
+
+  Checkin Messages
+  > Module for managing top-level parameters for multiple component runs.
+
+===============================================================================
+Revision: 13886
+Submitter: nhearn@ucar.edu
+Date: 2009-1-10
+
+File: map_atmatm_mct.F90
+
+  Checkin Messages
+  > Fixed bugs in write format statements.  Replaced hard-coded I/O unit 6 with
+    logunit variable in diagnostic(?) code.
+
+===============================================================================
+Revision: 13881
+Submitter: nhearn@ucar.edu
+Date: 2009-1-9
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Changed name construction to allow for user-generated names.
+
+===============================================================================
+Revision: 13851
+Submitter: nhearn@ucar.edu
+Date: 2009-1-8
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Added comments and additional definitions for multi-component operation.
+
+===============================================================================
+Revision: 13782
+Submitter: nhearn@ucar.edu
+Date: 2009-1-7
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Changes for sake of compilation test.
+
+===============================================================================
+Revision: 13732
+Submitter: nhearn@ucar.edu
+Date: 2008-12-31
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Removed array type from xao_ox and xao_ax.  (Probably will need to
+    revisit.)  Removed do-loop around mrg_x2a_init_mct call.  (Is this
+    right???)  Removed array indexes in references to cdata_ax.  Added do-loop
+    for seq_diag_avect_mct call with a2x_ax.  Added comment/question about
+    merger call.  Added missing do-loop to cpl->atm communications calls.
+    Added missing do-loop to atm model run calls.  Added missing do loop for
+    seq_io_read call with a2x_ax.  Added missing do-loop to seq_io_write call
+    with a2x_ax.  Added missing do-loop for seq_io_write calls with x2a_ax and
+    a2x_ax.
+
+===============================================================================
+Revision: 13731
+Submitter: nhearn@ucar.edu
+Date: 2008-12-31
+
+File: map_atmatm_mct.F90
+
+  Checkin Messages
+  > Fixed missing iamin_cx index in do-loop.
+
+===============================================================================
+Revision: 13728
+Submitter: nhearn@ucar.edu
+Date: 2008-12-30
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Removed string editing code (for now...).
+
+===============================================================================
+Revision: 13727
+Submitter: nhearn@ucar.edu
+Date: 2008-12-30
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Yet another try with strings....
+
+===============================================================================
+Revision: 13726
+Submitter: nhearn@ucar.edu
+Date: 2008-12-30
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Trying a different method of setting a character in an array of character
+    arrays.
+
+===============================================================================
+Revision: 13725
+Submitter: nhearn@ucar.edu
+Date: 2008-12-30
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Fixed various typos.
+
+===============================================================================
+Revision: 13605
+Submitter: nhearn@ucar.edu
+Date: 2008-12-19
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Removed arrays for dom_aa and sgMap_aa.
+
+===============================================================================
+Revision: 13604
+Submitter: nhearn@ucar.edu
+Date: 2008-12-19
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Added warning note at beginning regarding consistent process and thread
+    counts.
+
+===============================================================================
+Revision: 13592
+Submitter: nhearn@ucar.edu
+Date: 2008-12-18
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Updated for use with new map_atmatm_mct.F90 code.  Added comments.  (Still
+    very incomplete.)
+
+===============================================================================
+Revision: 13591
+Submitter: nhearn@ucar.edu
+Date: 2008-12-18
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Changed from component index m to atm_comp_idx.
+
+===============================================================================
+Revision: 13590
+Submitter: nhearn@ucar.edu
+Date: 2008-12-18
+
+File: map_atmatm_mct.F90
+
+  Checkin Messages
+  > First try at arrays of rearranger objects for multi-atmosphere operation.
+
+===============================================================================
+Revision: 13508
+Submitter: nhearn@ucar.edu
+Date: 2008-12-16
+
+File: driver/seq_ccsm_drv.F90
+
+  Checkin Messages
+  > Initial dive into multi-atmosphere driver.
+
+===============================================================================
+Revision: 13507
+Submitter: nhearn@ucar.edu
+Date: 2008-12-16
+
+File: seq_comm_mct.F90
+
+  Checkin Messages
+  > Addition of arrays for storing atmosphere MPI information.
+
+===============================================================================
+Revision: 13502
+Submitter: nhearn@ucar.edu
+Date: 2008-12-16
+
+File: map_atmatm_mct.F90
+File: map_atmice_mct.F90
+File: map_atmlnd_mct.F90
+File: map_atmocn_mct.F90
+File: map_iceice_mct.F90
+File: map_iceocn_mct.F90
+File: map_lndlnd_mct.F90
+File: map_ocnocn_mct.F90
+File: map_rofocn_mct.F90
+File: map_rofrof_mct.F90
+File: mrg_x2a_mct.F90
+File: mrg_x2i_mct.F90
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+File: seq_cdata_mod.F90
+File: seq_comm_mct.F90
+File: seq_diag_mct.F90
+File: seq_domain_mct.F90
+File: seq_flds_indices.F90
+File: seq_flds_mod.F90
+File: seq_flux_mct.F90
+File: seq_frac_mct.F90
+File: seq_infodata_mod.F90
+File: seq_io_mod.F90
+File: seq_rearr_mod.F90
+File: seq_timemgr_mod.F90
+File: driver/seq_ccsm_drv.F90
+File: bld/ccsm.template
+File: bld/cpl.template
+
+  Checkin Messages
+  > Interactive ensemble driver code development branch.
+
+===============================================================================
+Revision: 13501
+Submitter: nhearn@ucar.edu
+Date: 2008-12-16
+
+File: map_atmatm_mct.F90
+File: map_atmice_mct.F90
+File: map_atmlnd_mct.F90
+File: map_atmocn_mct.F90
+File: map_iceice_mct.F90
+File: map_iceocn_mct.F90
+File: map_lndlnd_mct.F90
+File: map_ocnocn_mct.F90
+File: map_rofocn_mct.F90
+File: map_rofrof_mct.F90
+File: mrg_x2a_mct.F90
+File: mrg_x2i_mct.F90
+File: mrg_x2l_mct.F90
+File: mrg_x2o_mct.F90
+File: seq_cdata_mod.F90
+File: seq_comm_mct.F90
+File: seq_diag_mct.F90
+File: seq_domain_mct.F90
+File: seq_flds_indices.F90
+File: seq_flds_mod.F90
+File: seq_flux_mct.F90
+File: seq_frac_mct.F90
+File: seq_infodata_mod.F90
+File: seq_io_mod.F90
+File: seq_rearr_mod.F90
+File: seq_timemgr_mod.F90
+File: driver/seq_ccsm_drv.F90
+File: bld/ccsm.template
+File: bld/cpl.template
+
+  Checkin Messages
+  > Interactive ensemble driver code development branch.
+
+================================================================================
+Originator: dennis
+Date: July 02 2009
+Model: drv/seq_mct
+Version: a38hr02_drvseq2_0_33
+One-line summary:  Added memory usage code
+
+M    driver/seq_ccsm_drv.F90
+
+================================================================================
+Originator: dennis
+Date: March 26 2009
+Model: drv/seq_mct
+Version: a38hr01_drvseq2_0_33
+One-line summary: turned off fill for netCDF files
+
+M     seq_io_mod.F90 
+
+================================================================================
+Originator: tcraig
+Date: Oct 8 2008
+Model: drv/seq_mct
+Version: drvseq2_0_33
+One-line summary: runoff check update for compset H
+
+M      driver/seq_ccsm_drv.F90
+	
+================================================================================
+Originator: mvertens
+Date: Fri Sep 26 14:06:42 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_32
+One-line summary: modifications to work with new build
+
+M      bld/ccsm.template
+	
+================================================================================
+	
+Originator: mvertens
+Date: Thu Sep 25 15:07:01 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_31
+One-line summary: added new dust/black carbon fluxes from atmosphere
+	
+M      seq_flds_indices.F90
+M      seq_flds_mod.F90
+M      mrg_x2o_mct.F90
+
+The following fields were added from the atm->driver
+      //':Faxa_bcphidry' &  ! flux: Black Carbon hydrophilic dry deposition   DEF
+      //':Faxa_bcphodry' &  ! flux: Black Carbon hydrophobic dry deposition   DEF
+      //':Faxa_bcphiwet' &  ! flux: Black Carbon hydrophilic wet deposition   DEF
+      //':Faxa_ocphidry' &  ! flux: Organic Carbon hydrophilic dry deposition DEF
+      //':Faxa_ocphodry' &  ! flux: Organic Carbon hydrophobic dry deposition DEF
+      //':Faxa_ocphiwet' &  ! flux: Organic Carbon hydrophilic dry deposition DEF
+      //':Faxa_dstwet1'  &  ! flux: Size 1 dust -- wet deposition DEF
+      //':Faxa_dstwet2'  &  ! flux: Size 2 dust -- wet deposition DEF
+      //':Faxa_dstwet3'  &  ! flux: Size 3 dust -- wet deposition DEF
+      //':Faxa_dstwet4'  &  ! flux: Size 4 dust -- wet deposition DEF
+      //':Faxa_dstdry1'  &  ! flux: Size 1 dust -- dry deposition DEF
+      //':Faxa_dstdry2'  &  ! flux: Size 2 dust -- dry deposition DEF
+      //':Faxa_dstdry3'  &  ! flux: Size 3 dust -- dry deposition DEF
+      //':Faxa_dstdry4'     ! flux: Size 4 dust -- dry deposition DEF
+These were also added to the attribute vectors for drv->ice, drv->lnd and drv->ocn
+In shr_kind_mod.F90, CX needed to be changed to 512 to accomodate these changes
+
+Using these changes in a ccsm4_0_alpha36 sandbox, the following tests	
+tests were shown to be bfb with ccsm4_0_alpha36 (other than the above fields)
+ERB.f45_g35.B.bluefire	
+ERS.f19_g15.B.bluefire
+	
+================================================================================
+Originator: tcraig
+Date: Sep 23 2008
+Model: drv/seq_mct
+Version: drvseq2_0_30
+One-line summary: add task based threading
+
+- add pethreads to seq_comm_type. this is the max number
+  of threads of all comms on that pe.  it's the same on all comms.
+- add call to seq_comm_setnthreads early in initialization using
+  the newly added pethreads variable.  this will largely take the
+  place of driver threading control which remain false by default.
+	
+M      driver/seq_ccsm_drv.F90
+M      seq_comm_mct.F90
+	
+================================================================================
+Originator: mvertens
+Fri Sep 12 13:53:58 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_29
+One-line summary: fix of memory leak
+
+M  seq_diag_mct.F90	
+	
+================================================================================
+
+Originator: tcraig
+Date: Wed Sep 10 2008
+Model: drv/seq_mct
+Version: drvseq2_0_28
+One-line summary: bug fixes, add bld dir and templates
+
+- add rest_case_name to seq_infodata_GetData interface
+- fix perpetual_ymd bug reported by fei in seq_infodata_mod
+- add bld/cpl.template and bld/ccsm.template from scripts
+- bug #799, changed string to mstring in modules identified, untested with g95
+
+================================================================================
+
+Originator: tcraig
+Date: Sun Sep  7 17:52:53 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_27
+One-line summary: merge frac1br branch to trunk
+
+- merge frac1br driver branch, updates fraction calculation and
+  add support for trigrid configurations.
+- update fraction implementation and calculation.  validate by b40.030f1.
+  documentation included in seq_frac_mct.F90 regarding implementation.
+- update seq_frac_mct.F90 internal documentation describing fraction implementation
+- add atm_frac_correct flag to optionally normalize atm ocn/ice frac so 
+  lnd+ocn+ice=1.0
+- add budget_inst/daily/month/ann/ltann/ltend flags to seq_infodata
+- add drv_threading flag to seq_infodata
+- rearrange order of driver to better suit budget calculation.  
+- refactor budget calculation, reformat budget tables, and modify budget 
+  calls in driver.  modify budget restart implementation.
+- clean up domain_check and make work with inactive components
+- add acorr field to domains, used primarily in land model to adjust
+  land areas to make areas conserve.
+- remove zero call in mapping subroutines, to deal with subsets of fields
+- migrate area correction from cpl pes to component pes, drv2mdl and mdl2drv are
+  also renames from *x to **.
+- rearrange driver initialization as needed for new acorr field in domain
+  and updated area correction arrays.
+- add fillvalue attribute to cpl history file
+- update map_lnd2atm to use "lfrin"
+- update map_atmlnd_mod.F90 for true mapping
+- change "samegrid" to samegrid_ao and samegrid_al
+- inline fraction update in mrg_x2a inside fields update
+- add frac "normalization" to mrg_x2o
+- refactor seq_domain_check to "merge" samegrid and .not.samegrid,
+  also make extensible to support land on different grid
+- fix integer overflow bug in seq_rearr_mod
+- fix driver restart bug in driver/seq_ccsm_drv.F90, wrong mpicom
+- modify map_atmocn and map_atmice to default to flux mapping of all
+  fields if neither flux or state mapping is set.
+- change fraction_o("afrac") to fractions_o("ofrac") consistent with 
+  new frac definition.  update seq_diag_mct (change kFraca to kFraco),
+  map_atmocn_mct (change afrac to ofrac) 
+- make Re_ocn2atm, Re_ice2atm, Re_lnd2atm private data types
+  to module and change calls of mct_rearr_rearrange using those
+  types to calls to map_*2atm_mct directly.
+- make sMatp_Fo2a private and convert call of mct_sMat_avMult to
+  a call of map_ocn2atm_mct in seq_domain_mct.F90
+- remove fldlist optional argument in map methods and convert to
+  statelist and fluxlist arguments.
+- remove call to map_atm2ice_init_mct in seq_ccsm_drv.F90 since
+  it's never actually used.  atm2ice implemented as atm2ocn-ocn2ice
+- merge mrg_x2a_frac and mrg_x2a_merge into mrg_x2a_run directly.
+  fix intent status in mrg_x2a method.
+- make atm2ice and ice2atm methods private until validated
+
+M      models/drv/seq_mct/seq_rearr_mod.F90
+M      models/drv/seq_mct/seq_domain_mct.F90
+M      models/drv/seq_mct/seq_frac_mct.F90
+M      models/drv/seq_mct/map_rofocn_mct.F90
+M      models/drv/seq_mct/seq_infodata_mod.F90
+M      models/drv/seq_mct/driver/seq_ccsm_drv.F90
+M      models/drv/seq_mct/map_iceocn_mct.F90
+M      models/drv/seq_mct/mrg_x2a_mct.F90
+M      models/drv/seq_mct/map_atmice_mct.F90
+M      models/drv/seq_mct/seq_timemgr_mod.F90
+M      models/drv/seq_mct/seq_io_mod.F90
+M      models/drv/seq_mct/map_atmlnd_mct.F90
+M      models/drv/seq_mct/seq_diag_mct.F90
+M      models/drv/seq_mct/mrg_x2o_mct.F90
+M      models/drv/seq_mct/map_atmocn_mct.F90
+	
+================================================================================
+
+Originator: jet
+Date: Tue Aug 22 2008
+Model: drv/seq_mct
+Version: drvseq2_0_26
+One-line summary: set runoff false if single_column mode
+	
+M      seq_infodata_mod.F90
+================================================================================
+
+Originator: tcraig
+Date: Tue Jul 22 12:00:51 EDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_25
+One-line summary: add frozen runoff, ascale to domain, driver threading
+	
+- add Forr_ioff field to rtm and ocn flux fields
+- update mrg_x2o for Forr_ioff
+- separate frozen and liquid runoff in budgets
+- add ascale field to domain, initialize to one in driver
+  required for future trigrid configurations
+- add nthreads variables to seq_comm datatype
+- get glo, cpl, atm, lnd, ocn, and ice nthreads in driver
+  and use them to reset the num threads.
+- add interfaces seq_comm_getnthreads and seq_com_setnthreads
+  to seq_comm_mct.F90
+- fix bug #776, calendar use for next_cday
+	
+M      seq_flds_indices.F90
+M      driver/seq_ccsm_drv.F90
+M      seq_flds_mod.F90
+M      seq_comm_mct.F90
+M      seq_timemgr_mod.F90
+M      seq_diag_mct.F90
+M      mrg_x2o_mct.F90
+	
+================================================================================
+
+Originator: mvertens
+Date: Mon Jul 21 08:00:25 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_24
+One-line summary: removed HIRES cpp-def in driver
+	
+Domain checking is now always done (and should always be done)
+	
+M      driver/seq_ccsm_drv.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Wed Jun 11 15:31:34 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_23
+One-line summary: fix two bugs
+
+  - bug fix for writing of restart pointer file
+  - bug fix for integer overflow which happens at higher resolution
+    and higher pe counts
+	
+M      seq_rearr_mod.F90
+M      driver/seq_ccsm_drv.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Sun May 4 20:03:02 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_22
+One-line summary: fix bug in comment
+
+M      seq_comm_mct.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Sun May 4 19:03:02 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_21
+One-line summary: #if around new seq_comm_mct feature
+
+  due to lack of mpi_group_size in mpi_serial
+
+M      seq_comm_mct.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Wed Apr 30 00:03:02 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_20
+One-line summary: add clock stop feature, seq_comm debug feature
+
+  - set clock stop times
+  - add debugging feature in seq_comm_mct for cpl/cmp root pes
+
+M      seq_comm_mct.F90
+M      seq_timemgr_mod.F90
+	
+================================================================================
+
+Originator: tcraig, mvr
+Date: Wed Apr 23 2008
+Model: drv/seq_mct
+Version: drvseq2_0_19
+One-line summary: one-line fix for an uninitialized attribute vector that
+	was passed into the unpermute in the mct_rearrange_init
+
+M      seq_rearr_mod.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Tue Apr 15 20:48:15 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_18
+One-line summary: fix to error introduced in 2_0_17 wrt driver rpointer read/write
+
+    - fix to driver rpointer read with no mpicom
+
+M    seq_infodata_mod.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Mon Apr 14 17:34:39 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_17
+One-line summary: general updates, new mct, cleanup
+
+   - remove check for increasing gsmap (requires mct update)
+   - change flux loop for dead models to mimic non-dead loop
+   - add mods to support dead prognostic in coupler
+   - fix driver rpointer read/write to root pe
+   - change acc_cnt to an integer
+   - update timers
+   - clean-up run loop including calling comm_diags
+   - "fix" end_restart and restart_option interaction
+
+M    seq_rearr_mod.F90
+M    seq_flux_mct.F90
+M    seq_infodata_mod.F90
+M    driver/seq_ccsm_drv.F90
+M    seq_timemgr_mod.F90
+	
+================================================================================
+Originator: erik
+Date: Thu Apr 10 11:34:39 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_16
+One-line summary: added indices needed for SNICAR in clm3.6
+
+M        seq_flds_indices.F90
+	
+================================================================================
+Originator: mvertens
+Date: Wed Apr  9 16:34:43 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_15
+One-line summary: added code for CO2A, CO2B, CO2C and CO2_DMSA scenarios 
+
+M        mrg_x2a_mct.F90
+M        seq_flds_mod.F90
+	
+================================================================================
+Originator: tcraig
+Date: Tue Mar 25 18:26:54 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_14
+One-line summary: fix gsmap checking on uninitialized gsmaps
+
+ - specifically related to D case DEBUG mode.
+
+M      driver/seq_ccsm_drv.F90
+
+================================================================================
+Originator: tcraig
+Date: Mon Mar 24 19:20:07 MDT 2008
+Model: drv/seq_mct
+Version: drvseq2_0_13
+One-line summary: fix npfix, other minor features
+
+ - add barriers to run loop start and stop timers
+ - add x2i to driver history file
+ - update npfix routine
+
+M      seq_rearr_mod.F90
+M      driver/seq_ccsm_drv.F90
+M      map_atmocn_mct.F90
+
+================================================================================
+Originator: tcraig
+Date: Thu Mar  6 19:27:48 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_12
+One-line summary: minor fix to budget logic in driver
+
+M      driver/seq_ccsm_drv.F90
+
+================================================================================
+Originator: tcraig
+Date: Thu Mar  6 19:27:48 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_11
+One-line summary: update budgets, add timemgr/infodata features
+
+M      seq_infodata_mod.F90
+M      driver/seq_ccsm_drv.F90
+M      mrg_x2i_mct.F90
+M      seq_timemgr_mod.F90
+M      seq_io_mod.F90
+M      seq_diag_mct.F90
+
+- update and review heat and water budgets
+- add budget and budavg alarms for instaneous and average budgets
+- add budget info to driver restart
+- add ability to read/write 1d int/r8 arrays in seq_io_mod
+- clean up scalar writing in seq_io_mod, remove dimensions
+- add namelist model_version, username, hostname to infodata
+- add datestop alarm to time manager to separately control a
+  "never run past" date
+- add nminutes and nhours options to calendar alarms
+- bug fix to dtime/ldtime in seq_timemgr EClockGetData
+	
+================================================================================
+Originator: mvertens
+Date: Mon Feb 25 16:01:53 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_10
+One-line summary: remove duplicate use
+
+U  driver/seq_ccsm_drv.F90
+	
+================================================================================
+	
+Originator: jdennis
+Date: Mon Feb 25 16:01:53 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_09
+One-line summary: Cleanup up some excessive memory tracing calls.  	
+
+U  driver/seq_ccsm_drv.F90
+U  seq_io_mod.F90
+U  map_atmocn_mct.F90
+	
+================================================================================
+	
+Originator: mvertens
+Date: Mon Feb 25 16:01:53 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_08
+One-line summary: fixed memory leak
+
+   M /drv/seq_mct/trunk/seq_io_mod.F90
+  - fixed memory leak associated with writing history and restart files from CPL7 (John Dennis)
+	
+================================================================================
+Originator: mvertens
+Date: Fri Feb 15 13:44:01 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_07
+One-line summary: fixed scam problem
+
+M seq_io_mod.F90
+  - adds memory tracing into suspect IO subroutine (John Dennis)
+M seq_domain_mct.F90
+  - fixed scam problem by making weights be unity if all models are on same grid
+    (i.e. "stand-alone" cam)	 
+M driver/seq_ccsm_drv.F90
+  - put in check to reset ocn_present and ice_present flaggs if I case is run
+    (current code fixes problem in lahey with I case)	
+	
+================================================================================
+	
+Originator: tcraig
+Date: Jan 29 2008
+Model: drv/seq_mct
+Version: drvseq2_0_06
+One-line summary: timemgr consistency between restart/stop alarms.
+
+M      seq_timemgr_mod.F90
+
+  - modify restart alarm to reference current time for
+    consistency with the stop alarm.
+	
+================================================================================
+	
+Originator: tcraig
+Date: Fri Jan 25 15:38:35 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_05
+One-line summary:  update init ocean skip logic and add timer
+
+M      driver/seq_ccsm_drv.F90
+
+  - cleanup startup ocean mode
+  - add timer for initial ocean wait time
+  - change "startup" variable name to skip_ocean_run and add 
+    cpl2ocn_first and ocnrun_count variables to handle logic.
+	
+	
+================================================================================
+Originator: tcraig
+Date: Tue Jan 22 03:18:04 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_04
+One-line summary:  update timers and bug/feature update
+
+M      seq_rearr_mod.F90
+M      seq_infodata_mod.F90
+M      driver/seq_ccsm_drv.F90
+M      seq_comm_mct.F90
+
+  - update implementation of avExtend and avCreate in seq_rearr
+    to handle determination of valid AVs better
+  - add *_cdf64 to seq_infodata_mod
+  - update timers in seq_ccsm_drv.F90
+  - change from drv to cpl for driver output filenames
+  - modify thread checking in seq_comm_mct
+	
+================================================================================
+	
+Originator: tcraig
+Date: Sun Jan 20 23:44:37 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_03
+One-line summary:  fix clobber behavior in nf_create for
+	non-large file support
+
+M    seq_io_mod.F90
+  - fix driver hist/rest cdf clobber implementation
+	
+================================================================================
+	
+Originator: jdennis
+Date: 
+Model: drv/seq_mct
+Version: drvseq2_0_02
+One-line summary:  modify driver restart/history large
+	file support
+
+M    seq_io_mod.F90
+  - set driver hist/rest cdf large file support for HIRES
+	
+================================================================================
+
+Originator: tcraig
+Date: Wed Jan  9 18:28:29 MST 2008
+Model: drv/seq_mct
+Version: drvseq2_0_01
+One-line summary:  resequence driver for concurrency and code cleanup
+
+M    seq_domain_mct.F90
+M    seq_rearr_mod.F90
+M    map_atmatm_mct.F90
+M    seq_flux_mct.F90
+M    seq_infodata_mod.F90
+M    map_rofrof_mct.F90
+M    driver/seq_ccsm_drv.F90
+M    seq_flds_indices.F90
+M    seq_flds_mod.F90
+M    map_atmice_mct.F90
+M    map_lndlnd_mct.F90
+M    seq_timemgr_mod.F90
+M    seq_io_mod.F90
+M    map_ocnocn_mct.F90
+M    mrg_x2o_mct.F90
+M    map_iceice_mct.F90
+M    map_atmocn_mct.F90
+	
+  - new driver sequencing for temporal concurrency
+  - minor refactor to map_atmatm/ocnocn/lndlnd/iceice/rofrof modules
+  - remove flux_albi
+  - merge flux_solar into mrg_x2o
+  - merge flux_albo and flux_atmocn, add albedo_only option
+  - no writing of hist/rest for HIRES (jd)
+  - add NF90_64BIT_OFFSET to nf90_create calls
+  - refactor time manager to handle new alarms
+  - make samegrid a namelist input to infodata
+  - add ocean_tight_coupling logic in driver and namelist in infodata
+  - minor refactor of seq_rearr
+  - remove xao_Faox_swnet from seq_flds
+	
+================================================================================
+Originator: jdennis
+Date: 
+Model: drv/seq_mct
+Version: drvseq1_0_72
+One-line summary:  minor mods for atlas
+
+================================================================================
+Originator: tcraig
+Date: Sat Dec 29 15:32:37 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_71
+One-line summary:  mods to support concurrency technically
+
+  - update map_ocnocn_mct
+  - add map_atmatm_mct, map_lndlnd_mct, map_iceice_mct, map_rofrof_mct
+  - add corresponding AVs in driver for new concurrency capability
+  - modify driver to use new concurrency AVs as needed
+  - modify driver to map atm/ice/lnd/rof from component to cpl pes
+  - modify driver to add infodata exchange calls as needed
+  - clean up seq_rearr_init subroutine
+  - modify driver writing as needed to write from cpl root pe instead
+    of global root pe.  required moving some write calls from the
+    subroutine to the driver, in particular, for seq_infodata, seq_timemgr.
+  - update map_ocnocn_mct
+        - modify interfaces of seq_infodata_init and exchange to pass in an
+    ID instead of an mpi comm to have access to more info.  in particular
+    for the exchange, the subroutine now sets cplpe or cmppe as the
+    broadcast pe instead of the caller (which was error prone).
+  - remove some dead code from the driver
+  - clean up some driver if logic and initialization to properly
+    handle full model concurrency
+  - deal with bug in initial copy of area to aream in driver.
+    was seg faulting on bluevista.  found a work-around, but this
+    is still a problem to be debugged and fixed properly.
+  - remove checks in seq_comm that atm/ice/lnd/cpl pes had to be
+    the same.
+  - updating writing of pes in seq_comm using "iamstring".  still
+    having trouble getting the order consistent.
+	
+================================================================================
+Originator: tcraig
+Date: Wed Dec 26 21:54:23 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_70
+One-line summary:  bug fixes, concurrency features
+
+  - rename map_ocnaocn_mct.F90 to map_ocnocn_mct.F90
+  - zero out r2x_o before mapping
+  - change masking in seq_flux from (mask(n) > 0) to (mask(n) /= 0) (bk)
+  - add seq_infodata_exchange to support sending infodata between pes.
+  - add infodata exchange calls to driver
+  - add seq_diag_avect calls for initial component data
+  - add bfbflag in seq_infodata
+  - create seq_rearr_mod.F90 and move most of map_ocnocn_mct to it.
+  - add area correction multiply to extra atm_init_mct calls, was overlooked
+    and was a bug.  in driver
+  - move tstamp write to end of run loop (clock advance still at start) in driver
+  - remove t_barrierf calls temporarily in driver
+  - fix some timers in driver
+  - move diag/area correction.  this now happens on cpl pes only, not on
+    component pes.  in driver
+  - update history/restart usage in driver
+  - add cplpe, cmppe information to seq_comm datatype and associated functions
+    and source code.  needed for infodata exchanges.
+  - change seq_diag_avect interface and add support for bfb option in
+    global sum calculation.
+  - improve robustness and flexibility of seq_rearr_gsmapcreate
+  - add seq_rearr_gsmapIdentical function
+	
+================================================================================
+Originator: jdennis
+Date: 
+Model: drv/seq_mct
+Version: drvseq1_0_69
+One-line summary:  minor mods for hires, turn off history, restart, domain_check
+
+================================================================================
+Originator: tcraig
+Date: Mon Dec 17 05:40:39 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_68
+One-line summary:  clean up dead code 
+
+M    driver/seq_ccsm_drv.F90
+	
+ - comment out calls to t_barrierf, cleanup in drvseq1_0_67 causes
+   a couple to hang due to incorrect mpicoms when NOT running all
+   components on the same pes.
+	
+================================================================================
+
+Originator: tcraig
+Date: Thu Dec 13 19:29:42 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_67
+One-line summary:  clean up dead code 
+
+M    driver/seq_ccsm_drv.F90
+M    mrg_x2a_mct.F90
+M    seq_comm_mct.F90
+M    map_ocnaocn_mct.F90
+M    map_atmocn_mct.F90
+	
+ - change driver naming convention from _o _oo to _oo _ox
+ - change IDs, add CPLID, CPLOCNID, etc
+ - add gloiam to seq_comm IDs datatype
+ - add seq_comm_iam, seq_comm_gloiam functions in seq_comm
+ - clean up driver
+ - update order of comm_diag and area corrections in driver
+ - add new timestamp output
+	
+================================================================================
+Originator: tcraig
+Date: Sat Dec  8 20:19:39 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_66
+One-line summary:  clean up dead code 
+
+M      seq_domain_mct.F90
+M      seq_infodata_mod.F90
+M      driver/seq_ccsm_drv.F90
+M      seq_timemgr_mod.F90
+
+  - remove dead code, mostly eshr_timemgr, shr_inputinfo commented out code
+  - clean up driver comments
+  - mods to a few write statements
+
+bit-for-bit with drvseq1_0_65
+	
+================================================================================
+Originator: tcraig
+Date: Sat Dec  8 16:23:34 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_65
+One-line summary:  general extension, area corrections, etc
+
+M    seq_domain_mct.F90
+D    seq_rest_mct.F90
+M    seq_infodata_mod.F90
+M    driver/seq_ccsm_drv.F90
+M    seq_timemgr_mod.F90
+A    seq_io_mod.F90
+M    seq_diag_mct.F90
+
+  - implement area corrections (from rj) 
+  - update comm_diag
+  - add history file capability including support for 1d or 2d fields
+  - add ifdays0 option to seq_timemgr alarm options
+  - rename seq_rest_mod to seq_io_mod since it now handles history files too
+  - add nx, ny global scalars for atm, lnd, rof, ice, ocn to seq_infodata
+  - add history alarm in seq_timemgr "SyncClock"
+	
+================================================================================
+
+Originator: tcraig
+Date: Thu Nov 29 12:32:43 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_64
+One-line summary: bug fixes for cam test suite
+
+- seq_infodata_mod.F90
+- driver/seq_ccsm_drv.F90
+- seq_comm_mct.F90
+- seq_timemgr_mod.F90
+- seq_diag_mct.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Sat Nov 24 20:29:17 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_63
+One-line summary:  general update, add seq_infodata, seq_timemgr
+
+- seq_cdata_mod.F90
+- seq_frac_mct.F90
+- seq_flux_mct.F90
+- seq_infodata_mod.F90
+- driver/seq_ccsm_drv.F90
+- mrg_x2a_mct.F90
+- map_atmice_mct.F90
+- seq_comm_mct.F90
+- mrg_x2i_mct.F90
+- seq_timemgr_mod.F90
+- mrg_x2l_mct.F90
+- seq_diag_mct.F90
+- mrg_x2o_mct.F90
+- map_ocnaocn_mct.F90
+- map_atmocn_mct.F90
+	
+================================================================================
+
+Originator: tcraig
+Date: Wed Nov 21 21:59:44 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_62
+One-line summary:  add domain fields list and more driver restart fields
+
+M      driver/seq_ccsm_drv.F90
+       - add new fields to driver restart. required for changes in driver
+         sequencing associated with tag 1_0_59 and 1_0_60.  only fixes
+	 a subset of ccsm4 restart tests.  more work needed.
+M      seq_flds_mod.F90
+       - add domain fields lists for reuse.
+
+================================================================================
+
+Originator: jdennis
+Date: Wed Nov 21 11:21:14 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_61
+One-line summary:  fix mpicom use (NULL) and memory leak
+
+       map_ocnaocn_mct.F90
+       seq_comm_mct.F90
+       - switch mpicom>0 to mpicom/=MPI_COMM_NULL
+       map_atmocn_mct.F90
+       - fix memory leak
+	
+================================================================================
+
+Originator: mvertens
+Date: Fri Nov 16 11:21:38 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_60
+One-line summary:  change to atm/ocnflux calculation location in driver
+	
+M      seq_flux_mct.F90
+       - bug fix to not zero out uocn and vocn and add qref	
+	
+================================================================================
+	
+Originator: mvertens
+Date: Tue Nov 13 14:59:34 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_59
+One-line summary:  change to atm/ocnflux calculation location in driver
+	
+M      seq_flux_mct.F90
+       - put in new time independent ocean albedo computation that is latitudinally
+	 as option if flux_albav is true  (also returned to constant calculation as in
+	 cpl6 until the new latitude dependent form is also put into cpl6)
+M      driver/seq_ccsm_drv.F90
+       - put in call to seq_flux_atmocn_mct to be after the ocean merge and ocean
+	 accumulator. This will change answers in cam som (and needs to be validated)
+	 but should not change answers for cam dom. 
+       - turned on time averaging for all fields into the ocean model
+       - test for comparing to cpl6 showed that these changees in an A configuration 
+	 at T62_gx1v5 resulted in almost bfb answers for the ocean input (after the 
+	 area correction factors were removed in the driver and consistent ocean albedo
+	 calculations were done in both cpl6 and cpl7).
+	
+================================================================================
+Originator: mvertens
+Date: Thu Nov  8 14:56:12 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_58
+One-line summary:  new ocean albedo computation 
+	
+M      seq_flux_mct.F90
+       - put in new time independent ocean albedo computation that is latitudinally
+	 dependent. This is triggered currently by the module variable flux_albav
+	 that is set to .true. 
+       - removed zenith angle dependence of ice albedo computation if flux_albav is
+	 .true.
+M      driver/seq_ccsm_drv.F90
+       - put in call to second phase of atm_init for first cam radiation computation
+	
+================================================================================
+	
+Originator: mvertens
+Date: Wed Nov 07 20:10:51 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_57
+One-line summary:  bug fixes to map_ocnaocn_mct.F90
+	
+M      map_ocnaocn_mct.F90
+       - bug fix for pgi bounds problem and for cam decomp problem
+	 (i.e. 1.9x2.5, at 4x7 decomposition)
+	
+================================================================================
+	
+Originator: 
+Date:
+Model: drv/seq_mct
+Version: drvseq1_0_56
+One-line summary:  modify ocnocna routines to get around bug
+	
+M      map_ocnaocn_mct.F90
+       - mod to get around iList issue in mct
+	
+================================================================================
+	
+Originator: mvertens
+Date: Tue Oct 30 13:53:51 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_55
+One-line summary:  bug fixes 
+	
+M      seq_rest_mct.F90
+       - implicit none before input arguments
+M      driver/seq_ccsm_drv.F90
+       - bug fixes necessary for cam test suite to work 	
+M      map_ocnaocn_mct.F90
+       - temporary bug fix (must be changed) to get around problem on tempest
+	 (this must be a fix in mct) - the following will not work if ilist empty 
+         !BUG    iList = mct_aVect_ExportIList2c(AVin)
+
+================================================================================
+	
+Originator: tcraig
+Date: ???
+Model: drv/seq_mct
+Version: drvseq1_0_54
+One-line summary: TO BE FILLED IN
+	
+================================================================================
+	
+Originator: mvertens
+Date: Mon Oct 22 20:36:23 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_53
+One-line summary: fix for lf95 bug
+
+M      driver/seq_ccsm_drv.F90
+	- flux averaging is being done incorrectly - all fields are averaged - and 
+	  so it is turned off for now. this needs to be fixed
+	- added logic so that logunit is 6 if cpl_modelio.nml does not exist
+	- added logic so that merge to ocean does not occur if ocn_prognostic is false
+M      seq_flds_mod.F90
+       - new version from Mat Rothstein that resolves character string limitation
+M      seq_comm_mct.F90
+       - if ccsm_pes nameilst does not exists, preset values are used rather than
+	 system aborting
+       - fixes for running in stand-alone cam mode
+	 (note an output diagnostic line (prefixed by BUG still has to be fixed)  
+M      mrg_x2o_mct.F90
+       - bug fixes - the following lines were missing
+          call mct_aVect_copy(aVin=a2x_o, aVout=x2o_o, vector=usevector)
+          call mct_aVect_copy(aVin=i2x_o, aVout=x2o_o, vector=usevector)
+          call mct_aVect_copy(aVin=xao_o, aVout=x2o_o, vector=usevector)
+	
+================================================================================
+
+Originator: mvertens
+Date: Mon Oct 22 20:36:23 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_52
+One-line summary: fix for lf95 bug
+	
+M      seq_comm_mct.F90
+	
+================================================================================
+Originator: mvertens
+Date: Mon Oct 22 13:54:31 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_51
+One-line summary: add new shr_input_info prognostic flags
+	
+- add xxx_prognostic and ocnrof_prognostic flags in shr_inputinfo
+- add flux_epbalfact correction to rain/snow in mrg_x2o_mct.F90 and 
+  mrt_x2i_mct.F90
+	
+M      driver/seq_ccsm_drv.F90
+M      mrg_x2a_mct.F90
+M      mrg_x2i_mct.F90
+M      mrg_x2l_mct.F90
+M      mrg_x2o_mct.F90
+	
+================================================================================
+Originator: tcraig
+Date: Wed Oct  3 22:55:41 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_50
+One-line summary: add av diagnostic 
+
+- add attrvect diagnostic, seq_diag_avect_mct.
+- implement avect diagnostic calls in driver
+
+M      driver/seq_ccsm_drv.F90
+M      seq_diag_mct.F90
+	
+================================================================================
+Originator: tcraig
+Date: Mon Oct  1 05:57:49 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_49
+One-line summary: add ocean averaging and support for reading pe_layout from namelist
+
+M      driver/seq_ccsm_drv.F90
+M      seq_comm_mct.F90
+	
+================================================================================
+Originator: tcraig
+Date: Sat Sep 29 04:05:21 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_48
+One-line summary: add ability for ocn to run sequentially or concurrently
+
+add ability to run ocean sequentially or concurrently,
+ - add module, map_ocnaocn_mct for rearranging ocean data
+ - add gsmap, dom, cdata, and av datatypes to support ocean
+   data on atm pes
+ - add initialization and use of multiple IDs
+ - merge and extend seq_communicator and seq_init_mct into seq_comm_mct
+ - update code everywhere old global comms and global masterproc
+   were used, focus on using seq_comm methods based on IDs
+add calls to eshr_timemgr phase setup
+	
+M      seq_domain_mct.F90
+M      seq_cdata_mod.F90
+M      seq_flux_mct.F90
+M      driver/seq_ccsm_drv.F90
+M      map_iceocn_mct.F90
+M      mrg_x2a_mct.F90
+A      seq_comm_mct.F90
+D      seq_communicator.F90
+M      mrg_x2i_mct.F90
+M      mrg_x2l_mct.F90
+D      seq_init_mct.F90
+M      seq_diag_mct.F90
+M      map_atmlnd_mct.F90
+M      mrg_x2o_mct.F90
+A      map_ocnaocn_mct.F90
+M      map_atmocn_mct.F90
+		
+This tag requires updated mct and share code, 
+  seqmct10_MCT2_3_0_070524
+  loga08_share3_070903
+
+This runs B and F_AICE_SOM out of the box, but produces non bfb
+results when running on varied component sets when it should be
+bfb.  Further exploration is required.  This version will run
+all sequential on all pes "out of the box".  Further mods are
+needed to the driver and scripts to control the seq/con options
+at run-time.  Finally, the driver sequencing when running
+the ocean concurrently actually barriers the atm pes.  The
+driver call sequence needs to be modified to introduce proper
+lagging and concurrency.  This commit permits extension in all
+these areas.
+
+================================================================================
+Originator: mvertens
+Date: Mon Sep 17 15:45:56 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_47
+One-line summary: changes necessary to get pop2 working in sequential system
+	
+M      seq_domain_mct.F90
+M      seq_flds_indices.F90
+M      seq_flds_mod.F90
+       - modified to get pop2 working	 
+	
+M      driver/seq_ccsm_drv.F90
+       - started adding output for each command called (this will be necessary
+	 to trace where the system is when separate log files are used)
+	
+================================================================================
+Originator: tcraig
+Date: Fri Sep 14 05:42:05 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_46
+One-line summary: add primitive ability to vary coupling frequency of models
+	
+Add some logic to allow varied coupling frequency
+Change logging slightly, not only root pe opens cpl.log file
+	
+This tag requires updated share code, loga06_share3_070903 or after.
+This was tested only in ccsm40.alpha01 testcase.
+	
+================================================================================
+Originator: tcraig
+Date: Mon Sep 10 01:20:20 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_45
+One-line summary: update logging
+	
+This updates the logging capability and options.  Also added mpi_reduce
+in domain check routines to reduce I/O.  Now writing to the cpl.log file.
+
+This tag requires updated share code, loga05_share3_070903 or after.
+This was tested only in ccsm40.alpha01 testcase.
+	
+M      seq_domain_mct.F90
+M      seq_cdata_mod.F90
+M      driver/seq_ccsm_drv.F90
+M      map_iceocn_mct.F90
+M      seq_communicator.F90
+M      seq_diag_mct.F90
+M      map_atmlnd_mct.F90
+M      map_atmocn_mct.F90
+	
+================================================================================
+
+Originator: mvertens
+Date: Tue Sep  4 10:53:07 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_44
+One-line summary: moved seq_ccsm_drv.F90 to separate driver directory.
+	
+This move was needed to get the sequential ccsm code into the current ccsm scripts.
+When separate libraries are built for each component (as is the case for the current
+cpl6 scripts and new cpl7 scripts, but is not the case for stand-alone cam) then
+seq_ccsm_drv.F90 needs to get build AFTER all of the other libraries are made
+and all the necessary module files (i.e. atm_comp_mct.mod) are available in the
+$EXEDIR/lib/include directory). 
+
+***NOTE*** 
+his change needs to migrate into the stand-alone
+verisons of the sequential "cam" and "clm" scripts as well.
+**********	
+	
+A      driver
+A  +   driver/seq_ccsm_drv.F90
+D      seq_ccsm_drv.F90
+	
+================================================================================
+	
+Originator: erik
+Date: Thu Aug 16 12:49:30 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_43
+One-line summary: put in new requirement that surface models read domain file
+	that contains correct active fractions for that model
+
+M      seq_domain_mct.F90
+M      seq_frac_mct.F90
+	
+================================================================================
+	
+Originator: erik
+Date: Sun Aug  5 18:04:58 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_42
+One-line summary: put in capability to couple all components at cam timestep
+
+M      seq_flux_mct.F90
+       - only do albedo calculation for ocn or ice if nextsw_cday is not -1
+M      map_atmocn_mct.F90
+       - bug fix for normalizing kSo_t by fraction of atmosphere on ocean grid 
+	
+================================================================================
+	
+Originator: erik
+Date: Fri Aug  3 12:15:32 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_41
+One-line summary: Fix bug 560 -- error in SYPD for restart and protect against divide by zero
+
+M      seq_ccsm_drv.F90
+        - Fix SYPD calculation for restart of 1-step.
+        - Protect against divide by zero in SYPD calculation.
+
+================================================================================
+
+Originator: erik
+Date: Wed Jul 18 15:19:06 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_40
+One-line summary: Fix outPathRoot length, and add compute time, and add one decimal place to real output
+
+M      seq_ccsm_drv.F90
+        - Increase outPathRoot to SHR_KIND_CL so will be long enough
+        - Add compute time
+        - Add one decimal place to real output to log file
+
+================================================================================
+
+Originator: erik
+Date: Tue Jul 10 11:36:07 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_39
+One-line summary: Make sure drvLogFile is set for all tasks, add Sim-Years/day calc
+
+Bugs fixed: 541, 545
+
+M      seq_ccsm_drv.F90
+        - Set drvLogFile for all tasks, so that won't abort with error as on Linux/Lahey
+        - Add simulated years / compute-day calculation
+
+================================================================================
+
+Originator: erik
+Date: Tue Jul  3 23:42:58 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_38
+One-line summary: Redirect log output if absolute path given in outPathRoot, and remove CAM refs
+
+M      seq_ccsm_drv.F90
+       - Remove references to CAM -- replace with sequential CCSM.
+       - Explicitly open unit 6 to an explicit driver log file name if an 
+         absolute path is given in the shr_inputinfo_init outPathRoot variable.
+       - Add some more log write statements to show what is going on.
+M      seq_init_mct.F90
+       - Remove reference to CAM
+
+================================================================================
+
+Originator: mvertens
+Date: Tue Jun 26 11:26:00 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_37
+One-line summary: generalized mapping utilities
+
+M      seq_domain_mct.F90
+       - fixed bug to map mask with sMatp_Fo2a rather than sMatp_So2a 
+	 (now mapping is done as in cpl6)
+M      seq_frac_mct.F90
+       - replaced specific use of rearrangers and mappers with call to 
+	 mapping routine interfaces
+       - made all fractions symmetric (like in cpl6)	
+D      seq_infobuf_mod.F90
+       - this file should have been removed in a previous tag
+M      seq_ccsm_drv.F90
+       - replaced calls to mapping routines to make optional aguments use
+	 keyword=value syntax
+M      seq_diag_mct.F90
+       - removed reference to seq_infobuf_mod
+M      mrg_x2a_mct.F90
+       - removed sync clock from input argument
+M      mrg_x2o_mct.F90
+       - now using fractions data type to do ocean merging
+M      map_atmlnd_mct.F90
+M      map_iceocn_mct.F90
+M      map_atmice_mct.F90
+M      map_atmocn_mct.F90
+       - generalized mappers to have optional argument fldlist for doing
+	 rearranging off of a list of fields and also made fluxlist and statelist
+	 optional arguments - this enabled seq_frac_mod.F90 to call the mapping
+	 routines directly.
+	
+================================================================================
+
+Originator: mvertens
+Date: Wed Jun 13 21:47:27 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_36
+One-line summary: fixed various bugs
+	
+M      map_rofocn_mct.F90
+       - put in aream for runoff	
+M      seq_ccsm_drv.F90
+       - fixed bug related to running the model only 1 driver timestep	
+M      map_atmlnd_mct.F90
+       - filled in aream correctly for lnd
+	
+================================================================================
+
+Originator: mvertens
+Date: Sun Jun 10 21:20:57 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_35
+One-line summary: fixed problem in seq_ccsm_drv.F90 that arose in drvseq1_0_34
+	
+Changes made:
+   M  seq_ccsm_drv.F90
+      - the ocn/ice mapping initialization has to occur before the atm/ice and
+        atm/lnd mapping initialization to resolve problems that arose in the fv
+	runs  
+	
+================================================================================
+
+Originator: mvertens
+Date: Sun Jun 10 21:20:57 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_34
+One-line summary: added aream values to component domains
+	
+Changes made:
+   M  map_iceocn_mct.F90
+   M  map_atmice_mct.F90
+   M  map_atmlnd_mct.F90
+   M  map_atmocn_mct.F90
+      - set aream for the domain compononents
+	atm and ocn aream obtained from reading the ocn->atm mapping weights
+	ice aream obtained via a rearrange call to ocn aream in ocn->ice mapping init 
+	lnd aream obtained via a rearrange call to atm aream in atm->lnd mapping init 
+	note that atm aream must be initialized to atm area in atm_comp_mct.F90 for the
+	case where ocn_present is not .true. 
+   M  seq_ccsm_drv.F90
+	call atm<->ocn mapping initialization as first maping init call due to 
+	above logic
+   M  seq_diag_mct.F90
+	trigger off of aream rather than area
+	
+================================================================================
+
+Originator: mvertens
+Date: Tue Jun  5 09:59:48 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_33
+One-line summary: added new energy/water diagnostics (not activated yet)
+	
+Changes made:
+   M  seq_frac_mct.F90
+      - bug fix in seq_frac_init made for case where ocean and atm are on same grid
+	then set (or overwrite) frac in ocn and ice domains to 1-landfrac 
+   M  seq_ccsm_drv.F90
+      - new calls to seq_diag_xxx if do_diag is on (by this is currently hard-wired
+	to false until a more flexible process is put in place)
+   A  seq_diag_mct.F90
+      - addition of new water/energy conservation checks	 
+   M  map_atmocn_mct.F90
+      - bug fix when atm/ocn grids are different
+        ko = mct_aVect_indexRA(fractions_o,"afrac") should be
+        ko = mct_aVect_indexRA(fractions_a,"ofrac")	
+	
+   Note: there is currently a problem in this tag with mapping between ocn/atm
+   in mct (i.e. 
+
+	call mct_sMat_avMult(temp, sMatp_Fo2a, av_a, VECTOR=usevector, rList=fluxlist)
+	call mct_sMat_avMult(temp, sMatp_So2a, av_a, VECTOR=usevector, rList=statelist)
+	
+	av_a is zeroed upon entry into the mct_sMat_avMult call.
+	
+	This statement can be found at the beginning of the sMatAvMult_DataLocal routine:
+	! zero the output AttributeVector
+
+ call AttrVect_zero(yAV, zeroInts=.FALSE.) 
+	
+   This will be fixed in the next tag.
+	
+================================================================================
+
+Originator: mvertens
+Date: Thu May 17 12:58:29 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_32
+One-line summary: fixes to have ocn/ice and atm/lnd run on different grids
+	
+Changes made:
+   M  seq_domain_mct.F90
+      - put in fixes for running ocn/ice on different grid from atm/lnd
+	tested these fixes with a T31_gx3v5 run using cam/clm/cice/docn7 
+   M  seq_frac_mct.F90
+      - put in fixes for running ocn/ice on different grid from atm/lnd
+	tested these fixes with a T31_gx3v5 run using cam/clm/cice/docn7 
+      - also incorporated change that if ocean and atm are on same grid, 
+	set frac in ocn and ice domains to 1-landfrac (note that frac was now
+	added as an attribute to both the ocn and ice domains, in addition to
+	the land domain)
+   M  seq_flux_mct.F90
+      - put in change so that mct memory leak does not occur (this will be fixed
+	separately in an mct tag, but this changes enables this to work with the
+	curent tag) fix is that following two lines are only called once:
+          call mct_gGrid_exportRAttr(dom_o, "lat", lats, nloc) 
+          call mct_gGrid_exportRAttr(dom_o, "lon", lons, nloc) 
+   M  seq_flds_indices.F90
+      - added  index_x2l_Faxa_swnet      
+   M  map_atmice_mct.F90
+      - removed routine map_ice2atm_frac_mct (this routine was not working correctly
+	anyway and an independent approach is being used in seq_frac_mct.F90 now
+   M  seq_ccsm_drv.F90
+      - moved update of clock to beginning of time loop rather than end of time loop
+	this removes the need for cam to write restart files for abs/ems and history
+	(except for SLD now) and makes component time check now occur at the end of
+	the run phase rather than at the beginning
+   M  map_atmocn_mct.F90
+      - fixed bug in mct initialization of sst_afrac (global size was being used
+	instead of local size)
+	
+================================================================================
+
+Originator: mvertens
+Date: Sat May  5 13:36:10 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_31
+One-line summary: removed infobufs and put info in CCSMInit
+	
+Changes made:
+   M  map_atmocn_mct.F90
+      - fixed bugs for np fix (discovered in testing dead components)
+   M  seq_ccsm_drv.F90
+      - fixed timer bug for mapping ice to atm
+	
+================================================================================
+
+Originator: mvertens
+Date: Mon Apr 30 23:07:44 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_30
+One-line summary: removed infobufs and put info in CCSMInit
+	
+Changes made:
+   M  mrg_x2o_mct.F90
+      - added copy of r2x_o to x2o_o (runoff is copied directly)
+   M  seq_domain_mct.F90
+      - removed all references to seq_infobuf_mod and uses of infobuf
+   M  seq_cdata_mod.F90
+      - removed all references to seq_infobuf_mod and uses of infobuf
+   M  seq_flux_mct.F90
+      - removed all references to seq_infobuf_mod and uses of infobuf
+   M  seq_ccsm_drv.F90
+      - removed all references to seq_infobuf_mod and uses of infobuf
+	logic for setting lnd_present, ice_present, ocn_present, prog_ocn and
+	prog_atm is now set in CCSMInit by component models and the driver
+        Initial values for lnd_present, ice_present and ocn_present (default is
+	true) are determined from the ccsm_inparm namelist. Each component is then
+	initialized and can overwrite these values (e.g. stub components set
+	the corresponding x_present flag to false, dead components set the 
+	dead_comps flag to true, cam sets the prog_atm flag to true and pop will
+	set the prog_ocn flag to true. The default values for prog_atm and prog_ocn
+	are false. Mapping of runoff to ocn will only occur if the prog_ocn flag
+	is true (i.e. currently assume that only a prognostic ocean will need valid 
+	values for runoff)
+	
+================================================================================
+
+Originator: mvertens
+Date: Mon Apr 30 23:07:44 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_29
+One-line summary: fixed logic problem for I case
+	
+Changes made:
+    M  seq_ccsm_drv.F90
+       - Can now turn on RTM in clm and if ocn_present is false, rtm_present
+	 will be set to false for the purposes of coupling to the ocean
+	
+================================================================================
+
+Originator: mvertens
+Date: Mon Apr 30 16:25:26 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_28
+One-line summary: put in NP fix into atm2ocn mapping and simplified atm->ice mappping
+
+Changes made:
+   M  seq_flux_mct.F90
+      - use SyncClock to get nextsw_cday in seq_flux_albi_mct and seq_flux_albo_mct
+	rather than infobuf%rbuf(rbuf_nextsw_cday)
+   M  seq_infobuf_mod.F90
+      - removed following from infobuf (since these will be specified now via the 
+	SyncClock 
+         - integer(SHR_KIND_IN),parameter,public :: ibuf_histeod    =  20
+         - integer(SHR_KIND_IN),parameter,public :: ibuf_histnow    =  21
+         - integer(SHR_KIND_IN),parameter,public :: ibuf_histavg    =  22
+         - integer(SHR_KIND_IN),parameter,public :: ibuf_diageod    =  23
+         - integer(SHR_KIND_IN),parameter,public :: ibuf_diagnow    =  24
+         - integer(SHR_KIND_IN),parameter,public :: ibuf_infobug    =  26
+         - integer(SHR_KIND_IN),parameter,public :: rbuf_nextsw_cday =  1
+         - integer(SHR_KIND_IN),parameter,public :: rbuf_spval       =  10 
+   M  map_iceocn_mct.F90
+     - for generality now have following arguments:
+        - subroutine map_ocn2ice_mct( cdata_o, av_o, cdata_i, av_i )
+        - subroutine map_ice2ocn_mct( cdata_i, av_i, cdata_o, av_o)
+   M  map_atmice_mct.F90
+     - for generality now have following arguments:
+        - subroutine map_atm2ice_mct( cdata_a, av_a, cdata_i, av_i, &
+                                      fluxlist, statelist )
+        - subroutine map_ice2atm_mct( cdata_i, av_i, fractions_i, cdata_a, av_a, fractions_a, &
+                                      fluxlist, statelist)
+   M  map_atmlnd_mct.F90
+     - for generality now have following arguments:
+       -  subroutine map_atm2lnd_mct( cdata_a, av_a, cdata_l, av_l )
+       -  subroutine map_lnd2atm_mct( cdata_l, av_l, cdata_a, av_a )
+   M  map_atmocn_mct.F90
+     - added functionality to map atm u,v fields correctly at NP
+       - call map_npfixNew4R(av_a,av_o,'Sa_u','Sa_v',dom_a,dom_o,ni_a,nj_a,mpicom)
+       - NOTE: this has not been tested yet - but it compiles successfully and is based on the
+	 cpl6 version
+     - for generality now have following arguments:
+       -  subroutine map_atm2ocn_mct( cdata_a, av_a, cdata_o, av_o, &
+	                              fluxlist, statelist )
+       -  subroutine map_ocn2atm_mct( cdata_o, av_o, fractions_o, cdata_a, av_a, fractions_a, &
+	                              fluxlist, statelist )
+    M  seq_ccsm_drv.F90
+       - For atm->ice mapping below will leverage the assumption that the 
+	 ice and ocn are on the same grid and that mapping of atm to ocean
+         has already just been done before the mapping of atm to ice
+	 so that remapping does not have to be done twice by passing a2x_o into
+	 the atm to ice mapping instead of a2x_a
+	
+================================================================================
+
+Originator: mvertens
+Date: Wed Apr 25 13:09:34 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_27
+One-line summary: upgrade of seq_flds_mod.F90 specification
+
+Changes made:
+  A  seq_flds_indices.F90
+  A  seq_flds_mod.F90
+     - moved these from csm_share/flds to here with the idea that if a change
+       is made to the framework coupling fields then all changes can be made
+       in one directory for that framework. This will make developers have to
+       make the same changes in the ESMF directory, but it will then ensure that
+       the given framework does support those coupling fields.	  
+  M  seq_infobuf_mod.F90
+     - simplified the structure if info buf to contain few fields.
+  M  seq_ccsm_drv.F90
+     - implemented cleaner check for presence of ocn, ice, lnd, rtm
+	
+================================================================================
+
+Originator: mvertens
+Date: Wed Apr 25 13:09:34 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_26
+One-line summary: upgrade of seq_flds_mod.F90 specification
+
+Changes made:
+   M seq_ccsm_drv.F90
+     - seq_flds_mod.F90 now specifies all optional fields in a subroutine call
+       seq_ccsm_drv.F90 now modified to call seq_flds_set 	
+	
+================================================================================
+
+Originator: mvertens
+Date: Tue Apr 24 12:47:39 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_25
+One-line summary: upgrade to mrg_x2o_mct.F90
+
+Changes made:
+   M mrg_x2o_mct.F90
+     - removed COUP_SOM definition (modified ice_comp_mct.F90 for cam-csim accordingly
+       to scale by 1./ifrac for melth)
+	
+================================================================================
+
+Originator: mvertens
+Date: Sun Apr 22 22:02:53 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_24
+One-line summary: upgrade to mrg_x2a_mct.F90
+
+Changes made:
+   M mrg_x2a_mct.F90
+     - removed explicit indexing scheme for fields that pass straight through
+       from one component directly to the atmosphere and replaced it by
+         call mct_aVect_copy(aVin=l2x_a, aVout=x2a_a, vector=usevector)
+         call mct_aVect_copy(aVin=o2x_a, aVout=x2a_a, vector=usevector)
+         call mct_aVect_copy(aVin=i2x_a, aVout=x2a_a, vector=usevector) 
+         call mct_aVect_copy(aVin=xao_a, aVout=x2a_a, vector=usevector)
+       the only restriction for this use is that fields on the source component
+       must have the same name as fields on the destination component. 
+       as an example: seq_flds_mod.F90 was changed so that now have 	
+         Sl_snowh'    &    ! surface snow depth              DEF
+       has the same name in drv->atm as in lnd->drv  	
+	
+================================================================================
+
+Originator: mvertens
+Date: Sat Apr 21 15:32:17 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_23
+One-line summary: driver now calls seq_flux_albi_mct
+	
+Changes made:
+   M seq_domain_mct.F90
+     - print statement fix	 
+   M seq_ccsm_drv.F90
+     - modified driver to call seq_flux_albi_mct - zenith angle dependence of ice albedos 
+       (sets albedos to 1 on dark size of earth)
+   M mrg_x2o_mct.F90
+     - always pass i2x_o$rattr(index_i2x_Si_sicthk) for now 
+      (removed #ifdef COUP_SOM around this call)
+   M map_atmice_mct.F90
+     - set up pointers to infobuf in cdata and set rrub_nextsw_day for ice to that of atm 
+   M map_atmocn_mct.F90
+   M map_atmlnd_mct.F90
+     - formatting, no mods	 
+	
+================================================================================
+
+Originator: mvertens
+Date: Wed Apr 11 13:12:33 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_22
+One-line summary: bug fix for seq_ccsm_drv.F90 for aqua_planet
+	
+Changes made:
+  - Put in bug fixes for seq_ccsm_drv.F90 for aqua_planet mode and domain
+    checking that were introduced in drvseq1_0_21	 
+  - Following files were changed	
+	M seq_ccsm_drv.F90
+
+================================================================================
+
+Originator: mvertens
+Date: Sun Apr  8 14:01:23 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_21
+One-line summary: put in river runoff functinality into sequential ccsm (cpl7)
+	
+Changes made:
+  - Put in river runoff functinality into cpl7 (only tested with dead components)	
+  - Following files were changed
+	M map_rofocn_mct.F90
+	  - removed shr_sys_abort call
+	M seq_infobuf_mod.F90
+	  - added flag for ibuf_rtm_present (this must be set if rtm is to be run)
+	M seq_ccsm_drv.F90
+          - added changes to turn on rtm if cdata_r%infobuf%ibuf(ibuf_rtm_present) 
+	    is set to 1
+
+================================================================================
+
+Originator: mvertens
+Date: Sat Apr  7 15:12:10 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_20
+One-line summary: remove domain checking for dead components
+	
+Changes made:
+  - Updated seq_ccsm_drv.F90 to skip domain checking if dead components are used
+	
+================================================================================
+
+Originator: mvertens
+Date: Sat Apr  7 14:01:56 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_19
+One-line summary: updated domain checking code
+	
+Changes made:
+ - Modified seq_flux_mct.F90 (nloc<1 => nloc<0)  to support idle processors (Pat Worley bug)
+ - Modified seq_domain_mct.F90 and seq_ccsm_drv.F90 to remove requirement that grid consistency
+   is only done on 1 processor
+ - Modified seq_domain_mct.F90 to now change consistency of ocn/ice/land mask when
+   all components are on the same grid 
+
+================================================================================
+
+Originator: mvertens
+Date: Fri Mar 30 12:58:02 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_17
+One-line summary: updated mrg_x2o_mct.F90 to support cice4 addition
+	
+Changes made:
+ - Modified seq_flux_mct.F90 in order to support coupling on atm short-wave radation
+   times (by default hourly coupling) of atm/lnd/ice/ocn. 
+ - ***************NOTE****************************
+   this tag and later should only be utilized with clm, cam-csim and 
+   cam-som that supports the hourly coupling strategy.
+ - Modified seq_ccsm_drv.F90 since the modifications to seq_flux_mct.F90 also 
+   changed the arguments to seq_flux_solar_mct, seq_flux_albo_mct and seq_flux_albi_mct.	
+
+================================================================================
+
+Originator: mvertens
+Date: Fri Mar 30 12:41:08 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_16
+One-line summary: updated mrg_x2o_mct.F90 to support cice4 addition
+	
+	
+Changes made:
+ - Put in COUP_SOM  #ifdefs into mrg_x2o_mct.F90 to put in support for
+   the cam-csim4 (needed for cam-som) and add new support for cice4. 
+ - When cam-csim4 is not longer utilized (as well as cam-som) these if-defs
+   can be removed.  	  
+
+================================================================================
+
+Originator: robj
+Date: Wed Mar 28 16:42:34 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_15
+One-line summary: check allocate; close memory leak 
+	
+	
+Changes made:
+ - check error in all allocate and deallocate calls and exit
+    if error is found.
+ - deallocate the recip arrays in the ocn2atm and ice2atm map routines
+   to close a memory leak.
+
+================================================================================
+
+Originator: mvertens
+Date: Sun Mar 18 17:47:49 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_14
+One-line summary: fix unsatisfied references to R8
+	
+	
+Changes made:
+ - fixed compilation bugs for unsatisfied R8 references in seq_cdata_mod.F90
+   and map_atmice_mct.F90	  
+	
+================================================================================
+
+Originator: robj
+Date: Wed Mar 14 15:08:00 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_13
+One-line summary: fix bug in seq_frac_mod
+	
+	
+Changes made:
+ - Fix small bug in seq_frac_mod involving using correct lsize in a do-loop
+   bound.  Bug was only seen when using driver for mixed-resolution.
+	
+================================================================================
+
+Originator: mvertens
+Date: Mon Mar 12 10:07:16 MDT 2007
+Model: drv/seq_mct
+Version: drvseq1_0_12
+One-line summary: put in changes to incorporate datm7 flexibly
+	
+	
+Changes made:
+ - added new info buf flags to permit the performance optimization of the case
+   active lnd/ data atm. In this case, ocn and ice should not be called
+ - added interface to Pat Worley's performance library 
+   migrated seqflxave_drvseq1_0_10_tags onto trunk	
+ - cleaned up seq_ccsm_drv.F90 and seq_frac_mct.F90 in order to put in new logic
+   for not calling ocn/ice components 
+	
+================================================================================
+
+Originator: robj
+Date: Mon Mar  5 13:57:15 MST 2007
+Model: drv/seq_mct
+Version: drvseq1_0_11
+One-line summary: remove seq_mct_mod
+
+Changes made:
+ - remove seq_mct_mod and change all other modules
+   to use mct_mod from csm_share/shr
+        
+================================================================================
+

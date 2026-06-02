@@ -1,0 +1,35 @@
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/urban_input
+END
+metropolis_fluxes.txt
+K 25
+svn:wc:ra_dav:version-url
+V 127
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/urban_input/metropolis_fluxes.txt
+END
+urbanc_alpha_fluxes.txt
+K 25
+svn:wc:ra_dav:version-url
+V 129
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/urban_input/urbanc_alpha_fluxes.txt
+END
+asphaltjungle_fluxes.txt
+K 25
+svn:wc:ra_dav:version-url
+V 130
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/urban_input/asphaltjungle_fluxes.txt
+END
+mexicocityMEX_fluxes.txt
+K 25
+svn:wc:ra_dav:version-url
+V 130
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/urban_input/mexicocityMEX_fluxes.txt
+END
+vancouverCAN_fluxes.txt
+K 25
+svn:wc:ra_dav:version-url
+V 129
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/bld/urban_input/vancouverCAN_fluxes.txt
+END

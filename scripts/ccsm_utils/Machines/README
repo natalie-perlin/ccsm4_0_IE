@@ -1,0 +1,9 @@
+current supported machines
+
+IBM task        configuration
+============================
+bluesky          8,32
+blackforest      4
+seaborg          16
+eagle            4
+cheetah          8,16

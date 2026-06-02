@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/archiving
+END
+st_archive.sh
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/archiving/st_archive.sh
+END
+lt_archive.sh
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/archiving/lt_archive.sh
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/!svn/ver/26017/scripts/branch_tags/hrpeta_tags/hr13_scripts4_090811/ccsm_utils/Tools/archiving/README
+END

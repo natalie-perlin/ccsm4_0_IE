@@ -1,0 +1,95 @@
+K 25
+svn:wc:ra_dav:version-url
+V 51
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022
+END
+Depends
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/Depends
+END
+nfwrappers.f90
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/nfwrappers.f90
+END
+gatherstats.f90
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/gatherstats.f90
+END
+prec.f90
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/prec.f90
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/ChangeLog
+END
+driver.f90
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/driver.f90
+END
+cntlvars.f90
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/cntlvars.f90
+END
+test.csh
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/test.csh
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 58
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/README
+END
+specialvalues.f90
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/specialvalues.f90
+END
+utils.f90
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/utils.f90
+END
+netcdfids.f90
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/netcdfids.f90
+END
+cprnc.F90
+K 25
+svn:wc:ra_dav:version-url
+V 61
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/cprnc.F90
+END
+printers.f90
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/printers.f90
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 60
+/!svn/ver/12399/tools/cprnc/trunk_tags/cprnc_081022/Makefile
+END

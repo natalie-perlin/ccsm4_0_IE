@@ -1,0 +1,52 @@
+8
+
+dir
+31619
+https://svn-ccsm-models.cgd.ucar.edu/cam1/branch_tags/hrpeta_tags/hrpeta08_cam5_0_15/models/atm/cam/doc
+https://svn-ccsm-models.cgd.ucar.edu
+
+
+
+2010-09-10T16:12:58.523251Z
+24668
+tcraig
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fe37f545-8307-0410-aea5-b40df96820b5
+
+ChangeLog_template
+file
+
+
+
+
+2011-11-03T17:46:14.000000Z
+f1aff2b545f48e66b64d2b9b8218205a
+2010-08-31T23:25:35.869403Z
+24573
+tcraig
+
+ChangeLog
+file
+
+
+
+
+2011-11-03T17:46:14.000000Z
+8c4142658f287a0b7bb5807c03ce9bbb
+2010-09-10T16:12:58.523251Z
+24668
+tcraig
+

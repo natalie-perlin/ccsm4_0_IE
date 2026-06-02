@@ -1,0 +1,38 @@
+#! /bin/csh -f
+
+# -------------------------------------------------------------------------
+# Modules
+# -------------------------------------------------------------------------
+if( ! $?SHELL ) then
+   setenv MODULE_SHELL $SHELL:t
+else
+   setenv MODULE_SHELL tcsh
+endif
+setenv MODULESROOT     /contrib/Modules
+setenv MODULESVERSION  3.1.6
+setenv MODULESHOME     ${MODULESROOT}/${MODULESVERSION}
+setenv MODULESPATH     ${MODULESROOT}/modulefiles
+
+source ${MODULESHOME}/init/${MODULE_SHELL}
+
+module purge
+module load lahey
+#module list
+
+# -------------------------------------------------------------------------
+# Environment variables for longer term output storage - edit anytime during run
+# -------------------------------------------------------------------------
+
+setenv DOUT_L_MSNAME       `echo $CCSMUSER | tr '[a-z]' '[A-Z]'`
+setenv DOUT_L_MSPWD        $DOUT_L_MSNAME
+setenv DOUT_L_MSRPD        3650
+setenv DOUT_L_MSPRJ        00000000
+
+# -------------------------------------------------------------------------
+# Build and runtime environment variables - edit before the initial build
+# -------------------------------------------------------------------------
+
+
+
+
+

@@ -1,0 +1,143 @@
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys
+END
+BalanceCheckMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 124
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/BalanceCheckMod.F90
+END
+SurfaceRadiationMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 128
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/SurfaceRadiationMod.F90
+END
+SoilTemperatureMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 127
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/SoilTemperatureMod.F90
+END
+SnowHydrologyMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 125
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/SnowHydrologyMod.F90
+END
+UrbanInputMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 122
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/UrbanInputMod.F90
+END
+Biogeophysics1Mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/Biogeophysics1Mod.F90
+END
+Biogeophysics2Mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/Biogeophysics2Mod.F90
+END
+FracWetMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 119
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/FracWetMod.F90
+END
+UrbanInitMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 121
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/UrbanInitMod.F90
+END
+FrictionVelocityMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 128
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/FrictionVelocityMod.F90
+END
+TridiagonalMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 123
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/TridiagonalMod.F90
+END
+SurfaceAlbedoMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 125
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/SurfaceAlbedoMod.F90
+END
+Hydrology1Mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 122
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/Hydrology1Mod.F90
+END
+Hydrology2Mod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 122
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/Hydrology2Mod.F90
+END
+BiogeophysicsLakeMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 129
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/BiogeophysicsLakeMod.F90
+END
+BiogeophysRestMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 126
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/BiogeophysRestMod.F90
+END
+SoilHydrologyMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 125
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/SoilHydrologyMod.F90
+END
+UrbanMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 117
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/UrbanMod.F90
+END
+QSatMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/QSatMod.F90
+END
+HydrologyLakeMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 125
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/HydrologyLakeMod.F90
+END
+DriverInitMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 122
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/DriverInitMod.F90
+END
+BareGroundFluxesMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 128
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/BareGroundFluxesMod.F90
+END
+CanopyFluxesMod.F90
+K 25
+svn:wc:ra_dav:version-url
+V 124
+/!svn/ver/19194/clm2/branch_tags/a38hr_tags/a38hr07_uniccsmbld01_clm3_6_12/models/lnd/clm/src/biogeophys/CanopyFluxesMod.F90
+END

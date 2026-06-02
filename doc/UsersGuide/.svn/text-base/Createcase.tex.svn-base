@@ -1,0 +1,1213 @@
+\newpage\section {Creating cases (preparing model runs)}
+\label{sec_createcase}
+
+CCSM3 cases refer to the way a user creates a particular CCSM model
+run.  It refers to both the ``name'' of the model run (and the name
+associated with model run output data) as well as the directory name
+where the scripts for the model run will be generated.
+
+In what follows and throughout this document, we will use the
+following naming and style convention: 
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textbf{\textsf{xxx}} - executable scripts and associated options are in bold helvetica
+\item \textsf{xxx} - files and directories are in helvetica
+\item \textsl{\$xxx} - environment variables are in italics
+\item \textsl{\$CASE} - defines both case name and case directory name containing build and run scripts
+\item \textsl{\$MACH} - supported machine name
+\item \textsf{\$CASEROOT/} - root directory for case scripts (e.g. \textsf{\$HOME/\$CASE/})
+\item \textsf{\$CCSMROOT/} - root directory for ccsm source code and scripts
+\end{itemize}
+
+\subsection {Scripts usage overview}
+
+The CCSM3.0 scripts have been significantly upgraded from those in
+CCSM2. The new scripts are based on a very different design
+philosophy, making their use much easier for both novice as well as
+expert users.  The new scripts operate by generating {\it resolved}
+scripts (see section \ref{subsec_resolve_scripts}) for a specific
+component set, resolution and CCSM3 initialization type.  In addition,
+machine-specific build, run and archiving scripts are produced for
+each machine requested. The script generation process does not have to
+occur on the production machine and can occur on a front end machine
+if needed. Only the user-generated {\it resolved} build and run
+scripts have to be executed on the production machine.  The
+\textsf{README} file in the \textsf{ccsm3/scripts/} directory provides
+up-to-date information on how to use the CCSM3.0 scripts. Users should
+reference that file for additional information.
+
+The following steps provide a summary of the 
+steps necessary to create, build and run a model case using the
+CCSM3.0 scripts. These steps will be covered in detail in sections 
+\ref{subsec_create_newcase}, 
+\ref{subsec_resolve_scripts}, \ref{subsec_configure}, 
+\ref{subsec_envconf}, \ref{subsec_envrun}, \ref{subsec_envmach} and 
+\ref{sec_usecases}.
+
+\smallskip
+
+\begin{enumerate}\setlength{\parskip}{-0.1cm}
+\item cd \textsf{\$CCSMROOT/ccsm3/scripts/}
+\item invoke \textsf{\textbf{./create\_newcase -case}} \textsl{\$CASEROOT} {\bf -mach} \textsl{\$MACH} (see section \ref{subsec_create_newcase})
+\item cd \textsf{\$CASEROOT/}
+\item optionally edit \textsf{env\_conf} and tasks/threads portion of \textsf{env\_mach.\$MACH} 
+\item invoke \textsf{\textbf{configure -mach}} \textsl{\$MACH}
+\item optionally edit \textsf{env\_run} and non-tasks/threads portion of \textsf{env\_mach.\$MACH} 
+\item interactively run \textsf{\textbf{./\$CASE.\$MACH.build}} (see section \ref{subsec_configure})
+\item submit \textsf{\textbf{\$CASE.\$MACH.run}} to the batch queue on \textsl{\$MACH} (see section \ref{subsec_configure})
+\end{enumerate}
+
+\smallskip
+
+As shown above, the user must invoke the two commands,
+\textsf{\textbf{create\_newcase}} and \textsf{\textbf{configure}} to
+generate a new model case.  Invoking \textsf{\textbf{create\_newcase}}
+(as shown below) results in the generation of a new
+\textsf{\$CASEROOT/} directory containing environment variable files
+and the script \textsf{\textbf{configure}}.  Executing
+\textsf{\textbf{configure}} results in the creation of several
+\textsf{\$CASEROOT/} subdirectories containing scripts for namelist
+generation, input data prestaging, and creation of component
+executables and required CCSM3 libraries. \textsf{\$CASEROOT/} also
+contains scripts for building, running, and performing long- term data
+archiving on machine
+\textsl{\$MACH}.
+
+\subsection {\textsf{\textbf{create\_newcase}}}
+\label{subsec_create_newcase}
+
+The script, \textsf{\textbf{create\_newcase}}, is the starting point for the
+generation of a new CCSM3 case.  The \textsf{\textbf{create\_newcase}} script
+exists in the \textsf{\$CCSMROOT/ccsm3/scripts/ directory} and {\bf must be run from this
+directory}.  Invoking \textsf{\textbf{create\_newcase}} generates environment
+variable files and an accompanying \textsf{\textbf{configure}} script in a new
+user-specified case directory. 
+
+\smallskip
+
+\noindent To obtain a concise usage summary type:
+
+\begin{verbatim}
+      >  create_newcase                                    
+\end{verbatim}
+
+\noindent To obtain a detailed usage summary type:
+
+\begin{verbatim}
+      >  create_newcase -help                               
+\end{verbatim}
+
+\noindent To obtain a new case directory type:
+
+\begin{verbatim}
+      >  create_newcase -case $CASEROOT -mach $MACH         
+             [-res resolution]  [-compset <component set name>]
+             [-ccsmroot <ccsm root directory>]
+\end{verbatim}
+
+\smallskip
+
+\noindent 
+The \textsf{\textbf{-case}} and \textsf{\textbf{-mach}} arguments are required.  
+If \textsl{\$CASEROOT} does not contain a full pathname (e.g. it is simply set to
+\textsl{\$CASE}), a new case directory (\textsf{\$CASEROOT/}) will be
+generated in the \textsf{\$CCSMROOT/ccsm3/scripts/} directory. This is
+not recommended and the user is urged to set \textsf{\$CASEROOT} to a
+full pathname. Although a target machine must be specified on the
+\textsf{\textbf{create\_newcase}} command line, other machines can be
+added to \textsf{\$CASEROOT/} at a later time (see section \ref {subsec_newmachine}).
+Typing 
+
+\smallskip
+\begin{verbatim}
+      >  ./create_newcase -case /home/user/$CASE -mach $MACH
+\end{verbatim}
+\smallskip
+
+\noindent will result in the creation of a new directory 
+\textsf{/home/user/\$CASE} (i.e. {\textsf{\$CASEROOT}) 
+which will in turn contain the following:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsf{\textbf{configure}}
+\item \textsf{env.readme}
+\item \textsf{env\_conf}
+\item \textsf{env\_run}
+\item \textsf{env\_mach.\$MACH}
+\item \textsf{SourceMods/}
+\end{itemize}
+
+\noindent The files \textsf{env\_conf}, \textsf{env\_run} and \textsf{env\_mach.\$MACH}
+contain environment variables that define the CCSM run.  The
+\textsf{SourceMods/} subdirectory is an optional location for
+user-modified source code.  Optional arguments to
+\textsf{\textbf{create\_newcase}} are resolution
+(\textsf{\textbf{-res}}), component set name
+(\textsf{\textbf{-compset}}), and the CCSM3 root directory
+(\textsf{\textbf{-ccsmroot}}). Including the arguments
+\textsf{\textbf{-res}} and \textsf{\textbf{-compset}} will modify the
+default \textsf{env\_conf} file that is generated.  If no optional
+arguments provided to
+\textsf{\textbf{configure}}, the resolution will be set to T42\_gx1v3 
+and the component set will be set to B in \textsf{env\_conf}.  As an
+example, running
+
+\smallskip
+\begin{verbatim}
+      >  ./create_newcase -case /user/case1 -mach bluesky -res T85_gx1v3 -compset K
+\end{verbatim}
+\smallskip
+
+\noindent will result in a new case directory, (\textsf{/user/case1/})
+containing an \textsf{env\_conf} file which will set up a CCSM run
+using component set K (cam, clm, dice and docn, cpl, see section \ref{subsec_compsets}) 
+at T85\_gx1v3 resolution (see section \ref{subsec_resol}). 
+The directory, (\textsf{/user/case1/}), will also
+contain an \textsf{env\_mach.bluesky} file.
+
+\subsection{Resolved scripts}
+\label{subsec_resolve_scripts}
+
+The concept of ``\textsl{resolved}'' scripts is new to CCSM3. A ``{\it
+resolved}'' namelist-prestaging script generates a component namelist
+and prestages component input data for a given CCSM resolution and a
+given way of starting up the CCSM run. Different initialization
+datasets are required for different types of CCSM initializations (see
+\ref{subsec_ccsminit}).  Similarly, different initialization datasets
+are required for different CCSM resolutions.  For instance, input
+datasets needed for a T42\_gx1v3 run are different than those needed
+for a T31\_gx3v5 run.  Components comprising a startup T42\_gx1v3 run
+will have different namelists from those comprising a branch
+T42\_gx1v3 run.  Components comprising a startup T31\_gx1v5 run will
+have different namelists from those comprising a startup T42\_gx1v3
+run. Finally, component set B at T42\_gx1v3 will have different
+namelists than component set A at T42\_gx1v3.
+
+
+\subsection{\textsf{\textbf{configure}}}
+
+The script \textsf{\textbf{configure}} generates ``\textsl{resolved}''
+CCSM3 scripts in the \textsf{\$CASEROOT/} directory.  These will
+function to create component namelists, prestage the necessary
+component input data and build and run the CCSM model on a target
+machine. \textbf{configure must be run
+from the \textsf{\$CASE} directory}.
+
+The environment variables listed in \textsf{env\_conf} determine what
+is ``\textsl{resolved}'' when \textsf{\textbf{configure}} is invoked and
+consequently what may not be modified once the resolved scripts
+exist. In particular, the contents of the scripts generated by
+\textsf{\textbf{configure}} (in \textsf{Buildnml\_prestage/} and
+\textsf{Buildexe/}) depend on the values of the environment variables
+in \textsf{env\_conf}.  In general, \textsf{ env\_conf} resolves model
+resolution, model component sets and model initialization type
+(e.g. startup, branch or hybrid).  Consequently, \textsf{ env\_conf}
+must be modified before \textsf{\textbf{configure}} is run.  Once
+\textsf{\textbf{configure}} is invoked \textsf{env\_conf} may be
+modified only by running \textsf{\textbf{configure -cleannall}} 
+(see below) first.
+
+In addition, running \textsf{\textbf{configure}} for a given machine
+also generates batch queue commands for the given machine that depend
+on the task/thread settings in \textsf{env\_mach.\$MACH}. Consequently, 
+if values other than the default values listed are desired, these should be
+changed before running \textsf{\textbf{configure}}. In this case, the following lines
+in \textsf{env\_mach.\$MACH} must be modified before running 
+\textsf{\textbf{configure}}): 
+
+\begin{verbatim}
+      setenv NTASKS_ATM $ntasks_atm
+      setenv NTHRDS_ATM $nthrds_atm
+      setenv NTASKS_LND $ntasks_lnd
+      setenv NTHRDS_LND $nthrds_lnd
+      setenv NTASKS_ICE $ntasks_ice
+      setenv NTHRDS_ICE $nthrds_ice
+      setenv NTASKS_OCN $ntasks_ocn
+      setenv NTHRDS_OCN $nthrds_ocn
+      setenv NTASKS_CPL $ntasks_cpl
+      setenv NTHRDS_CPL $nthrds_cpl
+\end{verbatim}
+
+The usage for \textsf{\textbf{configure}} is as follows. \newline
+
+\noindent To obtain a concise summary of the usage type:
+
+\begin{verbatim}
+      >  configure
+\end{verbatim}
+
+\noindent To obtain extensive documentation of the usage type:
+
+\begin{verbatim}
+      >  configure -help
+\end{verbatim}
+
+\noindent To invoke the various configure options type:
+
+\begin{verbatim}
+      >  configure [-mach $MACH] [-addmach $MACH] [-cleanmach $MACH] [-cleanall] 
+\end{verbatim}
+
+\noindent A full summary of each option is provided below.
+
+\subsubsection {\textsf{\textbf{configure -mach}}}
+\label{subsec_configure}
+
+Running \textsf{\textbf{configure -mach \$MACH}} creates the following
+sub-directories and files in the
+\textsf{\$CASEROOT/} directory:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsf{.cache/} \newline
+  Contains files that enable the scripts to perform
+  validation tests when building or running the model.
+\item \textsf{Buidexe/} \newline
+  Contains ``{\it resolved}'' scripts to generate
+  model executables for each model component in the requested CCSM3
+  component set.
+\item \textsf{Buildlib/} \newline
+  Contains scripts to generate required built-in CCSM3 libraries (e.g. ESMF, MCT, etc.).
+\item \textsf{Buildnml\_Prestage/} \newline
+  Contains ``{\it resolved}'' scripts to generate component namelists and prestage
+  component input data. 
+\item \textsf{\textbf{\$CASE.\$MACH.build}} \newline
+  Creates the executables necessary to run CCSM3 (see section \ref{subsec_ccsm_executables})
+\item \textsf{\textbf{\$CASE.\$MACH.run}} \newline
+  Runs the CCSM3 model and performs short term archiving 
+  (see section \ref{subsec_short_term_arch}).
+\item \textsf{\textbf{\$CASE.\$MACH.l\_archive}} \newline
+  Performs long-term archiving (see section \ref{subsec_long_term_arch}).
+\end{itemize}
+
+\subsubsection {\textsf{\textbf{configure -cleanmach and configure -cleanall}}}
+
+The \textsf{\textbf{configure}} options \textsf{\textbf{-cleanmach}}
+and \textsf{\textbf{-cleanall}} provide the user with the ability to
+make changes to \textsf{env\_conf} or \textsf{env\_mach.\$MACH} after
+\textsf{\textbf{configure -mach \$MACH}} has been invoked.
+The \textsf{\textbf{configure}} script will stop with an error message
+if a user attempts to recreate scripts that already exist.  The build
+and run scripts will also recognize changes in \textsf{env\_conf} or
+\textsf{ env\_mach.\$MACH} that require \textsf{\textbf{configure}}
+to be rerun.  Note that the options \textsf{\textbf{-cleanall}} and
+\textsf{\textbf{-cleanmach}} are fundamentally different.
+
+Running \textsf{\textbf{configure -cleanmach \$MACH}}
+renames the build, run, and l\_archive scripts for the particular
+machine and allows the user to reset the machine tasks and threads and
+rerun \textsf{\textbf{configure}}. It is important to note that the
+\textsf{Build*/} directories will NOT be updated in this process.  As
+a result, local changes to namelist, input data, or the environment
+variable files will be preserved.
+
+Running \textsf{\textbf{configure -cleanall}}
+removes all files associated with all previous invocations of the
+\textsf{\textbf{configure}} script. The \textsf{\$CASEROOT/} directory 
+will now appear as if \textsf{\textbf{create\_newcase}} had just been
+run with the exception that local modifications to the \textsf{env\_*}
+files are preserved.  All \textsf{Build*/} directories will be
+removed, however. As a result, any changes to the namelist generation
+scripts in \textsf{Buildnml\_prestage/} will NOT be preserved. Before
+invoking this command, users should make backup copies of their
+``\textsl{resolved}'' component namelists in the \textsf{Buildnml\_Prestage/}
+directory if modifications to the generated scripts were made.
+
+\subsubsection {\textsf{\textbf{configure -addmach}}} 
+
+The advantage of having scripts for more than one machine in one
+\textsf{\$CASEROOT/} directory is that the same
+``\textsl{resolved}'' scripts in \textsf{Buildnml\_prestage/} and
+\textsf{Buildexe/} can be used on multiple machines. Since long
+production runs are often performed on more than one machine during
+the course of a model run, this mechanism makes it very
+seamless to change machines during the course of a single model run.
+
+Running \textsf{\textbf{configure -addmach \$MACH}}
+allows the user to add new machines to an already generated
+\textsf{\$CASEROOT/} directory. For instance, if a
+\textsf{\$CASEROOT/} directory and accompanying scripts were created for bluesky, 
+the following build and run scripts for bluesky would exist in the
+\textsf{\$CASEROOT/} directory:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsf{\textbf{\$CASE.bluesky.build}}
+\item \textsf{\textbf{\$CASE.bluesky.l\_archive}}
+\item \textsf{\textbf{\$CASE.bluesky.run}}
+\end{itemize}
+
+\noindent 
+Users can generate scripts for blackforest in the \textsf{\$CASEROOT/}
+directory as follows:
+
+\smallskip
+\begin{enumerate}\setlength{\parskip}{-0.1cm}
+\item cd \textsf{\$CASEROOT/} 
+\item \textsf{\textbf{./configure -addmach blackforest}} 
+  (this adds \textsf{env\_mach.blackforest} to \textsf{\$CASEROOT/}) 
+\item optionally edit \textsf{env\_mach.blackforest} to change default
+   values of tasks and/or threads
+\item \textsf{\textbf{./configure -mach blackforest}}
+\end{enumerate}
+\smallskip
+
+\noindent The following additional scripts are then produced in the
+\textsf{\$CASEROOT/} directory:
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item \textsf{\textbf{\$CASE.blackforest.build}}
+\item \textsf{\textbf{\$CASE.blackforest.l\_archive}}
+\item \textsf{\textbf{\$CASE.blackforest.run}}
+\end{itemize}
+
+
+\subsection{Environment variables}
+
+The files \textsf{env\_conf}, \textsf{env\_run} and
+\textsf{env\_mach.\$MACH} contain environment variables needed to
+generate ``\textsl{resolved}'' scripts, build and run the CCSM model and perform
+short and long-term archiving on output data. The following table give
+a summary of the environment variables in each file.  Those entries
+where ``User Modification'' is ``yes'' denote environment variables
+that the user might want to modify whereas those where ``User
+Modification'' is ``no'' are environment variable that are given
+reasonable default values and that in general the user might not want
+to change. A full discussion of each of these environment variables is
+given in sections \ref{subsec_envconf}, \ref{subsec_envrun} and \ref{subsec_envmach}.
+The same summary can be found in \textsf{\$CASEROOT/env.readme}.  
+
+\begin{longtable}{|l|l|l|} 
+\caption{\label{table_comp} {\bf env\_conf, env\_run and env\_mach.\$MACH variables}} \\
+\hline
+\endhead
+\hline
+{\bf File}& {\bf Environment Variable(s)} & {\bf User}         \\
+          &                               & {\bf Modification} \\ \hline 
+\textsf{env\_conf}        & \textsl{\$CASE}   & yes \\ \hline          
+\textsf{env\_conf}        & \textsl{\$CASEST} & yes  \\ \hline
+\textsf{env\_conf}        & \textsl{\$COMP\_ATM}, \textsl{\$COMP\_LND}, \textsl{\$COMP\_ICE} & yes \\ 
+                          & \textsl{\$COMP\_OCN}, \textsl{\$COMP\_CPL}                     &     \\ \hline      
+\textsf{env\_conf}        & \textsl{\$CSIM\_MODE}     & yes \\ \hline     
+\textsf{env\_conf}        & \textsl{\$GRID}           & yes \\ \hline    
+\textsf{env\_conf}        & \textsl{\$RUN\_TYPE}      & yes \\ \hline    
+\textsf{env\_conf}        & \textsl{\$RUN\_STARTDATE} & yes \\ \hline
+\textsf{env\_conf}        & \textsl{\$RUN\_REFCASE}, \textsl{\$RUN\_REFDATE} & yes \\ \hline
+\textsf{env\_conf}        & \textsl{\$IPCC\_MODE} & yes     \\ \hline
+\textsf{env\_conf}        & \textsl{\$RAMP\_CO2\_START\_YMD} & yes \\ \hline
+\textsf{env\_run}         & \textsl{\$RESUBMIT}  & yes \\ \hline   
+\textsf{env\_run}         & \textsl{\$CCSMROOT}  & yes \\ \hline    
+\textsf{env\_run}         & \textsl{\$CASEROOT}  & yes \\ \hline    
+\textsf{env\_run}         & \textsl{\$CONTINUE\_RUN}  & yes \\ \hline
+\textsf{env\_run}         & \textsl{\$STOP\_OPTION}, \textsl{\$STOP\_N}  & yes \\ \hline
+\textsf{env\_run}         & \textsl{\$REST\_OPTION}  & no  \\ \hline
+\textsf{env\_run}         & \textsl{\$REST\_N}       & no  \\ \hline
+\textsf{env\_run}         & \textsl{\$INFO\_DBUG}    & no  \\ \hline
+\textsf{env\_run}         & \textsl{\$DEBUG}         & no  \\ \hline
+\textsf{env\_run}         & \textsl{\$SETBLD}        & no  \\ \hline
+\textsf{env\_run}         & \textsl{\$OCN\_TRACER\_MODULES} & no \\ \hline
+\textsf{env\_run}         & \textsl{\$HIST\_OPTION}   & no \\ \hline
+\textsf{env\_run}         & \textsl{\$HIST\_N}        & no \\ \hline
+\textsf{env\_run}         & \textsl{\$HIST\_64BIT}    & no \\ \hline
+\textsf{env\_run}         & \textsl{\$AVHIST\_OPTION} & no \\ \hline
+\textsf{env\_run}         & \textsl{\$AVHIST\_N}      & no \\ \hline
+\textsf{env\_run}         & \textsl{\$DIAG\_OPTION}   & no \\ \hline
+\textsf{env\_run}         & \textsl{\$DIAG\_N}        & no \\ \hline
+\textsf{env\_run}         & \textsl{\$LOGDIR}         & no \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$NTASKS\_ATM},\textsl{\$NTHRDS\_ATM}, & yes \\ 
+                          & \textsl{\$NTASKS\_LND},\textsl{\$NTHRDS\_LND}, &     \\
+                          & \textsl{\$NTASKS\_ICE},\textsl{\$NTHRDS\_ICE}, &     \\
+                          & \textsl{\$NTASKS\_OCN},\textsl{\$NTHRDS\_OCN}, &     \\ 
+                          & \textsl{\$NTASKS\_CPL},\textsl{\$NTHRDS\_CPL}  &     \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$MAX\_TASKS\_PER\_NODE (IBM only)} & no  \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$EXEROOT}  & yes  \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$RUNROOT}          & no   \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$GMAKE\_J}         & yes  \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$DIN\_LOC\_ROOT, DIN\_LOC\_ROOT\_USER}, & yes \\ 
+                          & \textsl{\$DIN\_LOC\_MSROOT},                     &     \\ 
+                          & \textsl{\$DIN\_REM\_MACH, DIN\_REM\_MSROOT},     &     \\
+                          & \textsl{\$DIN\_REM\_ROOT}                        &     \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$DOUT\_S, DOUT\_S\_ROOT}            & yes \\ \hline
+\textsf{env\_mach.\$MACH} & \textsl{\$DOUT\_L\_MS}                       & yes \\ 
+                          & \textsl{\$DOUT\_L\_MSNAME, DOUT\_L\_MSROOT}  &     \\ 
+                          & \textsl{\$DOUT\_L\_MSPWD, DOUT\_L\_MSRPD},   &     \\
+                          & \textsl{\$DOUT\_L\_MSPRJ}                    &     \\ 
+                          & \textsl{\$DOUT\_L\_RCP, DOUT\_L\_RCP\_ROOT}  &     \\ \hline 
+\end{longtable}
+
+\subsection {Environment variables in \textsf{env\_conf}}
+\label{subsec_envconf}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{CASE}}
+ \item[description] Case name (short identifier for run) 
+ \item[valid values] string of up to 80 characters
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{CASESTR}}
+ \item[description] Descriptive Case String (identifier for run) 
+ \item[valid values] string of up to 256 characters
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{COMP\_ATM}}
+ \item[description] Atmospheric component name.
+        Component build and namelist-prestage generation scripts
+ 	will only be created for this specified component name          
+ \item[valid values] cam, datm, latm or xatm \newline
+      Default setting is cam.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{COMP\_LND}}
+ \item[description] Land component name.
+        Component build and namelist-prestage generation scripts
+ 	will only be created for this specified component name          
+ \item[valid values] clm, dlnd or xlnd \newline
+      Default setting is clm
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{COMP\_ICE}}
+ \item[description] Ice component name.
+        Component build and namelist-prestage generation scripts
+ 	will only be created for this specified component name          
+ \item[valid values] csim, dice or xice \newline
+      Default setting is csim
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{COMP\_OCN}}
+ \item[description] Ocean component name.
+        Component build and namelist-prestage generation scripts
+ 	will only be created for this specified component name          
+ \item[valid values] pop, docn or xocn \newline
+      Default setting is pop
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{COMP\_CPL}}
+ \item[description] Coupler component name.
+        Component build and namelist-prestage generation scripts
+ 	will only be created for this specified component name          
+ \item[valid values] cpl
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{CSIM\_MODE}}
+ \item[description] CSIM model specification 
+ \item[valid values] prognostic or ocean\_mixed\_ice \newline
+       A setting of prognostic implies that the complete CSIM 
+       ice model will be used. \newline
+       A setting of ocean\_mixed\_ice implies that the 
+       slab ocean mixed layer within CSIM is utilized. \newline
+       See the Community Sea Ice Model (CSIM) User's Guide Version 5.0 for
+       more details.
+       Default setting is prognostic
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{GRID}}
+ \item[description] CCSM grid resolution
+ \item[valid values] T85\_gx1v3, T42\_gx1v3, T31\_gx3v5, 2x2.5\_gx1v3, \newline
+      T62\_gx1v3 or T62\_gx3v5 \newline
+      Default setting is T42\_gx1v3
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RUN\_TYPE}}
+ \item[description] Type of CCSM initialization 
+ \item[valid values] startup, branch or hybrid (see section \ref{subsec_ccsminit})\newline
+      Default setting is startup  
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RUN\_STARTDATE}}
+ \item[description] Start date of CCSM run. Only used for startup or
+     hybrid runs. Ignored for branch runs (see section \ref{subsec_ccsminit}).
+ \item[valid values] YYYY-MM-DD (e.g. 1990-01-01)
+\end{Ventry}
+\medskip
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RUN\_REFCASE}}
+ \item[description] Reference case for branch or hybrid runs. 
+     Ignored for startup runs (see section \ref{subsec_ccsminit}).
+ \item[valid values] string of up to 80 characters
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RUN\_REFDATE}}
+ \item[description] Reference date for branch or hybrid runs.
+    Ignored for startup runs (see section \ref{subsec_ccsminit}).
+ \item[valid values] YYYY-MM-DD (e.g. 1990-01-01)
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{IPCC\_MODE}}
+ \item[description] Turns on various supported IPCC mode configurations
+ \item[valid values] OFF, 1870\_CONTROL, RAMP\_CO2\_ONLY \\
+      By default, \textsl{\$IPCC\_MODE} is set to OFF.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RAMP\_CO2\_START\_YMD}}
+ \item[description] Start date of CAM CO2 ramp \newline
+     This {\bf MUST} be set if IPCC\_MODE is set to  RAMP\_CO2\_ONLY.  \newline
+     This variable is ignored if \textsl{\$IPCC\_MODE} is not set to RAMP\_CO2\_ONLY.
+ \item[valid values] YYYYMMDD
+\end{Ventry}
+
+\subsection {Environment variables in \textsf{env\_run}}
+\label{subsec_envrun}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RESUBMIT}}
+ \item[description] 
+     Flag to determine if the model should resubmit itself at the end
+     of a run.  If \textsl{\$RESUBMIT} is 0, then the run script will not
+     resubmit itself. If  \textsl{\$RESUBMIT} is greater than 0, then the
+     case run script will resubmit itself, decrement \textsl{\$RESUBMIT} by
+     1 and set the value of \textsl{\$CONTINUE\_RUN} to TRUE.
+ \item[valid values] an integer greater than or equal to 0
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{CASEROOT}}
+ \item[description] Root model case directory (full pathname
+   containing where \textsf{\$CASE} directory and also containing the
+   files \textsf{env\_conf}, \textsf{env\_run}, etc.)
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{CCSMROOT}}
+ \item[description] Root ccsm source directory (contains the directories
+   models/, scripts/, etc.)
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{CONTINUE\_RUN}}
+ \item[description] Flag to specify whether run is a continuation run. \\
+      A continue run extends an {\bf existing} CCSM run exactly, where
+      "exactly" means that exact same answers at the bit-level are
+      obtained as if the existing run had not been stopped.  A run may
+      be continued indefinitely from an existing run.
+ \item[valid values] TRUE or FALSE 
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{OCN\_TRACER\_MODULES}}
+ \item[description] POP model passive tracer specification.
+    Used only by POP scripts. Setting the passive tracer modules
+    to ( ) results in only 2 tracers (the default in POP).
+ \item[valid values] (iage), (cfc), (iage cfc), or ( ) \\
+    Default setting is (iage)
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DEBUG}}
+ \item[description] Flag to turn on run and compile time debugging.
+ \item[valid values] TRUE or FALSE \\
+    Default setting is FALSE
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{SETBLD}}
+ \item[description] Flag to specify whether model will be built at runtime.
+ \item[valid values] AUTO, TRUE or FALSE \\
+    Models use the \textsl{\$BLDTYPE} environment variable, which is 
+    determined from the setting of \textsl{\$SETBLD}, to determine 
+    if a build should be executed at run time. Each component 
+    build script checks this flag to determine if gmake is to be invoked. \\
+    If \textsl{\$SETBLD} is TRUE, gmake will always be invoked on each component at run time. \\
+    If \textsl{\$SETBLD} is FALSE, gmake will not be invoked on each component at run time. \\
+    If \textsl{\$SETBLD} is AUTO, gmake will only be invoked on 
+    each component if \textsl{\$CONTINUE\_RUN} is FALSE. \\
+    Default setting is TRUE
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{STOP\_OPTION}}
+ \item[description] 
+    Coupler namelist variable that sets the ending simulation time. \newline
+   If \textsl{\$STOP\_OPTION} is set to: \newline
+   date - model stops on given date. \newline
+   ndays - model stops every \textsl{\$STOP\_N} days relative to start date \newline
+   nmonths - model stops every \textsl{\$STOP\_N} months relative to start date. \newline
+   daily - model stops every day \newline
+   monthly - model stops every 1st day of month \newline
+   yearly - model stops every 1st day of year 
+ \item[valid values] date, ndays, nmonths, daily, monthly, or yearly \newline
+   Default setting is ndays.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{STOP\_N}}
+ \item[description] 
+    Coupler namelist variable that provides additional information with respect to
+    \textsl{\$STOP\_OPTION}. \newline
+    If \textsl{\$STOP\_OPTION} is set to: \newline
+    ndays - \textsl{\$STOP\_N} is the number of days to run. \newline
+    nmonths - \textsl{\$STOP\_N} is the number of months to run. \newline
+    date -  daily, monthly, or yearly, this option is ignored.
+ \item[valid values] integer \newline
+   Default setting 5
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{REST\_OPTION}}
+ \item[description] 
+    Coupler namelist variable that sets the frequency at which restart files are created. \newline
+    If \textsl{\$REST\_OPTION} is set to: \newline
+    ndays - restart files are generated every \textsl{\$REST\_N} days relative to start date \newline
+    nmonths - restart files are generated every \textsl{\$REST\_N} months relative to start date \newline
+    daily - restart files are generated every day \newline
+    monthly - restart files are generated every first day of every month \newline
+    yearly - restart files are generated every first day of every year 
+ \item[valid values] date, ndays, nmonths, daily, monthly, or yearly \newline
+    Default setting is \textsl{\$STOP\_OPTION}.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{REST\_N}}
+ \item[description] 
+    Coupler namelist variable that provides additional information with respect to
+    \textsl{\$REST\_OPTION}. \newline
+   If \textsl{\$REST\_OPTION} is set to: \newline
+   ndays - restart files are generated every \textsl{\$REST\_N} days.  \newline
+   nmonths - restart files are generated every \textsl{\$REST\_N} months. \newline
+   date - daily, monthly, or yearly, this option is ignored.
+ \item[valid values] integer \newline
+    Default setting is \textsl{\$STOP\_N}.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{HIST\_OPTION}}
+ \item[description] 
+    Coupler namelist variable that sets the frequency that coupler history files are created. 
+    This does not apply to other model component history files. \newline
+   If \textsl{\$HIST\_OPTION} is set to: \newline
+   date - coupler history files are generated on given date \newline
+   ndays - coupler history files are generated every \textsl{\$HIST\_N} days relative to start date \newline
+   nmonths - coupler history files are generated every \textsl{\$HIST\_N} months relative to start date \newline
+   daily - coupler history files are generated every day \newline
+   monthly - coupler history files are generated every first day of every month \newline
+   yearly - coupler history files are generated every first day of every year \newline
+   never - coupler history files are never   
+ \item[valid values] date, ndays, nmonths, daily, monthly, yearly or never \newline
+   Default setting is never.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{HIST\_N}}
+ \item[description] 
+    Coupler namelist variable that provides additional information with respect to
+    \textsl{\$HIST\_OPTION}. \newline
+   If \textsl{\$HIST\_OPTION} is set to: \newline
+   ndays - coupler history files are generated every \textsl{\$HIST\_N} days.  \newline
+   nmonths - coupler history files are generated every \textsl{\$HIST\_N months}. \newline
+   date - daily, monthly, or yearly, this option is ignored.
+ \item[valid values] integer \\
+   Default settings is -999.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{HIST\_DATE}}
+ \item[description] 
+    Coupler namelist variable that provides additional information with respect to
+    \textsl{\$HIST\_OPTION}. \newline
+    If \textsl{\$HIST\_OPTION} is set to date, \textsl{\$HIST\_DATE} is the date at which to write a coupler history file. \newline
+    If \textsl{\$HIST\_OPTION} is not set to date, this option is ignored.
+ \item[valid values] integer \newline
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIAG\_OPTION}}
+ \item[description] 
+    Coupler namelist variable that sets the frequency that coupler diagnostic files are created. \newline
+   If \textsl{\$DIAG\_OPTION} is set to: \newline
+   date - coupler diagnostic files are generated on given date. \newline
+   ndays - coupler diagnostic files are generated every \textsl{\$DIAG\_N} days relative to start date \newline
+   nmonths - coupler diagnostic files are generated every \textsl{\$DIAG\_N} months relative to start date \newline
+   daily - coupler diagnostic files are generated every day \newline
+   monthly - coupler diagnostic files are generated every first day of every month \newline
+   yearly - coupler diagnostic files are generated every first day of every year 
+   never - coupler diagnostic files are never created 
+ \item[valid values] date, ndays, nmonths, daily, monthly, yearly or never \\
+   Default setting is never.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIAG\_N}}
+ \item[description] 
+    Coupler namelist variable that provides additional information with respect to
+    \textsl{\$DIAG\_OPTION}. \newline
+   If \textsl{\$DIAG\_OPTION} is set to ndays, diagnostic files are generated every \textsl{\$DIAG\_N} days.  \newline
+   If \textsl{\$DIAG\_OPTION} is set to nmonths, diagnostic files are generated every \textsl{\$DIAG\_N} months. \newline
+   If \textsl{\$DIAG\_OPTION} is set to date, daily, monthly, or yearly, this option is ignored.
+ \item[valid values] integer \\
+   Default setting in script is -999.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{INFO\_DBUG}}
+ \item[description] 
+    Coupler output information flag. Higher levels result in more
+    information written to every component model's standard output file.
+ \item[valid values] 0,1,2 or 3 \newline
+    Default setting is 1
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{LOGDIR}}
+ \item[description] 
+    Full pathname of directory where stdout and stderr should
+    be copied. If \textsl{\$LOGDIR} is set to "", then stdout and stderr 
+    will not be copied to a \textsf{\$LOGDIR/} directory before short-term
+    archiving occurs.
+ \item[valid values] full pathname or `` ``
+    Default setting is `` ``
+\end{Ventry}
+
+\subsection {Environment variables in \textsf{env\_mach.\$MACH}}
+\label{subsec_envmach}
+
+\subsubsection {\textsf{env\_mach.\$MACH} tasks/threads}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{NTASKS\_ATM, NTASKS\_LND, NTASKS\_OCN, NTASKS\_ICE, NTASKS\_CPL}}
+ \item[description] Number of component MPI tasks for each component. 
+ \item[valid values] integer
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{NTHRDS\_ATM, NTHRDS\_LND, NTHRDS\_OCN, NTHRDS\_ICE, NTHRDS\_CPL}}
+ \item[description] Number of OpenMP threads per MPI task for each component.
+ \item[valid values] integer
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{MAX\_TASKS\_PER\_NODE}}
+ \item[description] Maximum number of MPI tasks per node. \newline
+      Currently, this is only applicable to IBM machines
+ \item[valid values] integer
+\end{Ventry}
+
+\subsubsection {\textsf{env\_mach.\$MACH} general machine specific settings }
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{EXEROOT}}
+ \item[description] 
+	Root executable directory. Model executables are built here.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{RUNROOT}}
+ \item[description] 
+	Root executable run directory. Model executables are run here.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{GMAKE\_J}}
+ \item[description] Number of threads invoked as part of gmake.
+ \item[valid values] integer greater than 0. 
+\end{Ventry}
+
+\subsubsection {\textsf{env\_mach.\$MACH} input data prestaging}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIN\_LOC\_ROOT}}
+ \item[description] Local disk root directory for officially released CCSM input data. \\
+    Used by the script \textsf{\textbf{Tools/ccsm\_getinput}}.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIN\_LOC\_MSROOT}}
+ \item[description] Local mass store root directory for officially released CCSM input data. \\
+    Used by the script \textsf{\textbf{Tools/ccsm\_getinput}}.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIN\_LOC\_ROOT\_USER}}
+ \item[description] Local disk root directory for user-specific CCSM input data. \\
+    Used by the script \textsf{\textbf{Tools/ccsm\_getinput}}.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIN\_REM\_MACH}}
+ \item[description] Name of remote machine where officially released CCSM input data are located.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIN\_REM\_ROOT}}
+ \item[description] Remote machine disk root containing officially released CCSM input data.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DIN\_REM\_MSROOT}}
+ \item[description] Remote machine mass store root containing officially released CCSM input data
+\end{Ventry}
+
+\subsubsection {\textsf{env\_mach.\$MACH} output data short-term archiving environment variables}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_S}}
+ \item[description] 
+    Flag to determine if short-term archiving of output data is enabled. \\
+    A setting of TRUE implies that short-term archiving will be enabled. 
+ \item[valid values] TRUE or FALSE  \\
+    Default setting is TRUE
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_S\_ROOT}}
+ \item[description] Short-term archiving root directory.
+\end{Ventry}
+
+\subsubsection {\textsf{env\_mach.\$MACH} output data long-term archiving}
+\label{subsec_msout}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_MS}} 
+\item[description] 
+   Flag to determine whether long-term archiving of model output data
+   will be done.  {\bf long-term archiving of output data is done from
+   the short-term archiving area} to a local and possibly a remote
+   mass store using the CCSM long-term archiving script,
+   \textsf{\textbf{\$CASE.l\_archive}}. 
+   {\bf long-term archiving of output data will only be
+   activated only if the environment variable} \textsl{\$DOUT\_S} {\bf is also set to TRUE}.
+ \item[valid values] TRUE or FALSE \newline
+    Default setting is FALSE
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_RCP}} 
+ \item[description] Flag to determines if long-term archiving 
+ should copy files to another site
+ {\bf in addition to copying files to the local mass store}. If 
+ long-term archiving is required to copy files to another site, this
+ requires that ssh be set up so that passwords are note required
+ \item[valid values] TRUE or FALSE \newline
+   Default setting is FALSE
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_MSROOT}}
+ \item[description] Local mass store long-term archiving root
+   Used by the script \textsf{\textbf{\$CASE.l\_archive}} if available.
+   {\bf Ignored if } \textsl{\$DOUT\_L\_MS} {\bf is set to FALSE}.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_MSNAME}}
+ \item[description] Logname in uppercase. Only used for NCAR MSS.
+   Used by the script \textsf{\textbf{\$CASE.l\_archive}} if available.
+   Ignored if \textsl{\$DOUT\_L\_MS} is set to FALSE.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_PWD}}
+ \item[description] Mass store file write password. Only used for NCAR MSS.
+   Used by script \textsf{\textbf{\$CASE.l\_archive}} if available.
+   Ignored if \textsl{\$DOUT\_L\_MS} is set to FALSE.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_RPD}}
+ \item[description] Mass store file read password. Only used for NCAR MSS.
+   Used by script \textsf{\textbf{\$CASE.l\_archive}} if available.
+   Ignored if \textsl{\$DOUT\_L\_MS} is set to FALSE.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_PRJ}}
+ \item[description] Mass store project charge number Only used for NCAR MSS.
+   Used by script \textsf{\textbf{\$CASE.l\_archive}} if available.
+   Ignored if \textsl{\$DOUT\_L\_MS} is set to FALSE.
+\end{Ventry}
+
+\medskip
+\begin{Ventry}{description}
+ \item[{\bf name}] {\textbf{DOUT\_L\_RCP\_ROOT}}
+ \item[description] Mass store directory path name (only used for NCAR MSS)
+ \item[description] Remote machine directory for to be used
+  if \textsl{\$DOUT\_L\_RCP} is set to TRUE. Ignored if \textsl{\$DOUT\_L\_RCP} 
+  is set to FALSE.
+\end{Ventry}
+
+\subsection {Scripts design for developers }
+
+This section provides a brief overview of the design of the scripts
+and can be used by CCSM developers to help understand how the
+scripts are implemented and how they operate. 
+
+The highest level scripts, \textsf{\textbf{create\_newcase}} and 
+\textsf{\textbf{create\_test}}, are in the \textsf{\$CCSMROOT/ccsm3/scripts} directory.  
+All supporting utilities are contained in the
+\textsf{\$CCSMROOT/ccsm3/scripts/ccsm\_utils/} directory, which in
+turn has the following directory structure:
+
+\begin{verbatim}
+                                 ccsm_utils/
+                                     |
+        +--------------+-------------+---- ---------+----------+
+        |              |             |              |          |
+  Case.template/   Components/    Machines/     Testcases/   Tools/
+        |
+    SourceMods/
+        |
+      src.*
+\end{verbatim}
+
+\textsf{\textbf{create\_newcase}} copies the \textsf{Case.template/} directory recursively
+to any a new \textsf{\$CASEROOT/} directory and subsequently modifies these files with
+the appropriate \textsf{\textbf{sed}} commands. The files and directories in \textsf{Case.template}
+form the baseline set of files for every new case.
+
+The \textsf{Components/} directory contains a unique script for every CCSM3
+component. The template files set up the component scripts in the
+\textsf{\$CASEROOT/Build*/} directories.  These include namelist generation and
+data prestaging scripts for the CCSM3 components as well as scripts
+for building internal libraries and CCSM3 component executables.  The
+filename convention is component.template (e.g. cam.template).
+Template scripts for each component selected in the \textsf{env\_conf}
+file are executed when \textsf{\textbf{configure}} is called.  There are also
+templates for each CCSM3 internal library that needs to be built.
+
+The \textsf{ccsm\_utiles/Machines/} directory contains all machine specific information. The
+only other directory where machine-specific information exists is
+\textsf{\$CCSMROOT/ccsm3/models/bld/}, where machine specific compiler flags are
+placed. In the \textsf{Machines/} directory, each machine may contain
+up to five files. For each supported machine there are always three
+files: \textsf{env*.\$MACH}, \textsf{batch*.\$MACH}, and \textsf{run*.\$MACH}. 
+If long-term archiving
+exists for that machine, \textsf{l\_archive*.\$MACH} will also exist.  In
+addition, some machines may also have modules.\textsf{*.\$MACH}, if modules are
+used on that machine. The \textsf{env*.\$MACH} file is copied directly to the
+\textsf{\$CASEROOT/} directory and renamed env\_mach.\$MACH by the script 
+\textsf{\textbf{create\_newcase}}. The \textsf{batch*.\$MACH}, \textsf{run*.\$MACH} and
+\textsf{l\_archive*.\$MACH} scripts are used by \textsf{\textbf{configure}} (in conjunction
+with other tools) to generate the machine-dependent build, run, and
+long-term archiving scripts in the \textsf{\$CASEROOT/} directory.
+
+The \textsf{ccsm\_utils/Testcases/} directory contains scripts which automatically generate
+CCSM test cases. For each test case, there are two scripts.  Each
+test case is designated by a unique six character name, e.g. ER.01a, and has
+its own setup script.  These scripts are used by \textsf{\textbf create\_test}} to
+generate a wide variety of CCSM tests (see section \ref{sec_testing}).
+
+Finally, the \textsf{Tools/} directory contains a large suite of scripts. Some
+of these scripts are used by \textsf{\textbf{create\_newcase}} and 
+\textsf{\textbf{configure}}. Others are simply used as utilities by the ``\textsl{resolved}''
+scripts in the \textsf{Buildnml\_Prestage/} directory and the ``\textsl{resolved}'' run and
+build scripts in the \textsf{\$CASEROOT/} directory.
+
+Users will generally not need to modify any of the scripts under
+\textsf{ccsm\_utils/}. Exceptions where such modifications may be needed would
+be porting to a new machine, modifying the default archiving behavior,
+adding new resolutions, or adding new test cases. Such issues are
+described in more detail later (see section \ref{sec_usecases}).  Users should
+feel free to modify files in \textsf{ccsm\_utils/} as needed.  If modifications
+to \textsf{ccsm\_utils/} files are needed, they must be done by
+users in their personal workarea and not in code directories that
+are shared among more than one user.
+
+\subsection{General script tools}
+
+As described above, the \textsf{ccsm\_utils/Tools/} directory contains several
+generic utilities. The scope of these scripts varies significantly.
+Although many of the tools contained in this directory are self
+described, we provide a general summary of their usage below.
+
+\subsection{Script generation tools}
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+
+\item \textsf{\textbf{ccsm\_auto.csh -interval seconds -njob \#\_of\_jobs}} \newline
+Handles resubmission of production jobs on machine moon (Earth
+Simulator).  Could be generalized to other machines if necessary.
+Checks for jobs on a platform and submits job as needed to keep the
+machine busy.
+
+\item \textsf{\textbf{ccsm\_build.csh}} \newline
+Generates portions of the CCSM build script.  Called by generate\_batch.csh.
+
+\item \textsf{\textbf{generate\_batch.csh}} \newline
+High level CCSM script generation tool.  Generates case build, run, and l\_archive
+scripts.  Called by \textsf{\textbf{configure}}.
+
+\item \textsf{\textbf{generate\_resolved.csh}} \newline
+High level CCSM script generation tool.  Generates
+``\textsl{resolved}'' scripts in Build* directories in a case.  Called
+by \textsf{\textbf{configure}}.
+
+\item \textsf{\textbf{generate\_taskthread.csh}} \newline
+Echos task and thread settings.  Called by generate\_batch.csh to document
+tasks and threads in the case run script.
+
+\item \textsf{\textbf{restart\_compare.pl file1 file2}} \newline
+Perl script that compares two coupler log files for bit-for-bit test.  Called
+by subset of test scripts.
+
+\item \textsf{\textbf{taskmaker.pl}} \newline
+Perl script that generates task geometries automatically for ibm batch
+job scripts.  Uses tasks and threads set in specific case.  Called from
+batch.ibm.* scripts. 
+
+\item \textsf{\textbf{testcase\_setup.csh}} \newline
+High level script thats run for all test cases.  Modifies env\_* files for
+individual test cases.  Called by all test case setup scripts.
+
+\end{itemize}
+
+\subsubsection{Script validation tools}
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+\item\textbf{check\_compset [-list] compset } \newline
+Verifies that the argument compset is a valid CCSM component set.  Examples
+of valid component sets are A, B, or X.  Returns null if valid or error
+message if invalid.  -list provides a list of valid component sets.
+
+\item \textsf{\textbf{check\_machine [-list] machine}} \newline
+Verifies that the argument machine is a valid CCSM supported machine.  Examples
+of valid machines are blackforest or jazz.  Returns null if valid or error
+message if invalid.  -list provides a list of valid machines.
+
+\item \textsf{\textbf{check\_res [-list] resolution}} \newline
+Verifies that the argument resolution is a valid CCSM resolution.  Examples
+of valid resolutions are T42\_gx1v3 and T31\_gx3v5.  Returns null if valid or error
+message if invalid.  -list provides a list of valid resolutions.
+
+\item \textsf{\textbf{check\_testcase [-list] testcase}} \newline
+Verifies that the argument resolution is a valid CCSM test case.  Examples
+of valid test cases are ER.01a and DB.01f.  Returns null if valid or error
+message if invalid.  -list provides a list of valid test cases.
+
+\item \textsf{\textbf{get\_compset model compset}} \newline
+Translates model and component set to a specific component name.  For instance
+atm and B returns cam, ocn and B returns pop, ocn and A returns docn.
+Valid model arguments are atm, lnd, ocn, ice, cpl.
+Valid compset arguments are any component set available in check\_compset.
+
+\item \textsf{\textbf{get\_csimmode model compset}} \newline
+Translates model and component set to a specific csim mode.  For instance
+csim and B returns prognostic and csim and M returns oceanmixed\_ice.
+Valid model arguments are csim only at this time.
+Valid compset arguments are any component set available in check\_compset.
+
+\end{itemize}
+
+\subsubsection{Input/output data movement}
+
+\begin{itemize}\setlength{\parskip}{-0.1cm}
+
+\item \textsf{\textbf{ccsm\_l\_archive.csh}} \newline
+Carries out long term archiving.  Invoked by \textbf{\$CASE.\$MACH.l\_archive}.
+
+\item \textsf{\textbf{ccsm\_s\_archive.csh}} \newline
+Carries out short term archiving.  Invoked by \textbf{\$CASE.\$MACH.run}.
+
+\item \textsf{\textbf{ccsm\_cpdata [machine1:][dir1/]file1 [machine2:][dir2/][file2]}}
+\newline Generic utility to copy a file.  Can identify whether cp or scp is 
+required based on an optional machine argument.  Takes one or two 
+arguments. 
+
+\item \textsf{\textbf{ccsm\_getfile [dir1/]file1 [dir2/][file2] }}
+\newline Hierarchical search for a ccsm input file.  
+Search for that file in several sources including locally, on the NCAR
+mass store, and on other machines.  Copy that file into dir2/file2.
+Uses the scripts ccsm\_cpdata and ccsm\_msread. Takes one or two arguments.
+
+\item \textsf{\textbf{ccsm\_getinput [dir1/]file1 [dir2/][file2] }}
+\newline Hierarchical search for a ccsm input file in the following directories:
+\begin{enumerate}
+  \item current directory
+  \item \textsf{\$DIN\_LOC\_ROOT/}
+  \item \textsf{\$DIN\_LOC\_MSROOT/}
+\end{enumerate}
+dir1 represents the directory path under \textsf{\$DIN\_LOC\_ROOT/} or
+\textsf{\$DIN\_LOC\_MSROOT} to search for the file. Uses the scripts
+\textsf{\textbf{ccsm\_cpdata}} and \textsf{\textbf{ccsm\_msread}}. Takes one or two arguments.
+
+\item \textsf{\textbf{ccsm\_getrestart }}
+\newline Copies restart files from a specific restart archive directory into 
+the component working directories.  This will eventually be
+extended to look for restart files on the local mass store as well.
+Takes no arguments.
+
+\item \textsf{\textbf{ccsm\_msmkdir mssdir }}
+\newline Creates a directory on the local mass store.  Takes one argument. 
+
+\item \textsf{\textbf{ccsm\_msread [mssdir/]file1 [locdir/][file2] }}
+\newline Copies a file from the local mass store to the local disk.  Takes one
+or two arguments. 
+
+\item \textsf{\textbf{ccsm\_mswrite [locdir/]file1 mssdir/[file2] }}
+\newline Copies a file to the local mass store from the local disk.  Takes two
+arguments. 
+
+\item \textsf{\textbf{ccsm\_splitdf [-d]/[-f]/[-h] dir/file }}
+\newline Returns the directory path or the filename for an argument like 
+dir/file.  Can handle very general cases.   -d returns the directory.  
+-f returns the file.  -h is help.
+-f is the default return argument.  Takes one argument. 
+
+\end{itemize}
+
+
+
+
